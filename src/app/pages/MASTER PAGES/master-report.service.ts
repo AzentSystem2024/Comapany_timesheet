@@ -1566,4 +1566,9 @@ export class MasterReportService {
     const Url = `${this.BASE_URL}TimesheetEntry/deleteByTimesheetId/${id}`;
     return this.http.delete<any>(Url);
   }
+
+  get_Timesheet_CutoffTime() {
+    const Url = `${this.BASE_URL}timesheetheader/cutoff-time`;
+    return this.http.get<any>(Url);
+  }
 }

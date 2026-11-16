@@ -230,7 +230,10 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
     const targetDateStr = this.formatDate(this.newUserData.TimeSheetDate);
     const { istDateStr, istHour } = this.getISTNow();
 
-    if (targetDateStr === istDateStr && istHour >= 23) {
+    const logData = JSON.parse(localStorage.getItem('logData') || '{}');
+    const isAdmin = logData.isAdmin === true || logData.isAdmin === 1 || logData.UserRoleName === 'Administrator' || logData.UserRoleName === 'Admin';
+
+    if (!isAdmin && targetDateStr === istDateStr && istHour >= 23) {
       notify({ message: "Today's Time is Over and you cannot update or add at that day.", position: { at: 'top right', my: 'top right' }, displayTime: 3000 }, 'error');
       this.isSaving = false;
       return;

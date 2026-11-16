@@ -87,14 +87,16 @@ export class TimeSheetComponent {
     return `${year}-${month}-${day}`;
   }
 
-  getISTNow(): { istDateStr: string; istHour: number } {
+  cutoffTime: string | null = '23:00:00';
+
+  getISTNow(): { istDateStr: string; istHour: number; istMinute: number } {
     const now = new Date();
     try {
       const istDateStr = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
       const istTimeStr = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });
-      const istHour = parseInt(istTimeStr.split(':')[0], 10);
-      if (istDateStr && !isNaN(istHour)) {
-        return { istDateStr, istHour };
+      const [h, m] = istTimeStr.split(':').map(x => parseInt(x, 10));
+      if (istDateStr && !isNaN(h)) {
+        return { istDateStr, istHour: h, istMinute: isNaN(m) ? 0 : m };
       }
     } catch (e) {}
     const utcTime = now.getTime() + (now.getTimezoneOffset() * 60000);
@@ -104,8 +106,20 @@ export class TimeSheetComponent {
     const day = String(istDate.getDate()).padStart(2, '0');
     return {
       istDateStr: `${year}-${month}-${day}`,
-      istHour: istDate.getHours()
+      istHour: istDate.getHours(),
+      istMinute: istDate.getMinutes()
     };
+  }
+
+  isCutoffTimePassed(dateStr: string): boolean {
+    if (this.isAdmin) return false;
+    if (!this.cutoffTime) return false;
+    const { istDateStr, istHour, istMinute } = this.getISTNow();
+    if (dateStr !== istDateStr) return false;
+    const parts = this.cutoffTime.split(':').map(Number);
+    const cutHour = parts[0] ?? 23;
+    const cutMin = parts[1] ?? 0;
+    return (istHour > cutHour || (istHour === cutHour && (istMinute || 0) >= cutMin));
   }
 
   datasource = new DataSource<any>({
@@ -154,6 +168,14 @@ export class TimeSheetComponent {
       this.minDate = new Date(logData.DateOfJoin);
       this.minDate.setHours(0, 0, 0, 0);
     }
+    this.service.get_Timesheet_CutoffTime().subscribe({
+      next: (res: any) => {
+        if (res && res.flag === '1') {
+          this.cutoffTime = res.cutoffTime || null;
+        }
+      },
+      error: () => {}
+    });
   }
 
   previousDate() {
@@ -240,9 +262,7 @@ export class TimeSheetComponent {
     if (!rowData || !rowData.TimesheetDate) return false;
     
     const timesheetDateStr = this.formatDate(rowData.TimesheetDate);
-    const { istDateStr, istHour } = this.getISTNow();
-
-    if (timesheetDateStr === istDateStr && istHour >= 23) {
+    if (this.isCutoffTimePassed(timesheetDateStr)) {
       return false;
     }
 
@@ -260,9 +280,8 @@ export class TimeSheetComponent {
 
     const rowData = event.data;
     const timesheetDateStr = this.formatDate(rowData?.TimesheetDate);
-    const { istDateStr, istHour } = this.getISTNow();
 
-    if (timesheetDateStr === istDateStr && istHour >= 23) {
+    if (this.isCutoffTimePassed(timesheetDateStr)) {
       notify({ message: "Today's Time is Over and you cannot update or add at that day.", position: { at: 'top right', my: 'top right' }, displayTime: 3000 }, 'error');
       return;
     }
@@ -330,10 +349,9 @@ export class TimeSheetComponent {
       return;
     }
 
-    const { istDateStr, istHour } = this.getISTNow();
     const selDateStr = this.formatDate(this.selectedDate);
 
-    if (selDateStr === istDateStr && istHour >= 23) {
+    if (this.isCutoffTimePassed(selDateStr)) {
       notify({ message: "Today's Time is Over and you cannot update or add at that day.", position: { at: 'top right', my: 'top right' }, displayTime: 3000 }, 'error');
       return;
     }
@@ -399,9 +417,8 @@ export class TimeSheetComponent {
 
     const targetDate = data.TimeSheetDate || this.selectedDate;
     const selDateStr = this.formatDate(targetDate);
-    const { istDateStr, istHour } = this.getISTNow();
 
-    if (selDateStr === istDateStr && istHour >= 23) {
+    if (this.isCutoffTimePassed(selDateStr)) {
       notify({ message: "Today's Time is Over and you cannot update or add at that day.", position: { at: 'top right', my: 'top right' }, displayTime: 3000 }, 'error');
       if (this.newFormComponent) this.newFormComponent.isSaving = false;
       return;
