@@ -78,7 +78,7 @@
       <div class="date-navigator d-flex align-items-center" style="gap: 10px;">
         <dx-button icon="chevronleft" stylingMode="text" [disabled]="isPreviousDateDisabled()"
           (onClick)="previousDate()"></dx-button>
-        <dx-date-box [(value)]="selectedDate" displayFormat="dd MMM yyyy" type="date" width="200" [min]="minDate"
+        <dx-date-box [(value)]="selectedDate" displayFormat="EEE, dd MMM yyyy" type="date" width="230" [min]="minDate"
           [max]="todayDate" [showClearButton]="false" [elementAttr]="{ class: 'custom-date-box' }"
           (onValueChanged)="onDateChanged($event)">
         </dx-date-box>

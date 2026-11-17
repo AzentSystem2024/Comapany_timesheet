@@ -45,8 +45,8 @@
 
             <div *dxTemplate="let data of 'headerTemplate'">
               <div class="d-flex" style="gap: 20px; align-items: center;">
-                <div style="width: 200px;">
-                  <dx-date-box [(value)]="newUserData.TimeSheetDate" label="Date" labelMode="floating"
+                <div style="width: 220px;">
+                  <dx-date-box [(value)]="newUserData.TimeSheetDate" displayFormat="EEE, dd MMM yyyy" label="Date" labelMode="floating"
                     [readOnly]="true"></dx-date-box>
                 </div>
                 <div style="width: 300px;">
