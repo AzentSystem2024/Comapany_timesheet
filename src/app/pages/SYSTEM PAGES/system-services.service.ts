@@ -37,6 +37,17 @@ export class SystemServicesService {
     return this.http.post(Url, reqBody);
   }
 
+  // ============================= System Configuration =============================
+  getConfiguration() {
+    const Url = `${this.BASE_URL}configuration`;
+    return this.http.get(Url);
+  }
+
+  saveConfiguration(data: any) {
+    const Url = `${this.BASE_URL}configuration/save`;
+    return this.http.post(Url, data);
+  }
+
   //===============================Post office credentials===============================
   //========Facility credentials verify ========
   verify_PostOfficeCredencial() {

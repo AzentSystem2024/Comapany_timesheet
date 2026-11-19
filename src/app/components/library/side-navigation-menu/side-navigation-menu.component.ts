@@ -137,6 +137,16 @@ export class SideNavigationMenuComponent
       });
     }
 
+    const configurationMenu = navItems.find((m: any) => m.path === 'configuration');
+    if (!configurationMenu) {
+      navItems.push({
+        id: 'configuration-menu',
+        text: 'Configuration',
+        path: 'configuration',
+        GroupID: systemMenu.id
+      });
+    }
+
     // --- CREATE 'DATAS' PARENT MENU ---
     let datasMenu = navItems.find((m: any) => m.text === 'DATAS' || m.text === 'Datas' || m.text === 'Operations' || m.id === 'datas-menu');
     if (!datasMenu) {
@@ -228,7 +238,9 @@ export class SideNavigationMenuComponent
           m.path === 'report-designer' ||
           m.text === 'System' ||
           (m.MenuName && m.MenuName.includes('System')) ||
-          m.path === 'security-policy'
+          m.path === 'security-policy' ||
+          m.path === 'configuration' ||
+          m.GroupID === systemMenu.id
         )
       );
     }

@@ -23,6 +23,7 @@ import { ChangePasswordComponent } from './pages/PROFILE PAGES/change-password/c
 import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
 import { AboutPageComponent } from './pages/about-page/about-page.component';
 import { SecurityPolicyComponent } from './pages/SYSTEM PAGES/security-policy/security-policy.component';
+import { ConfigurationComponent } from './pages/SYSTEM PAGES/configuration/configuration.component';
 import { EmployeeMasterComponent } from './pages/MASTER PAGES/employee-master/employee-master.component';
 import { DesignationComponent } from './pages/MASTER PAGES/designation/designation.component';
 import { ProjectsComponent } from './pages/MASTER PAGES/projects/projects.component';
@@ -81,6 +82,11 @@ const routes: Routes = [
       {
         path: 'security-policy',
         component: SecurityPolicyComponent,
+        canActivate: [AuthGuardService],
+      },
+      {
+        path: 'configuration',
+        component: ConfigurationComponent,
         canActivate: [AuthGuardService],
       },
       {
