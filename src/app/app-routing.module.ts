@@ -12,26 +12,12 @@ import {
   SideNavOuterToolbarComponent,
   UnauthenticatedContentComponent,
 } from './layouts';
-import { AnalyticsDashboardComponent } from './pages/HOME/analytics-dashboard/analytics-dashboard.component';
 import { AppSignInComponent } from './pages/sign-in-form/sign-in-form.component';
 import { AppSignUpComponent } from './pages/sign-up-form/sign-up-form.component';
 import { AppResetPasswordComponent } from './pages/reset-password-form/reset-password-form.component';
-import { UserLevelMasterComponent } from './pages/MASTER PAGES/user-role-master/user-role-master.component';
-import { UserComponent } from './pages/MASTER PAGES/user/user.component';
-import { TimeSheetComponent } from './pages/MASTER PAGES/time-sheet/time-sheet.component';
 import { ChangePasswordComponent } from './pages/PROFILE PAGES/change-password/change-password.component';
 import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
 import { AboutPageComponent } from './pages/about-page/about-page.component';
-import { SecurityPolicyComponent } from './pages/SYSTEM PAGES/security-policy/security-policy.component';
-import { ConfigurationComponent } from './pages/SYSTEM PAGES/configuration/configuration.component';
-import { EmployeeMasterComponent } from './pages/MASTER PAGES/employee-master/employee-master.component';
-import { DesignationComponent } from './pages/MASTER PAGES/designation/designation.component';
-import { ProjectsComponent } from './pages/MASTER PAGES/projects/projects.component';
-import { TimesheetSummaryComponent } from './pages/REPORT PAGES/timesheet-summary/timesheet-summary.component';
-import { AttendanceComponent } from './pages/REPORT PAGES/attendance/attendance.component';
-import { UserLogComponent } from './pages/REPORT PAGES/user-log/user-log.component';
-import { CalendarComponent } from './pages/calendar/calendar.component';
-import { ReportDesignerComponent } from './report-designer/report-designer.component';
 import { PermissionGuard } from './core/guards/permission.guard';
 
 const routes: Routes = [
@@ -84,79 +70,70 @@ const routes: Routes = [
         path: 'master',
         canActivate: [AuthGuardService],
         canActivateChild: [PermissionGuard],
-        loadChildren: () => import('./routing/master.routes').then((m) => m.MASTER_ROUTES),
+        loadChildren: () => import('./features/master/master.module').then((m) => m.MasterFeatureModule),
       },
       {
         path: 'system',
         canActivate: [AuthGuardService],
         canActivateChild: [PermissionGuard],
-        loadChildren: () => import('./routing/system.routes').then((m) => m.SYSTEM_ROUTES),
+        loadChildren: () => import('./features/system/system.module').then((m) => m.SystemFeatureModule),
       },
       {
         path: 'operations',
         canActivate: [AuthGuardService],
         canActivateChild: [PermissionGuard],
-        loadChildren: () => import('./routing/operations.routes').then((m) => m.OPERATIONS_ROUTES),
+        loadChildren: () => import('./features/operations/operations.module').then((m) => m.OperationsFeatureModule),
       },
       {
         path: 'reports',
         canActivate: [AuthGuardService],
         canActivateChild: [PermissionGuard],
-        loadChildren: () => import('./routing/reports.routes').then((m) => m.REPORTS_ROUTES),
+        loadChildren: () => import('./features/reports/reports.module').then((m) => m.ReportsFeatureModule),
       },
       {
         path: 'security-policy',
-        component: SecurityPolicyComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'security-policy', action: 'view' } },
+        redirectTo: 'system/security-policy',
+        pathMatch: 'full',
       },
       {
         path: 'configuration',
-        component: ConfigurationComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'configuration', action: 'view' } },
+        redirectTo: 'system/configuration',
+        pathMatch: 'full',
       },
       {
         path: 'user-levels-Master',
-        component: UserLevelMasterComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'user-levels-Master', action: 'view' } },
+        redirectTo: 'system/user-roles',
+        pathMatch: 'full',
       },
       {
         path: 'timesheet',
-        component: TimeSheetComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'timesheet', action: 'view' } },
+        redirectTo: 'operations/timesheets',
+        pathMatch: 'full',
       },
       {
         path: 'user',
-        component: UserComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'user', action: 'view' } },
+        redirectTo: 'system/users',
+        pathMatch: 'full',
       },
       {
         path: 'facility-page',
-        component: EmployeeMasterComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'employee-master', action: 'view' } },
+        redirectTo: 'master/employees',
+        pathMatch: 'full',
       },
       {
         path: 'employee-master',
-        component: EmployeeMasterComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'employee-master', action: 'view' } },
+        redirectTo: 'master/employees',
+        pathMatch: 'full',
       },
       {
         path: 'projects',
-        component: ProjectsComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'projects', action: 'view' } },
+        redirectTo: 'master/projects',
+        pathMatch: 'full',
       },
       {
         path: 'designation',
-        component: DesignationComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'designation', action: 'view' } },
+        redirectTo: 'master/designations',
+        pathMatch: 'full',
       },
       {
         path: 'change-password',
@@ -164,15 +141,13 @@ const routes: Routes = [
       },
       {
         path: 'user-log',
-        component: UserLogComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'user-log', action: 'view' } },
+        redirectTo: 'operations/user-log',
+        pathMatch: 'full',
       },
       {
         path: 'calendar',
-        component: CalendarComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'calendar', action: 'view' } },
+        redirectTo: 'operations/calendar',
+        pathMatch: 'full',
       },
       {
         path: 'speciality',
@@ -192,7 +167,7 @@ const routes: Routes = [
 
       {
         path: 'analytics-dashboard',
-        component: AnalyticsDashboardComponent,
+        loadChildren: () => import('./features/home/analytics/analytics.module').then((m) => m.AnalyticsFeatureModule),
         canActivate: [AuthGuardService, PermissionGuard],
         data: { permission: { path: 'analytics-dashboard', action: 'view' } },
       },
@@ -218,33 +193,28 @@ const routes: Routes = [
       },
       {
         path: 'timesheet-summary',
-        component: TimesheetSummaryComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'timesheet-summary', action: 'view' } },
+        redirectTo: 'reports/timesheet-summary',
+        pathMatch: 'full',
       },
       {
         path: 'attendance',
-        component: AttendanceComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'attendance', action: 'view' } },
+        redirectTo: 'reports/attendance-summary',
+        pathMatch: 'full',
       },
       {
         path: 'report-designer',
-        component: ReportDesignerComponent,
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'report-designer', action: 'view' } },
+        redirectTo: 'reports/designer',
+        pathMatch: 'full',
       },
       {
         path: 'report-dashboard',
-        loadComponent: () => import('./pages/dashboard/dashboard.component').then(m => m.DashboardComponent),
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'report-dashboard', action: 'view' } },
+        redirectTo: 'reports/dashboard',
+        pathMatch: 'full',
       },
       {
         path: 'report-viewer/:reportName',
-        loadComponent: () => import('./pages/viewer/viewer.component').then(m => m.ViewerComponent),
-        canActivate: [AuthGuardService, PermissionGuard],
-        data: { permission: { path: 'report-viewer', action: 'view' } },
+        redirectTo: 'reports/viewer/:reportName',
+        pathMatch: 'full',
       },
       {
         path: '**',
