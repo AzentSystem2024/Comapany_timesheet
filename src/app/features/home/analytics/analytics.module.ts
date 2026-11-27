@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { AnalyticsDashboardModule, AnalyticsDashboardComponent } from '../../../pages/HOME/analytics-dashboard/analytics-dashboard.component';
+import { AnalyticsDashboardModule, AnalyticsDashboardComponent } from './analytics-dashboard/analytics-dashboard.component';
 
 @NgModule({
   imports: [

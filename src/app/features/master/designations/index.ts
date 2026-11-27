@@ -1,4 +1,4 @@
-export * from '../../../pages/MASTER PAGES/designation/designation.component';
-export * from '../../../pages/POP-UP_PAGES/designation-new-form/designation-new-form.component';
-export * from '../../../pages/POP-UP_PAGES/designation-edit/designation-edit.component';
-export * from '../../../pages/MASTER PAGES/master-report.service';
+export * from './designation/designation.component';
+export * from './designation-new-form/designation-new-form.component';
+export * from './designation-edit/designation-edit.component';
+export * from '../master-report.service';

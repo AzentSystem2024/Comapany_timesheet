@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { AuthService } from './auth.service';
 import notify from 'devextreme/ui/notify';
 import { confirm, custom } from 'devextreme/ui/dialog';
-import { SystemServicesService } from '../pages/SYSTEM PAGES/system-services.service';
+import { SystemServicesService } from '../features/system/system-services.service';
 
 @Injectable({
   providedIn: 'root',
@@ -13,6 +13,7 @@ export class InactivityService {
   private timeoutId: any;
   inactivityTimeout: any;
   private apiInProgress = false;
+  private logoutInProgress = false;
 
   constructor(
     private authservice: AuthService,
@@ -31,6 +32,11 @@ export class InactivityService {
   }
 
   startTheInactiveService() {
+    if (!sessionStorage.getItem('AuthToken')) {
+      this.setUserLoggedIn(false);
+      return;
+    }
+
     this.get_securityPolicy_List();
   }
 
@@ -47,22 +53,33 @@ export class InactivityService {
           } else {
             this.inactivityTimeout = 60 * 60000; // default 60 minutes
           }
-          this.isUserLoggedIn = true;
+          this.setUserLoggedIn(true);
           this.startWatching();
           this.setupEvents();
         },
         error: (err: any) => {
           this.inactivityTimeout = 60 * 60000; // default 60 minutes
-          this.isUserLoggedIn = true;
+          this.setUserLoggedIn(true);
           this.startWatching();
           this.setupEvents();
         }
       });
   }
 
-  // Flip login state
+  // Set login state explicitly. This replaces the old toggle behavior so a
+  // stale timer cannot turn a newly authenticated session back into a timeout.
+  setUserLoggedIn(isLoggedIn: boolean) {
+    this.isUserLoggedIn = isLoggedIn;
+
+    if (!isLoggedIn && this.timeoutId) {
+      clearTimeout(this.timeoutId);
+      this.timeoutId = null;
+    }
+  }
+
+  // Backward-compatible entry point used by older login/MFA components.
   setUserlogginValue() {
-    this.isUserLoggedIn = !this.isUserLoggedIn;
+    this.setUserLoggedIn(true);
   }
 
   startWatching() {
@@ -74,13 +91,27 @@ export class InactivityService {
 
   // Auto logout
   logout() {
+    const token = sessionStorage.getItem('AuthToken');
+
+    if (!token || this.logoutInProgress) {
+      return;
+    }
+
+    this.logoutInProgress = true;
+    this.setUserLoggedIn(false);
+
     // Call logout API only once
-    this.authservice.logOut().subscribe(() => {
+    this.authservice.logOut().subscribe({
+      next: () => this.finishTimeoutLogout(),
+      error: () => this.finishTimeoutLogout(),
+    });
+  }
+
+  private finishTimeoutLogout() {
       // Clear storage immediately so refresh logs out
       localStorage.removeItem('sidemenuItems');
       localStorage.clear();
       sessionStorage.clear();
-      this.setUserlogginValue();
 
       // Show popup AFTER clearing
       const dialog = custom({
@@ -98,7 +129,7 @@ export class InactivityService {
       });
 
       dialog.show();
-    });
+      this.logoutInProgress = false;
   }
 
   // Reset inactivity timer
@@ -107,8 +138,13 @@ export class InactivityService {
       clearTimeout(this.timeoutId);
     }
 
+    if (!this.isUserLoggedIn || !sessionStorage.getItem('AuthToken')) {
+      this.timeoutId = null;
+      return;
+    }
+
     this.timeoutId = setTimeout(() => {
-      if (this.isUserLoggedIn && !this.apiInProgress) {
+      if (this.isUserLoggedIn && sessionStorage.getItem('AuthToken') && !this.apiInProgress) {
         this.ngZone.run(() => this.logout());
       } else {
         this.resetTimer();

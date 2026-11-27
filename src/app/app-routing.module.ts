@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { BrowserModule } from '@angular/platform-browser';
 import {
   LoginFormComponent,
   ResetPasswordFormComponent,
@@ -12,12 +11,12 @@ import {
   SideNavOuterToolbarComponent,
   UnauthenticatedContentComponent,
 } from './layouts';
-import { AppSignInComponent } from './pages/sign-in-form/sign-in-form.component';
-import { AppSignUpComponent } from './pages/sign-up-form/sign-up-form.component';
-import { AppResetPasswordComponent } from './pages/reset-password-form/reset-password-form.component';
-import { ChangePasswordComponent } from './pages/PROFILE PAGES/change-password/change-password.component';
+import { AppSignInComponent } from './features/auth/sign-in-form/sign-in-form.component';
+import { AppSignUpComponent } from './features/auth/sign-up-form/sign-up-form.component';
+import { AppResetPasswordComponent } from './features/auth/reset-password-form/reset-password-form.component';
+import { ChangePasswordComponent } from './features/profile/change-password/change-password.component';
 import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
-import { AboutPageComponent } from './pages/about-page/about-page.component';
+import { AboutPageComponent } from './features/home/about/about-page.component';
 import { PermissionGuard } from './core/guards/permission.guard';
 
 const routes: Routes = [
@@ -226,7 +225,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { useHash: true }), BrowserModule],
+  imports: [RouterModule.forRoot(routes, { useHash: true })],
   providers: [AuthGuardService],
   exports: [RouterModule],
   declarations: [],

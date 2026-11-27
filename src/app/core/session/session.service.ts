@@ -11,11 +11,19 @@ export class SessionService {
     const token = sessionStorage.getItem('AuthToken');
     const userId = sessionStorage.getItem('UserID');
     const logData = this.readLogData();
+    const adminValue = logData.isAdmin ?? logData.IsAdmin;
+    const roleName = String(logData.UserRoleName || logData.userRoleName || '').toLowerCase();
     return {
       authenticated: !!token,
       userId,
       token,
-      isAdmin: logData.isAdmin === true || logData.isAdmin === 1,
+      isAdmin:
+        adminValue === true ||
+        adminValue === 1 ||
+        adminValue === 'true' ||
+        adminValue === '1' ||
+        roleName === 'administrator' ||
+        roleName === 'admin',
       userRoleName: logData.UserRoleName || logData.userRoleName || null,
     };
   }

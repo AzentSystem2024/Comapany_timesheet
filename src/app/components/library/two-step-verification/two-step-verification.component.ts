@@ -199,7 +199,7 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
         });
         return;
       }
-      this.inactive.setUserlogginValue();
+      this.inactive.setUserLoggedIn(true);
       this.router.navigateByUrl('/analytics-dashboard');
       return;
     }
@@ -249,7 +249,7 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
           return;
         }
 
-        this.inactive.setUserlogginValue();
+        this.inactive.setUserLoggedIn(true);
         this.router.navigateByUrl('/employee-master');
       }
     }

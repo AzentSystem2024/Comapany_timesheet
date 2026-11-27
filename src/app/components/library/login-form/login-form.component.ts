@@ -1,4 +1,4 @@
-import { SystemServicesService } from './../../../pages/SYSTEM PAGES/system-services.service';
+import { SystemServicesService } from 'src/app/features/system/system-services.service';
 import { CommonModule } from '@angular/common';
 import { Component, NgModule, Input, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
@@ -23,7 +23,7 @@ import {
 } from 'devextreme-angular';
 import { firstValueFrom } from 'rxjs';
 import { UserService } from 'src/app/services/user.service';
-import { MasterReportService } from 'src/app/pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from 'src/app/features/master/master-report.service';
 
 @Component({
   selector: 'app-login-form',
@@ -291,11 +291,11 @@ export class LoginFormComponent implements OnInit {
           }
         });
       } else {
-        this.showNotify(response.message, 'error');
+        this.showNotify(response.message || 'Invalid username or password.', 'error');
         this.sharedService.triggerLoadComponent(false);
       }
     } catch (err: any) {
-      this.showNotify(`Error: ${err.message}`, 'error');
+      this.showNotify(`Login failed: ${err?.message || 'Please try again.'}`, 'error');
       this.sharedService.triggerLoadComponent(false);
     }
   }
@@ -409,20 +409,32 @@ export class LoginFormComponent implements OnInit {
     this.authService.setUserData(data);
   }
   verify_PostOfficeCredencial_Data() {
-    this.inactive.setUserlogginValue();
+    this.inactive.setUserLoggedIn(true);
     this.sharedService.triggerLoadComponent(false);
 
     const logData = JSON.parse(localStorage.getItem('logData') || '{}');
     const email = logData.emailID || logData.EmailID || logData.emailId || '';
     const empName = logData.employeeName || logData.EmployeeName || '';
 
-    const isAdmin = logData.isAdmin === true || logData.isAdmin === 1;
+    const isAdmin =
+      logData.isAdmin === true ||
+      logData.isAdmin === 1 ||
+      logData.isAdmin === 'true' ||
+      logData.isAdmin === '1' ||
+      logData.IsAdmin === true ||
+      logData.IsAdmin === 1 ||
+      logData.IsAdmin === 'true' ||
+      logData.IsAdmin === '1' ||
+      ['administrator', 'admin'].includes(String(logData.UserRoleName || logData.userRoleName || '').toLowerCase());
 
-    if (isAdmin) {
-      this.router.navigateByUrl('/employee-master');
-    } else {
-      this.router.navigateByUrl('/timesheet');
-    }
+    const targetUrl = isAdmin ? '/master/employees' : '/operations/timesheets';
+    this.router.navigateByUrl(targetUrl).then((navigated) => {
+      if (!navigated) {
+        this.showNotify('Login succeeded, but access to the landing page was denied.', 'error');
+      }
+    }).catch((error) => {
+      this.showNotify(`Login succeeded, but navigation failed: ${error?.message || 'Please try again.'}`, 'error');
+    });
   }
 
 

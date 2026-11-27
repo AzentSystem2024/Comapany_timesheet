@@ -63,7 +63,7 @@ export class SideNavigationMenuComponent
     if (val) {
       this.menu.instance.collapseAll();
     } else {
-      this.menu.instance.expandItem(this._selectedItem);
+      this.setSelectedItem();
     }
   }
 
@@ -288,13 +288,8 @@ export class SideNavigationMenuComponent
       }
     });
 
-    if (treeView.isItemExpanded(clickedItemKey)) {
-      treeView.collapseItem(clickedItemKey);
-    } else {
-      treeView.expandItem(clickedItemKey);
-    }
-
-    // 5. Track expanded item
+    // DevExtreme handles the clicked group's own toggle because expandEvent is
+    // set to click in the template. Only sibling groups are collapsed here.
     this.expandedItemKey = clickedItemKey;
   }
 

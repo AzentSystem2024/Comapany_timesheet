@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { EMPTY, Observable } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 import { Router } from '@angular/router';
 import { formatDate } from '@angular/common';
@@ -61,7 +62,9 @@ export class DataService {
       ACTION: Action,
       TOKEN: TOKEN,
     };
-    return this.http.post(url, reqBody);
+    // Activity logging is non-critical. A missing/disabled endpoint must not
+    // break sidebar navigation or surface an unhandled 404 in the UI.
+    return this.http.post(url, reqBody).pipe(catchError(() => EMPTY));
   }
 
   get_Last_SyncDate_Details(facilityid: any) {

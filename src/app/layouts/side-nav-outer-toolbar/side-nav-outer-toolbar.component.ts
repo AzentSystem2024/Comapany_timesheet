@@ -85,7 +85,16 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     const logData = JSON.parse(localStorage.getItem('logData') || '{}');
     const email = logData.emailID || logData.EmailID || logData.emailId || '';
     const empName = logData.employeeName || logData.EmployeeName || '';
-    const isAdmin = logData.isAdmin === true || logData.isAdmin === 1;
+    const isAdmin =
+      logData.isAdmin === true ||
+      logData.isAdmin === 1 ||
+      logData.isAdmin === 'true' ||
+      logData.isAdmin === '1' ||
+      logData.IsAdmin === true ||
+      logData.IsAdmin === 1 ||
+      logData.IsAdmin === 'true' ||
+      logData.IsAdmin === '1' ||
+      ['administrator', 'admin'].includes(String(logData.UserRoleName || logData.userRoleName || '').toLowerCase());
 
     let path = isAdmin ? 'employee-master' : 'timesheet';
     let title = isAdmin ? 'Employee Master' : 'Timesheet';
@@ -215,7 +224,16 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     const logData = JSON.parse(localStorage.getItem('logData') || '{}');
     const email = logData.emailID || logData.EmailID || logData.emailId || '';
     const empName = logData.employeeName || logData.EmployeeName || '';
-    const isAdmin = logData.isAdmin === true || logData.isAdmin === 1;
+    const isAdmin =
+      logData.isAdmin === true ||
+      logData.isAdmin === 1 ||
+      logData.isAdmin === 'true' ||
+      logData.isAdmin === '1' ||
+      logData.IsAdmin === true ||
+      logData.IsAdmin === 1 ||
+      logData.IsAdmin === 'true' ||
+      logData.IsAdmin === '1' ||
+      ['administrator', 'admin'].includes(String(logData.UserRoleName || logData.userRoleName || '').toLowerCase());
     const homePath = isAdmin ? 'employee-master' : 'timesheet';
 
     if (tab.path === homePath) {

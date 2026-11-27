@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { EmployeeMasterModule } from '../../pages/MASTER PAGES/employee-master/employee-master.component';
-import { ProjectsModule } from '../../pages/MASTER PAGES/projects/projects.component';
-import { DesignationModule } from '../../pages/MASTER PAGES/designation/designation.component';
+import { EmployeeMasterModule } from './employees/employee-master/employee-master.component';
+import { ProjectsModule } from './projects/projects/projects.component';
+import { DesignationModule } from './designations/designation/designation.component';
 import { MASTER_ROUTES } from './routes';
 
 @NgModule({

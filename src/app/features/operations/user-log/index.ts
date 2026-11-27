@@ -1,2 +1,1 @@
-export * from '../../../pages/REPORT PAGES/user-log/user-log.component';
-export * from '../../../pages/REPORT PAGES/report-engine.service';
+export * from './user-log/user-log.component';

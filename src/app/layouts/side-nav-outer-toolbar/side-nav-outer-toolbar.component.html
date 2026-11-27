@@ -4,7 +4,7 @@
 
   <dx-drawer main-layout-content class="layout-body" position="before" [closeOnOutsideClick]="shaderEnabled" [openedStateMode]="menuMode"
     [revealMode]="menuRevealMode" [minSize]="minMenuSize" [shading]="shaderEnabled" [(opened)]="menuOpened">
-  <app-shell-sidebar main-layout-sidebar [compactMode]="menuOpened" [selectedItem]="selectedRoute" class="dx-swatch-additional"
+  <app-shell-sidebar main-layout-sidebar [compactMode]="!menuOpened" [selectedItem]="selectedRoute" class="dx-swatch-additional"
     *dxTemplate="let dataMenu of 'panel'" (selectedItemChanged)="navigationChanged($event)"
     (openMenu)="navigationClick()">
   </app-shell-sidebar>
