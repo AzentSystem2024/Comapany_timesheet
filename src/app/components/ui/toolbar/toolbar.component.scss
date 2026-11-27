@@ -1,0 +1,3 @@
+.ui-toolbar, .ui-filter-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-2); }
+.ui-toolbar { min-height: 40px; }
+.ui-filter-toolbar { padding: var(--ui-space-3); border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); }

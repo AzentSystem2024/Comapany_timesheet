@@ -1,0 +1,6 @@
+.ui-grid-shell { width: 100%; min-width: 0; border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-md); background: var(--ui-color-surface); overflow: hidden; }
+.ui-grid-shell__header { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-3); padding: var(--ui-space-3) var(--ui-space-4); border-bottom: 1px solid var(--ui-color-border); }
+.ui-grid-shell__title { color: var(--ui-color-text); font-weight: 700; }
+.ui-grid-shell__toolbar { display: flex; align-items: center; gap: var(--ui-space-2); }
+.ui-grid-shell__body { min-width: 0; }
+@media (max-width: 640px) { .ui-grid-shell__header { align-items: flex-start; flex-direction: column; } }

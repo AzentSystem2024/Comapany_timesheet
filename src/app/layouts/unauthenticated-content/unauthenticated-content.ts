@@ -3,13 +3,14 @@ import { Component, NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { SingleCardModule } from 'src/app/layouts';
 import { Router } from '@angular/router';
+import { UiFoundationModule } from 'src/app/components/ui/ui-foundation.module';
 
 @Component({
   selector: 'app-unauthenticated-content',
   template: `
-    <app-single-card [title]="title" [description]="description">
+    <app-auth-layout [title]="title" [description]="description">
       <router-outlet></router-outlet>
-    </app-single-card>
+    </app-auth-layout>
   `,
   styles: [
     `
@@ -52,7 +53,7 @@ export class UnauthenticatedContentComponent {
   }
 }
 @NgModule({
-  imports: [CommonModule, RouterModule, SingleCardModule],
+  imports: [CommonModule, RouterModule, SingleCardModule, UiFoundationModule],
   declarations: [UnauthenticatedContentComponent],
   exports: [UnauthenticatedContentComponent],
 })

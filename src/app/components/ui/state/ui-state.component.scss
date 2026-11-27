@@ -1,0 +1,3 @@
+.ui-state { display: grid; place-items: center; gap: var(--ui-space-2); min-height: 140px; padding: var(--ui-space-6); text-align: center; color: var(--ui-color-text-muted); }
+.ui-state__title { color: var(--ui-color-text); font-weight: 600; }
+.ui-state[data-state='error'] .ui-state__title { color: var(--ui-color-danger); }

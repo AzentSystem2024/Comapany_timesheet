@@ -43,6 +43,7 @@ import { UserLogModule } from './pages/REPORT PAGES/user-log/user-log.component'
 import { CalendarModule } from './pages/calendar/calendar.component';
 import { SecurityPolicyModule } from './pages/SYSTEM PAGES/security-policy/security-policy.component';
 import { ConfigurationModule } from './pages/SYSTEM PAGES/configuration/configuration.component';
+import { UiFoundationModule } from './components/ui/ui-foundation.module';
 
 export function initializeApp(configService: ConfigService) {
   return () => configService.load(); 
@@ -83,6 +84,7 @@ export function initializeApp(configService: ConfigService) {
     CalendarModule,
     SecurityPolicyModule,
     ConfigurationModule,
+    UiFoundationModule,
     DxReportDesignerModule,
   ],
   providers: [

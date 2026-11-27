@@ -30,6 +30,7 @@ import { DxSortableTypes } from 'devextreme-angular/ui/sortable';
 import { InactivityService } from 'src/app/services/inactivity.service';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
 import { ReuseStrategyService } from 'src/app/reuse-strategy.service';
+import { UiFoundationModule } from 'src/app/components/ui/ui-foundation.module';
 
 @Component({
   selector: 'app-side-nav-outer-toolbar',
@@ -263,6 +264,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     DxTabPanelModule,
     DxListModule,
     DxTemplateModule,
+    UiFoundationModule,
   ],
   exports: [SideNavOuterToolbarComponent],
   declarations: [SideNavOuterToolbarComponent],

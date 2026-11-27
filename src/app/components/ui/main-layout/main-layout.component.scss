@@ -1,0 +1,20 @@
+:host { display: block; width: 100%; height: 100%; }
+
+.app-main-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--ui-color-surface-muted);
+}
+
+.app-main-layout__header { flex: 0 0 auto; z-index: 5; }
+.app-main-layout__body { display: flex; flex: 1 1 auto; min-height: 0; }
+.app-main-layout__sidebar { flex: 0 0 auto; min-height: 0; }
+.app-main-layout__content { flex: 1 1 auto; min-width: 0; min-height: 0; }
+
+@media (max-width: 767px) {
+  .app-main-layout__body { display: block; }
+  .app-main-layout__sidebar { position: relative; z-index: 6; }
+}

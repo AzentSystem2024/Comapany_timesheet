@@ -1,0 +1,15 @@
+<div class="app-main-layout">
+  <header class="app-main-layout__header" role="banner">
+    <ng-content select="[main-layout-header]"></ng-content>
+  </header>
+
+  <div class="app-main-layout__body">
+    <aside class="app-main-layout__sidebar" role="navigation" aria-label="Primary navigation">
+      <ng-content select="[main-layout-sidebar]"></ng-content>
+    </aside>
+
+    <main class="app-main-layout__content" role="main">
+      <ng-content select="[main-layout-content]"></ng-content>
+    </main>
+  </div>
+</div>

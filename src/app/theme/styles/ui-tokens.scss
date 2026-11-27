@@ -1,0 +1,24 @@
+/* UI-02 foundation tokens. Existing application variables remain the source of truth for legacy pages. */
+:root {
+  --ui-color-primary: #1a6bad;
+  --ui-color-primary-strong: #145483;
+  --ui-color-text: #1f2937;
+  --ui-color-text-muted: #667085;
+  --ui-color-surface: #ffffff;
+  --ui-color-surface-muted: #f7f9fc;
+  --ui-color-border: #e5e7eb;
+  --ui-color-border-strong: #cbd5e1;
+  --ui-color-danger: #c0392b;
+  --ui-font-size-sm: 0.8125rem;
+  --ui-font-size-xl: 1.5rem;
+  --ui-space-1: 0.25rem;
+  --ui-space-2: 0.5rem;
+  --ui-space-3: 0.75rem;
+  --ui-space-4: 1rem;
+  --ui-space-5: 1.5rem;
+  --ui-space-6: 2rem;
+  --ui-radius-sm: 0.25rem;
+  --ui-radius-md: 0.5rem;
+  --ui-radius-lg: 0.75rem;
+  --ui-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+}

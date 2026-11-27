@@ -1,0 +1,5 @@
+.ui-breadcrumb { color: var(--ui-color-text-muted); font-size: var(--ui-font-size-sm); margin-bottom: var(--ui-space-3); }
+.ui-breadcrumb ol { display: flex; flex-wrap: wrap; gap: var(--ui-space-2); padding: 0; margin: 0; list-style: none; }
+.ui-breadcrumb a { color: var(--ui-color-primary); text-decoration: none; }
+.ui-breadcrumb a:hover { text-decoration: underline; }
+.ui-breadcrumb__separator { margin-left: var(--ui-space-2); color: var(--ui-color-border-strong); }

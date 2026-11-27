@@ -1,12 +1,13 @@
-<app-header class="layout-header" [menuToggleEnabled]="true" (menuToggle)="menuOpened = !menuOpened"
-  [title]="appInfo.title"></app-header>
+<app-main-layout>
+  <app-shell-header main-layout-header [menuToggleEnabled]="true" (menuToggle)="menuOpened = !menuOpened"
+    [title]="appInfo.title"></app-shell-header>
 
-<dx-drawer class="layout-body" position="before" [closeOnOutsideClick]="shaderEnabled" [openedStateMode]="menuMode"
-  [revealMode]="menuRevealMode" [minSize]="minMenuSize" [shading]="shaderEnabled" [(opened)]="menuOpened">
-  <side-navigation-menu [compactMode]="menuOpened" [selectedItem]="selectedRoute" class="dx-swatch-additional"
+  <dx-drawer main-layout-content class="layout-body" position="before" [closeOnOutsideClick]="shaderEnabled" [openedStateMode]="menuMode"
+    [revealMode]="menuRevealMode" [minSize]="minMenuSize" [shading]="shaderEnabled" [(opened)]="menuOpened">
+  <app-shell-sidebar main-layout-sidebar [compactMode]="menuOpened" [selectedItem]="selectedRoute" class="dx-swatch-additional"
     *dxTemplate="let dataMenu of 'panel'" (selectedItemChanged)="navigationChanged($event)"
     (openMenu)="navigationClick()">
-  </side-navigation-menu>
+  </app-shell-sidebar>
   <div class="content m-0 p-0">
     <dx-sortable class="custom-tab" filter=".dx-tab" [data]="tabs" itemOrientation="horizontal"
       dragDirection="horizontal" (onDragStart)="onTabDragStart($event)" (onReorder)="onTabReorder($event)">
@@ -28,4 +29,5 @@
       </div>
     </dx-sortable>
   </div>
-</dx-drawer>
+  </dx-drawer>
+</app-main-layout>
