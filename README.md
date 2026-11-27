@@ -1,27 +1,35 @@
-# Angular
+# Company Timesheet Angular Application
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.1.0.
+Angular 18 application for timesheets, master data, administration, operations and reporting. The application preserves the existing DevExtreme and DevExpress Reporting integrations and hash-based legacy URLs.
 
-## Development server
+## Development
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Run `npm.cmd start` or `node_modules/.bin/ng.cmd serve --configuration development`, then open `http://localhost:4200/`.
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run `npm.cmd run production` for the release build. Output is written to `build/`.
 
-## Running unit tests
+Production font inlining is disabled because external Google Font retrieval must not make builds dependent on network access. Existing font references remain in the application.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Testing
 
-## Running end-to-end tests
+Run `npm.cmd test -- --watch=false --browsers=ChromeHeadless`. A functioning ChromeHeadless environment is required. No end-to-end test runner is currently configured; authenticated regression testing requires a test backend/session.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Run `npm.cmd run lint` for static analysis.
 
-th## Further help
+## Architecture
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- `src/app/core`: session, permissions, route guards, configuration and typed models.
+- `src/app/shared`: reusable UI, forms, grids, dialogs, directives and pipes.
+- `src/app/components/ui`: application shell and reusable presentation components.
+- `src/app/features`: lazy Master, System, Operations, Reports, Analytics, Auth and Profile boundaries.
+- `src/app/pages` and `src/app/services`: compatibility-preserved legacy implementations consumed by feature modules.
+
+Grouped routes are `/master/*`, `/system/*`, `/operations/*` and `/reports/*`. Legacy URLs such as `/employee-master`, `/timesheet`, `/user`, `/report-viewer/:reportName` and `/report-designer` redirect to grouped equivalents.
+
+See [current architecture](docs/ui-restructuring/current-architecture.md), [target architecture](docs/ui-restructuring/target-architecture.md), [feature parity matrix](docs/ui-restructuring/feature-parity-matrix.md), [performance record](docs/ui-restructuring/performance-optimization.md) and [release readiness](docs/ui-restructuring/release-readiness.md).
+
+## Rollback
+
+Record the deployed commit and build artifact. To roll back, redeploy the prior artifact/commit. Keep compatibility redirects and legacy implementation files until authenticated bookmark and report-viewer regression checks pass.

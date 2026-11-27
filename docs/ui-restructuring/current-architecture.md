@@ -41,3 +41,11 @@ Observed patterns include DataGrid CRUD with popup/form editing, filter rows/hea
 - Only one focused unit spec was found (`viewer.component.spec.ts`); the legacy e2e spec expects the Angular welcome message and is not evidence of production behavior.
 
 These are baseline observations, not changes made by this assessment.
+
+## Implemented restructuring update
+
+The current application now has lazy feature NgModule boundaries under `src/app/features` for Master, Operations, System, Reports and Home/Analytics. The root module no longer imports the major business page modules. Legacy page modules remain the implementation source inside those feature boundaries until authenticated regression coverage supports deeper physical relocation.
+
+`src/app/core` provides the session adapter, centralized authorization service, guards, navigation metadata and typed permission/business models. `src/app/shared` and `src/app/components/ui` provide the reusable shell and presentation foundation.
+
+The production build disables external font inlining to avoid network-dependent release builds. See [performance-optimization.md](./performance-optimization.md) and [release-readiness.md](./release-readiness.md) for current measurements and verification limits.
