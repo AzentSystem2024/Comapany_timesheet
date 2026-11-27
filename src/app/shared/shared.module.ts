@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { UiFoundationModule } from '../components/ui/ui-foundation.module';
+import { UiFoundationModule } from './ui/ui-foundation.module';
 import { HasPermissionDirective } from './directives/has-permission.directive';
 import { CanPerformPipe } from './pipes/can-perform.pipe';
 

@@ -5,7 +5,7 @@ import notify from 'devextreme/ui/notify';
 import { DxValidatorComponent, DxFileUploaderComponent, DxValidationGroupComponent } from 'devextreme-angular';
 import { MasterReportService } from '../../../master/master-report.service';
 import CountryList from 'country-list-with-dial-code-and-flag';
-import { UserComponent } from '../user/user.component';
+import { UserComponent } from '../user.component';
 import { ResetPasswordComponent } from '../../../auth/reset-password/reset-password.component';
 
 @Component({

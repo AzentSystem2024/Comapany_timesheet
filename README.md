@@ -22,9 +22,9 @@ Run `npm.cmd run lint` for static analysis.
 
 - `src/app/core`: session, permissions, route guards, configuration and typed models.
 - `src/app/shared`: reusable UI, forms, grids, dialogs, directives and pipes.
-- `src/app/components/ui`: application shell and reusable presentation components.
+- `src/app/shared/ui`: application shell and reusable presentation components.
 - `src/app/features`: lazy Master, System, Operations, Reports, Analytics, Auth and Profile boundaries.
-- `src/app/pages` and `src/app/services`: compatibility-preserved legacy implementations consumed by feature modules.
+- `src/app/services`: compatibility-preserved application services consumed by feature modules while service ownership is migrated into Core and feature data-access folders.
 
 Grouped routes are `/master/*`, `/system/*`, `/operations/*` and `/reports/*`. Legacy URLs such as `/employee-master`, `/timesheet`, `/user`, `/report-viewer/:reportName` and `/report-designer` redirect to grouped equivalents.
 

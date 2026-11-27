@@ -14,6 +14,7 @@ import { InactivityService } from 'src/app/services/inactivity.service';
 import { firstValueFrom } from 'rxjs';
 import { UserService } from 'src/app/services/user.service';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
+import { SessionService } from 'src/app/core/session/session.service';
 
 @Component({
   selector: 'app-login-form',
@@ -76,6 +77,7 @@ export class LoginFormComponent implements OnInit {
     private SystemService: SystemServicesService,
     private dataService: DataService,
     private userservice: MasterReportService,
+    private session: SessionService,
   ) {
     this.formData = {};
     this.themeService.isDark.subscribe((value: boolean) => {
@@ -386,14 +388,7 @@ export class LoginFormComponent implements OnInit {
     const { data, menus } = response;
 
     // ====== Store in session storage ======
-    sessionStorage.setItem('loginName', data.LoginName);
-    sessionStorage.setItem('UserID', data.UserID);
-    sessionStorage.setItem('UserPhoto', data.PhotoFile);
-    sessionStorage.setItem('AuthToken', data.Token);
-
-    localStorage.setItem('logData', JSON.stringify(data));
-    localStorage.setItem('Token', JSON.stringify(data.Token));
-    localStorage.setItem('sidemenuItems', JSON.stringify(menus));
+    this.session.storeAuthenticatedSession(data, menus);
 
     this.authService.setUserData(data);
   }
@@ -401,7 +396,7 @@ export class LoginFormComponent implements OnInit {
     this.inactive.setUserLoggedIn(true);
     this.sharedService.triggerLoadComponent(false);
 
-    const logData = JSON.parse(localStorage.getItem('logData') || '{}');
+    const logData = this.session.readLogData();
     const email = logData.emailID || logData.EmailID || logData.emailId || '';
     const empName = logData.employeeName || logData.EmployeeName || '';
 

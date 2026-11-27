@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
 import { routePermission } from '../../core/navigation/route-permission.data';
-import { UserComponent } from './users/user/user.component';
-import { UserLevelMasterComponent } from './user-roles/user-role-master/user-role-master.component';
-import { SecurityPolicyComponent } from './security-policy/security-policy/security-policy.component';
-import { ConfigurationComponent } from './configuration/configuration/configuration.component';
+import { UserComponent } from './users/user.component';
+import { UserLevelMasterComponent } from './user-roles/user-role-master.component';
+import { SecurityPolicyComponent } from './security-policy/security-policy.component';
+import { ConfigurationComponent } from './configuration/configuration.component';
 
 export const SYSTEM_ROUTES: Routes = [
   { path: 'users', component: UserComponent, data: routePermission('user') },

@@ -11,10 +11,7 @@ export class AuthorizationService {
   isAdminUser(): boolean { return this.session.isAdmin(); }
 
   get menuItems(): MenuPermissionRecord[] {
-    try {
-      const value = JSON.parse(localStorage.getItem('sidemenuItems') || '[]');
-      return Array.isArray(value) ? value : [];
-    } catch { return []; }
+    return this.session.readMenuItems<MenuPermissionRecord>();
   }
 
   requirementFromRoute(route: ActivatedRouteSnapshot): PermissionRequirement | null {

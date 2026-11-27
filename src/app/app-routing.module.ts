@@ -6,7 +6,7 @@ import {
   CreateAccountFormComponent,
   ChangePasswordFormComponent,
 } from './components';
-import { AuthGuardService } from './services';
+import { AuthGuardService } from './core/auth/auth.service';
 import {
   SideNavOuterToolbarComponent,
   UnauthenticatedContentComponent,

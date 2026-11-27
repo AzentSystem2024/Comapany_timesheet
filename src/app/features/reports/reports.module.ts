@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { TimesheetSummaryComponent } from './timesheet-summary/timesheet-summary/timesheet-summary.component';
-import { AttendanceComponent } from './attendance-summary/attendance/attendance.component';
+import { TimesheetSummaryComponent } from './timesheet-summary/timesheet-summary.component';
+import { AttendanceComponent } from './attendance-summary/attendance.component';
 import { LibraryModule } from 'src/app/components/library/library.module';
 import { UtilsModule } from 'src/app/components/utils/utils.module';
 import { REPORTS_ROUTES } from './routes';

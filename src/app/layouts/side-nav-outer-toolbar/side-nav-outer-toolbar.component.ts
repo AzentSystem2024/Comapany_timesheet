@@ -12,6 +12,7 @@ import { DxSortableTypes } from 'devextreme-angular/ui/sortable';
 import { InactivityService } from 'src/app/services/inactivity.service';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
 import { ReuseStrategyService } from 'src/app/reuse-strategy.service';
+import { SessionService } from 'src/app/core/session/session.service';
 
 @Component({
   selector: 'app-side-nav-outer-toolbar',
@@ -52,6 +53,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     private dataService: DataService,
     private customReuseStrategy: CustomReuseStrategy,
     private reuseStrategyService: ReuseStrategyService
+    , private session: SessionService
   ) {
     this.routerSubscription = this.router.events.subscribe((event: Event) => {
       if (event instanceof NavigationEnd) {
@@ -62,7 +64,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    const logData = JSON.parse(localStorage.getItem('logData') || '{}');
+    const logData = this.session.readLogData();
     const email = logData.emailID || logData.EmailID || logData.emailId || '';
     const empName = logData.employeeName || logData.EmployeeName || '';
     const isAdmin =
@@ -93,8 +95,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   }
 
   handleUnload = () => {
-    localStorage.clear();
-    sessionStorage.clear();
+    this.session.clear();
   };
 
   ngOnDestroy(): void {
@@ -199,7 +200,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   }
 
   closeButtonHandler(tab: any) {
-    const logData = JSON.parse(localStorage.getItem('logData') || '{}');
+    const logData = this.session.readLogData();
     const email = logData.emailID || logData.EmailID || logData.emailId || '';
     const empName = logData.employeeName || logData.EmployeeName || '';
     const isAdmin =

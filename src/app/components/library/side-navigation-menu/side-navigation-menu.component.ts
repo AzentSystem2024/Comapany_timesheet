@@ -5,6 +5,7 @@ import { DxTreeViewComponent, DxTreeViewTypes } from 'devextreme-angular/ui/tree
 import * as events from 'devextreme/events';
 import { AnyARecord } from 'dns';
 import { AuthorizationService } from 'src/app/core/permissions/authorization.service';
+import { SessionService } from 'src/app/core/session/session.service';
 
 @Component({
   selector: 'side-navigation-menu',
@@ -63,12 +64,12 @@ export class SideNavigationMenuComponent
     private elementRef: ElementRef,
     private AuthService: AuthService,
     private dataservice: DataService,
-    private authorization: AuthorizationService
+    private authorization: AuthorizationService,
+    private session: SessionService
   ) { }
 
   ngOnInit(): void {
-    const rawMenu = localStorage.getItem('sidemenuItems');
-    let navItems = rawMenu ? JSON.parse(rawMenu) : [];
+    let navItems = this.session.readMenuItems<any>();
 
     navItems.forEach((m: any) => {
       if (m.path === 'speciality') { m.path = 'projects'; m.text = 'Projects'; }
@@ -208,7 +209,7 @@ export class SideNavigationMenuComponent
     if (opsCalendar) navItems.push(opsCalendar);
     // ----------------------------------
 
-    const logData = JSON.parse(localStorage.getItem('logData') || '{}');
+    const logData = this.session.readLogData();
     const email = logData.emailID || logData.EmailID || logData.emailId || '';
     const empName = logData.employeeName || logData.EmployeeName || '';
     const isAdmin = this.authorization.isAdminUser();

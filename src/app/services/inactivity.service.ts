@@ -4,6 +4,7 @@ import { AuthService } from './auth.service';
 import notify from 'devextreme/ui/notify';
 import { confirm, custom } from 'devextreme/ui/dialog';
 import { SystemServicesService } from '../features/system/system-services.service';
+import { SessionService } from '../core/session/session.service';
 
 @Injectable({
   providedIn: 'root',
@@ -20,6 +21,7 @@ export class InactivityService {
     private ngZone: NgZone,
     private router: Router,
     private systemservice: SystemServicesService,
+    private session: SessionService,
   ) {}
 
   // Called by interceptor
@@ -32,7 +34,7 @@ export class InactivityService {
   }
 
   startTheInactiveService() {
-    if (!sessionStorage.getItem('AuthToken')) {
+    if (!this.session.getToken()) {
       this.setUserLoggedIn(false);
       return;
     }
@@ -42,7 +44,7 @@ export class InactivityService {
 
   // Fetch session timeout duration
   get_securityPolicy_List() {
-    const userid = sessionStorage.getItem('UserID');
+    const userid = this.session.getUserId();
     this.systemservice
       .get_securityPolicy_List(userid)
       .subscribe({
@@ -91,7 +93,7 @@ export class InactivityService {
 
   // Auto logout
   logout() {
-    const token = sessionStorage.getItem('AuthToken');
+    const token = this.session.getToken();
 
     if (!token || this.logoutInProgress) {
       return;
@@ -109,9 +111,7 @@ export class InactivityService {
 
   private finishTimeoutLogout() {
       // Clear storage immediately so refresh logs out
-      localStorage.removeItem('sidemenuItems');
-      localStorage.clear();
-      sessionStorage.clear();
+      this.session.clear();
 
       // Show popup AFTER clearing
       const dialog = custom({
@@ -138,13 +138,13 @@ export class InactivityService {
       clearTimeout(this.timeoutId);
     }
 
-    if (!this.isUserLoggedIn || !sessionStorage.getItem('AuthToken')) {
+    if (!this.isUserLoggedIn || !this.session.getToken()) {
       this.timeoutId = null;
       return;
     }
 
     this.timeoutId = setTimeout(() => {
-      if (this.isUserLoggedIn && sessionStorage.getItem('AuthToken') && !this.apiInProgress) {
+      if (this.isUserLoggedIn && this.session.getToken() && !this.apiInProgress) {
         this.ngZone.run(() => this.logout());
       } else {
         this.resetTimer();

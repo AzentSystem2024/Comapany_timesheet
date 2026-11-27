@@ -6,6 +6,7 @@ import { BehaviorSubject } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 import { ConfigService } from './config.service';
+import { SessionService } from '../core/session/session.service';
 
 export interface IUser {
   email: string;
@@ -45,6 +46,7 @@ export class AuthService {
     private router: Router,
     private http: HttpClient,
     private config: ConfigService,
+    private session: SessionService,
   ) { }
 
   private get BaseURL(): string {
@@ -52,11 +54,11 @@ export class AuthService {
   }
 
   get loginName(): string {
-    return sessionStorage.getItem('loginName') || '';
+    return this.session.getLoginName();
   }
 
   set loginName(value: string) {
-    sessionStorage.setItem('loginName', value);
+    this.session.setLoginName(value);
   }
 
   // Existing logic: based on user object
@@ -67,7 +69,7 @@ export class AuthService {
   //  New logic: based on localStorage token (for guard)
   get isTokenValid(): boolean {
     try {
-      const token = sessionStorage.getItem('AuthToken') || '';
+      const token = this.session.getToken() || '';
       console.log('Checking token validity:', token);
       return !!token;
     } catch {
@@ -214,7 +216,7 @@ export class AuthService {
 
   logOut() {
     const API_URL = `${this.BaseURL}Employee/logout`;
-    const token = JSON.parse(localStorage.getItem('logData') || '{}')?.Token;
+    const token = this.session.readLogData()['Token'];
     const ReqBody = { Token: token };
     return this.http.post(API_URL, ReqBody);
   }

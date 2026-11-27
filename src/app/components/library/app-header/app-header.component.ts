@@ -3,6 +3,7 @@ import { AuthService, DataService, IUser } from 'src/app/services';
 
 import { Router } from '@angular/router';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
+import { SessionService } from 'src/app/core/session/session.service';
 
 @Component({
   selector: 'app-header',
@@ -37,9 +38,7 @@ export class AppHeaderComponent implements OnInit {
         this.authService.logOut().subscribe((response: any) => {
           if (response) {
             // Clear storage
-            localStorage.removeItem('sidemenuItems');
-            localStorage.clear();
-            sessionStorage.clear();
+            this.session.clear();
             // Clear stored routes again to ensure no leftovers
             this.reuseStrategy.clearStoredData();
             // Navigate to the login page directly for a smooth refresh
@@ -55,6 +54,7 @@ export class AppHeaderComponent implements OnInit {
     private router: Router,
     private reuseStrategy: CustomReuseStrategy,
     private dataservice: DataService,
+    private session: SessionService,
   ) {}
 
   ngOnInit() {
@@ -64,7 +64,7 @@ export class AppHeaderComponent implements OnInit {
         this.user = response.data;
         this.user.name = this.authService.loginName; // Bind loginName
         // Get UserPhoto from sessionStorage
-        const storedUserPhoto = sessionStorage.getItem('UserPhoto');
+        const storedUserPhoto = this.session.getUserPhoto();
 
         // Set avatarUrl: use storedUserPhoto if available, otherwise default to initials icon
         const hasPhoto = storedUserPhoto && storedUserPhoto !== 'null' && storedUserPhoto !== 'undefined' && storedUserPhoto !== '';
@@ -73,7 +73,7 @@ export class AppHeaderComponent implements OnInit {
           : `https://ui-avatars.com/api/?name=${this.user.name || 'User'}&background=F44336&color=fff&rounded=true`;
 
         // Check if admin and remove Change Password (REMOVED - Admin can now change password)
-        const logData = JSON.parse(localStorage.getItem('logData') || '{}');
+        const logData = this.session.readLogData();
         const email = logData.emailID || logData.EmailID || logData.emailId || '';
         const empName = logData.employeeName || logData.EmployeeName || this.user.name || '';
         const isAdmin = logData.isAdmin === true || logData.isAdmin === 1;
