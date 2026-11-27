@@ -20,6 +20,7 @@ import {
 import { DxTabPanelModule } from 'devextreme-angular';
 import * as events from 'devextreme/events';
 import { AnyARecord } from 'dns';
+import { AuthorizationService } from 'src/app/core/permissions/authorization.service';
 
 @Component({
   selector: 'side-navigation-menu',
@@ -78,7 +79,8 @@ export class SideNavigationMenuComponent
   constructor(
     private elementRef: ElementRef,
     private AuthService: AuthService,
-    private dataservice: DataService
+    private dataservice: DataService,
+    private authorization: AuthorizationService
   ) { }
 
   ngOnInit(): void {
@@ -226,24 +228,9 @@ export class SideNavigationMenuComponent
     const logData = JSON.parse(localStorage.getItem('logData') || '{}');
     const email = logData.emailID || logData.EmailID || logData.emailId || '';
     const empName = logData.employeeName || logData.EmployeeName || '';
-    const isAdmin = logData.isAdmin === true || logData.isAdmin === 1;
+    const isAdmin = this.authorization.isAdminUser();
 
-    if (!isAdmin) {
-      navItems = navItems.filter((m: any) =>
-        !(
-          m.text === 'Reports' ||
-          m.text === 'Sidebar Reports' ||
-          (m.MenuName && m.MenuName.includes('Report')) ||
-          m.path === 'timesheet-summary' ||
-          m.path === 'report-designer' ||
-          m.text === 'System' ||
-          (m.MenuName && m.MenuName.includes('System')) ||
-          m.path === 'security-policy' ||
-          m.path === 'configuration' ||
-          m.GroupID === systemMenu.id
-        )
-      );
-    }
+    if (!isAdmin) navItems = navItems.filter((m: any) => this.authorization.visible(m));
 
     this.navigation = navItems;
     const defaultPath = isAdmin ? 'employee-master' : 'timesheet';

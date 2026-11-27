@@ -44,6 +44,7 @@ import { CalendarModule } from './pages/calendar/calendar.component';
 import { SecurityPolicyModule } from './pages/SYSTEM PAGES/security-policy/security-policy.component';
 import { ConfigurationModule } from './pages/SYSTEM PAGES/configuration/configuration.component';
 import { UiFoundationModule } from './components/ui/ui-foundation.module';
+import { SharedModule } from './shared/shared.module';
 
 export function initializeApp(configService: ConfigService) {
   return () => configService.load(); 
@@ -85,6 +86,7 @@ export function initializeApp(configService: ConfigService) {
     SecurityPolicyModule,
     ConfigurationModule,
     UiFoundationModule,
+    SharedModule,
     DxReportDesignerModule,
   ],
   providers: [

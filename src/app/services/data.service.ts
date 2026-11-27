@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { ConfigService } from './config.service';
+import { AuthorizationService } from '../core/permissions/authorization.service';
 
 const Token = JSON.parse(localStorage.getItem('Token') || '{}');
 const version = '0.01';
@@ -17,6 +18,7 @@ export class DataService {
     private http: HttpClient,
     private router: Router,
     private config: ConfigService,
+    private authorization: AuthorizationService,
   ) {}
 
   private get BaseURL(): string {
@@ -273,25 +275,12 @@ export class DataService {
   }
 
   getMenuPrevilages(path: string) {
-    try {
-      const menuItems = JSON.parse(
-        localStorage.getItem('sidemenuItems') || '[]',
-      );
-      const menuItem = menuItems.find((item: any) => item.path === path);
-
-      if (menuItem) {
-        const previlages = {
-          CanAdd: !!menuItem.CanAdd,
-          CanEdit: !!menuItem.CanEdit,
-          CanDelete: !!menuItem.CanDelete,
-        };
-        return previlages;
-      }
-      return null;
-    } catch (err) {
-      console.error(err);
-      return null;
-    }
+    const menuItem = this.authorization.find(path);
+    return menuItem ? {
+      CanAdd: menuItem.CanAdd === true || menuItem.CanAdd === 1,
+      CanEdit: menuItem.CanEdit === true || menuItem.CanEdit === 1,
+      CanDelete: menuItem.CanDelete === true || menuItem.CanDelete === 1,
+    } : null;
   }
 
   // ================ list of ledger group ==============

@@ -32,6 +32,7 @@ import { AttendanceComponent } from './pages/REPORT PAGES/attendance/attendance.
 import { UserLogComponent } from './pages/REPORT PAGES/user-log/user-log.component';
 import { CalendarComponent } from './pages/calendar/calendar.component';
 import { ReportDesignerComponent } from './report-designer/report-designer.component';
+import { PermissionGuard } from './core/guards/permission.guard';
 
 const routes: Routes = [
   {
@@ -80,49 +81,82 @@ const routes: Routes = [
     component: SideNavOuterToolbarComponent,
     children: [
       {
+        path: 'master',
+        canActivate: [AuthGuardService],
+        canActivateChild: [PermissionGuard],
+        loadChildren: () => import('./routing/master.routes').then((m) => m.MASTER_ROUTES),
+      },
+      {
+        path: 'system',
+        canActivate: [AuthGuardService],
+        canActivateChild: [PermissionGuard],
+        loadChildren: () => import('./routing/system.routes').then((m) => m.SYSTEM_ROUTES),
+      },
+      {
+        path: 'operations',
+        canActivate: [AuthGuardService],
+        canActivateChild: [PermissionGuard],
+        loadChildren: () => import('./routing/operations.routes').then((m) => m.OPERATIONS_ROUTES),
+      },
+      {
+        path: 'reports',
+        canActivate: [AuthGuardService],
+        canActivateChild: [PermissionGuard],
+        loadChildren: () => import('./routing/reports.routes').then((m) => m.REPORTS_ROUTES),
+      },
+      {
         path: 'security-policy',
         component: SecurityPolicyComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'security-policy', action: 'view' } },
       },
       {
         path: 'configuration',
         component: ConfigurationComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'configuration', action: 'view' } },
       },
       {
         path: 'user-levels-Master',
         component: UserLevelMasterComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'user-levels-Master', action: 'view' } },
       },
       {
         path: 'timesheet',
         component: TimeSheetComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'timesheet', action: 'view' } },
       },
       {
         path: 'user',
         component: UserComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'user', action: 'view' } },
       },
       {
         path: 'facility-page',
         component: EmployeeMasterComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'employee-master', action: 'view' } },
       },
       {
         path: 'employee-master',
         component: EmployeeMasterComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'employee-master', action: 'view' } },
       },
       {
         path: 'projects',
         component: ProjectsComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'projects', action: 'view' } },
       },
       {
         path: 'designation',
         component: DesignationComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'designation', action: 'view' } },
       },
       {
         path: 'change-password',
@@ -131,12 +165,14 @@ const routes: Routes = [
       {
         path: 'user-log',
         component: UserLogComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'user-log', action: 'view' } },
       },
       {
         path: 'calendar',
         component: CalendarComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'calendar', action: 'view' } },
       },
       {
         path: 'speciality',
@@ -157,7 +193,8 @@ const routes: Routes = [
       {
         path: 'analytics-dashboard',
         component: AnalyticsDashboardComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'analytics-dashboard', action: 'view' } },
       },
       {
         path: 'sign-in-form',
@@ -182,27 +219,32 @@ const routes: Routes = [
       {
         path: 'timesheet-summary',
         component: TimesheetSummaryComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'timesheet-summary', action: 'view' } },
       },
       {
         path: 'attendance',
         component: AttendanceComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'attendance', action: 'view' } },
       },
       {
         path: 'report-designer',
         component: ReportDesignerComponent,
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'report-designer', action: 'view' } },
       },
       {
         path: 'report-dashboard',
         loadComponent: () => import('./pages/dashboard/dashboard.component').then(m => m.DashboardComponent),
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'report-dashboard', action: 'view' } },
       },
       {
         path: 'report-viewer/:reportName',
         loadComponent: () => import('./pages/viewer/viewer.component').then(m => m.ViewerComponent),
-        canActivate: [AuthGuardService],
+        canActivate: [AuthGuardService, PermissionGuard],
+        data: { permission: { path: 'report-viewer', action: 'view' } },
       },
       {
         path: '**',
