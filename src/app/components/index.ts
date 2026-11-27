@@ -23,3 +23,5 @@ export * from './utils/form-photo-uploader/form-photo-uploader.component';
 export * from './utils/form-popup/form-popup.component';
 export * from './utils/form-textbox/form-textbox.component';
 export * from './utils/toolbar-form/toolbar-form.component';
+export * from './library/library.module';
+export * from './utils/utils.module';

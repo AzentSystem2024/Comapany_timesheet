@@ -1,34 +1,14 @@
-import {
-  Component, NgModule, Input, OnInit,
-} from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  DxButtonModule,
-  DxFormModule,
-  DxLoadPanelModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxTextAreaModule,
-  DxToolbarModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
-import {
-  StatusIndicatorModule,
-  FormItemDateModule,
-  FormTextboxModule,
-} from 'src/app/components';
-import { taskPriorityList, taskStatusList } from 'src/app/types/task';
-import { Task } from 'src/app/types/task';
+import { taskPriorityList, taskStatusList, Task } from 'src/app/types/task';
 import { getSizeQualifier } from 'src/app/services/screen.service';
 import { DxButtonTypes } from 'devextreme-angular/ui/button';
 import { ScreenService } from '../../../services';
-import { ToolbarFormModule } from 'src/app/components/utils/toolbar-form/toolbar-form.component';
 
 @Component({
   selector: 'task-form',
   templateUrl: './task-form.component.html',
-  styleUrls: ['./task-form.component.scss'],
-})
+  styleUrls: ['./task-form.component.scss'] })
 export class TaskFormComponent implements OnInit {
   @Input() task: Task;
 
@@ -56,7 +36,7 @@ export class TaskFormComponent implements OnInit {
     this.isEditing = true;
   };
 
-  handleSaveClick = ({ validationGroup }: DxButtonTypes.ClickEvent) => {
+  handleSaveClick = ({ validationGroup }: any) => {
     if(!validationGroup.validate().isValid) return;
     this.savedData = null;
     this.isEditing = false;
@@ -69,26 +49,3 @@ export class TaskFormComponent implements OnInit {
 
   getNewTaskData = ()=> ({ ...this.task });
 }
-
-@NgModule({
-  imports: [
-    DxButtonModule,
-    DxFormModule,
-    DxLoadPanelModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    DxTextAreaModule,
-    DxToolbarModule,
-    DxValidatorModule,
-
-    FormTextboxModule,
-    StatusIndicatorModule,
-    FormItemDateModule,
-    ToolbarFormModule,
-    CommonModule,
-  ],
-  providers: [],
-  exports: [TaskFormComponent],
-  declarations: [TaskFormComponent],
-})
-export class TaskFormModule { }

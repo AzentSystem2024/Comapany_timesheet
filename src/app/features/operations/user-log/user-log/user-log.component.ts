@@ -1,4 +1,4 @@
-import { Component, NgModule, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
@@ -146,16 +146,3 @@ export class UserLogComponent implements OnInit {
     });
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxDateBoxModule,
-    DxPopupModule
-  ],
-  declarations: [UserLogComponent],
-  exports: [UserLogComponent]
-})
-export class UserLogModule { }

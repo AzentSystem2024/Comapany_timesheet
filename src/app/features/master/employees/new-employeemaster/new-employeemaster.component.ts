@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MasterReportService } from '../../master-report.service';
 import {
   DxCheckBoxModule,
@@ -19,8 +19,7 @@ import { SystemServicesService } from '../../../system/system-services.service';
 @Component({
   selector: 'app-new-employeemaster',
   templateUrl: './new-employeemaster.component.html',
-  styleUrls: ['./new-employeemaster.component.scss'],
-})
+  styleUrls: ['./new-employeemaster.component.scss'] })
 export class NewEmployeemasterComponent implements OnInit {
   maxDateOfBirth: Date;
   designationOptions: any[] = [];
@@ -181,8 +180,7 @@ export class NewEmployeemasterComponent implements OnInit {
     IsWorking: true,
     isAdmin: false,
     IsTwoFactorEnabled: false,
-    Remarks: '',
-  };
+    Remarks: '' };
 
   newEmployeeData: any = { ...this.defaultEmployeeData };
 
@@ -209,7 +207,7 @@ export class NewEmployeemasterComponent implements OnInit {
     const target = event.target as HTMLInputElement;
     const sanitizedValue = target.value
       .replace(/[^a-zA-Z\s]/g, '')
-      .replace(/\s{2,}/g, ' ')
+      .replace(/\s{2 }/g, ' ')
       .replace(/^\s+/g, '');
 
     target.value = sanitizedValue;
@@ -240,22 +238,3 @@ export class NewEmployeemasterComponent implements OnInit {
     });
   };
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxCheckBoxModule,
-    DxDateBoxModule,
-    DxNumberBoxModule,
-    DxSelectBoxModule,
-    DxTextAreaModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-    DxButtonModule,
-    DxSwitchModule,
-    DxValidationGroupModule
-  ],
-  declarations: [NewEmployeemasterComponent],
-  exports: [NewEmployeemasterComponent],
-})
-export class NewEmployeemasterModule { }

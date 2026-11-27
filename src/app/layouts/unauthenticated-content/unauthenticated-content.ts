@@ -1,9 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { SingleCardModule } from 'src/app/layouts';
 import { Router } from '@angular/router';
-import { UiFoundationModule } from 'src/app/components/ui/ui-foundation.module';
 
 @Component({
   selector: 'app-unauthenticated-content',
@@ -19,8 +17,7 @@ import { UiFoundationModule } from 'src/app/components/ui/ui-foundation.module';
         height: 100%;
       }
     `,
-  ],
-})
+  ] })
 export class UnauthenticatedContentComponent {
   constructor(private router: Router) {}
 
@@ -52,9 +49,3 @@ export class UnauthenticatedContentComponent {
     }
   }
 }
-@NgModule({
-  imports: [CommonModule, RouterModule, SingleCardModule, UiFoundationModule],
-  declarations: [UnauthenticatedContentComponent],
-  exports: [UnauthenticatedContentComponent],
-})
-export class UnauthenticatedContentModule {}

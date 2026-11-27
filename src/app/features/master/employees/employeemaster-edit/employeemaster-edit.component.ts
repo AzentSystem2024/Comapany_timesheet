@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, NgModule, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import {
   DxCheckBoxModule,
   DxDateBoxModule,
@@ -22,8 +22,7 @@ import { SystemServicesService } from '../../../system/system-services.service';
 @Component({
   selector: 'app-employeemaster-edit',
   templateUrl: './employeemaster-edit.component.html',
-  styleUrls: ['./employeemaster-edit.component.scss'],
-})
+  styleUrls: ['./employeemaster-edit.component.scss'] })
 export class EmployeemasterEditComponent implements OnChanges, OnInit {
   @ViewChild('validationGroup', { static: true }) validationGroup!: DxValidationGroupComponent;
   @ViewChild('passwordTextBox') passwordTextBox!: any;
@@ -209,7 +208,7 @@ export class EmployeemasterEditComponent implements OnChanges, OnInit {
     const target = event.target as HTMLInputElement;
     const sanitizedValue = target.value
       .replace(/[^a-zA-Z\s]/g, '')
-      .replace(/\s{2,}/g, ' ')
+      .replace(/\s{2 }/g, ' ')
       .replace(/^\s+/g, '');
 
     target.value = sanitizedValue;
@@ -335,23 +334,3 @@ export class EmployeemasterEditComponent implements OnChanges, OnInit {
   }
 
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxCheckBoxModule,
-    DxDateBoxModule,
-    DxNumberBoxModule,
-    DxSelectBoxModule,
-    DxTextAreaModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-    DxButtonModule,
-    DxValidationGroupModule,
-    DxSwitchModule,
-    DxPopupModule
-  ],
-  declarations: [EmployeemasterEditComponent],
-  exports: [EmployeemasterEditComponent],
-})
-export class EmployeemasterEditModule { }

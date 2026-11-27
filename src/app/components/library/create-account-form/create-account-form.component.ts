@@ -1,8 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-
-import { LoginOauthModule } from 'src/app/components/library/login-oauth/login-oauth.component';
 import { ValidationCallbackData } from 'devextreme-angular/common';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
@@ -14,8 +12,7 @@ import { MasterReportService } from 'src/app/features/master/master-report.servi
 @Component({
   selector: 'app-create-account-form',
   templateUrl: './create-account-form.component.html',
-  styleUrls: ['./create-account-form.component.scss'],
-})
+  styleUrls: ['./create-account-form.component.scss'] })
 export class CreateAccountFormComponent implements OnInit {
   @Input() redirectLink = '/auth/login';
   @Input() buttonLink = '/auth/login';
@@ -59,16 +56,3 @@ export class CreateAccountFormComponent implements OnInit {
     });
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    RouterModule,
-    LoginOauthModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-    DxSelectBoxModule,
-  ],
-  declarations: [CreateAccountFormComponent],
-  exports: [CreateAccountFormComponent],
-})
-export class CreateAccountFormModule { }

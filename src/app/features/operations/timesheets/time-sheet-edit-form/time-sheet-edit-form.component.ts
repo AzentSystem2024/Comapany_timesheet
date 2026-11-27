@@ -1,20 +1,17 @@
 import { CommonModule } from '@angular/common';
 import {
-  ReactiveFormsModule,
-} from '@angular/forms';
+  ReactiveFormsModule } from '@angular/forms';
 import {
   AfterViewChecked,
   ChangeDetectorRef,
   Component,
   EventEmitter,
   Input,
-  NgModule,
   OnChanges,
   OnInit,
   Output,
   SimpleChanges,
-  ViewChild,
-} from '@angular/core';
+  ViewChild } from '@angular/core';
 import notify from 'devextreme/ui/notify';
 import {
   DxSelectBoxModule,
@@ -33,8 +30,7 @@ import { MasterReportService } from 'src/app/features/master/master-report.servi
 @Component({
   selector: 'app-time-sheet-edit-form',
   templateUrl: './time-sheet-edit-form.component.html',
-  styleUrls: ['./time-sheet-edit-form.component.scss'],
-})
+  styleUrls: ['./time-sheet-edit-form.component.scss'] })
 export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewChecked {
   @ViewChild('validationGroup', { static: true })
   validationGroup!: DxValidationGroupComponent;

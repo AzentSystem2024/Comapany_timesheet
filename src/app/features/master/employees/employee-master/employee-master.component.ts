@@ -1,35 +1,12 @@
 import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectorRef,
-  Component,
-  NgModule,
-  OnDestroy,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
-import {
-  DxDataGridModule,
-  DxButtonModule,
-  DxDropDownButtonModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxLookupModule,
-  DxDataGridComponent,
-  DxPopupModule,
-} from 'devextreme-angular';
-import { FormPopupModule } from 'src/app/components';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxDataGridComponent } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { confirm } from 'devextreme/ui/dialog';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { MasterReportService } from '../../master-report.service';
-import {
-  NewEmployeemasterComponent,
-  NewEmployeemasterModule,
-} from '../new-employeemaster/new-employeemaster.component';
-import {
-  EmployeemasterEditComponent,
-  EmployeemasterEditModule,
-} from '../employeemaster-edit/employeemaster-edit.component';
+import { NewEmployeemasterComponent } from '../new-employeemaster/new-employeemaster.component';
+import { EmployeemasterEditComponent } from '../employeemaster-edit/employeemaster-edit.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from 'src/app/services';
@@ -38,8 +15,7 @@ import { DataService } from 'src/app/services';
   selector: 'app-employee-master',
   templateUrl: './employee-master.component.html',
   styleUrls: ['./employee-master.component.scss'],
-  providers: [MasterReportService, ReportService, DataService],
-})
+  providers: [MasterReportService, ReportService, DataService] })
 export class EmployeeMasterComponent {
   @ViewChild(DxDataGridComponent, { static: true })
   dataGrid!: DxDataGridComponent;
@@ -64,10 +40,8 @@ export class EmployeeMasterComponent {
       new Promise((resolve, reject) => {
         this.service.get_Employee_List().subscribe({
           next: (res: any) => resolve(res.data || res),
-          error: (err: any) => reject(err),
-        });
-      }),
-  });
+          error: (err: any) => reject(err) });
+      }) });
   addButtonOptions: any;
 
   isFilterRowVisible: boolean = false;
@@ -96,8 +70,7 @@ export class EmployeeMasterComponent {
       hint: 'Add new entry',
       disabled: false,
       onClick: () => this.show_new_Form(),
-      elementAttr: { class: 'add-button' },
-    };
+      elementAttr: { class: 'add-button' } };
   }
 
   toggleFilterRow = () => {
@@ -234,23 +207,3 @@ export class EmployeeMasterComponent {
     });
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxDropDownButtonModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    DxLookupModule,
-    FormPopupModule,
-    NewEmployeemasterModule,
-    DxPopupModule,
-    EmployeemasterEditModule,
-  ],
-  providers: [],
-  exports: [],
-  declarations: [EmployeeMasterComponent],
-})
-export class EmployeeMasterModule {}

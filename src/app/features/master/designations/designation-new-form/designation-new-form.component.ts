@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule } from '@angular/core';
+import { Component } from '@angular/core';
 import {
   DxCheckBoxModule,
   DxDateBoxModule,
@@ -7,18 +7,15 @@ import {
   DxSelectBoxModule,
   DxTextAreaModule,
   DxTextBoxModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
+  DxValidatorModule } from 'devextreme-angular';
 
 @Component({
   selector: 'app-designation-new-form',
   templateUrl: './designation-new-form.component.html',
-  styleUrls: ['./designation-new-form.component.scss'],
-})
+  styleUrls: ['./designation-new-form.component.scss'] })
 export class DesignationNewFormComponent {
   private defaultDesignationData = {
-    Designation: '',
-  };
+    Designation: '' };
 
   newDesignationData: any = { ...this.defaultDesignationData };
 
@@ -28,19 +25,3 @@ export class DesignationNewFormComponent {
     this.newDesignationData = { ...this.defaultDesignationData };
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxCheckBoxModule,
-    DxDateBoxModule,
-    DxNumberBoxModule,
-    DxSelectBoxModule,
-    DxTextAreaModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-  ],
-  declarations: [DesignationNewFormComponent],
-  exports: [DesignationNewFormComponent],
-})
-export class DesignationNewFormModule {}

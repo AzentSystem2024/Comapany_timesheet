@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
-  Component, NgModule,
-} from '@angular/core';
+  Component } from '@angular/core';
 import { DxFileUploaderModule } from 'devextreme-angular/ui/file-uploader';
 
 @Component({
@@ -51,8 +50,7 @@ import { DxFileUploaderModule } from 'devextreme-angular/ui/file-uploader';
         text-align: center;
       }
     }
-  `],
-})
+  `] })
 export class FormPhotoUploaderComponent { 
   isDropZoneActive = false;
 
@@ -64,10 +62,3 @@ export class FormPhotoUploaderComponent {
     if (e.dropZoneElement.id === 'uploader') { this.isDropZoneActive = false; }
   }
 }
-
-@NgModule({
-  imports: [CommonModule, DxFileUploaderModule],
-  declarations: [FormPhotoUploaderComponent],
-  exports: [FormPhotoUploaderComponent],
-})
-export class FormPhotoUploaderModule { }

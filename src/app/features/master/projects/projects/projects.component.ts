@@ -1,37 +1,20 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, NgModule, ViewChild } from '@angular/core';
-import {
-  DxButtonModule,
-  DxDataGridComponent,
-  DxDataGridModule,
-  DxDropDownButtonModule,
-  DxLookupModule,
-  DxPopupModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-} from 'devextreme-angular';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { DxDataGridComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 import notify from 'devextreme/ui/notify';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormPopupModule } from 'src/app/components';
 import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { MasterReportService } from '../../master-report.service';
-import {
-  ProjectNewFormComponent,
-  ProjectNewFormModule,
-} from '../project-new-form/project-new-form.component';
-import {
-  ProjectEditComponent,
-  ProjectEditModule,
-} from '../project-edit/project-edit.component';
+import { ProjectNewFormComponent } from '../project-new-form/project-new-form.component';
+import { ProjectEditComponent } from '../project-edit/project-edit.component';
 
 @Component({
   selector: 'app-projects',
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.scss'],
-  providers: [MasterReportService, ReportService, DataService],
-})
+  providers: [MasterReportService, ReportService, DataService] })
 export class ProjectsComponent {
   @ViewChild(DxDataGridComponent, { static: true })
   dataGrid!: DxDataGridComponent;
@@ -65,10 +48,8 @@ export class ProjectsComponent {
             let data = res;
             resolve(data);
           },
-          error: (err: any) => reject(err),
-        });
-      }),
-  });
+          error: (err: any) => reject(err) });
+      }) });
 
   constructor(
     private service: MasterReportService,
@@ -95,8 +76,7 @@ export class ProjectsComponent {
         disabled: false,
         visible: true,
         onClick: () => this.show_new_Form(),
-        elementAttr: { class: 'add-button' },
-      };
+        elementAttr: { class: 'add-button' } };
     });
 
     this.service.get_Employee_List().subscribe({
@@ -216,21 +196,3 @@ export class ProjectsComponent {
     this.dataGrid.instance.refresh();
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxDropDownButtonModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    DxLookupModule,
-    FormPopupModule,
-    ProjectNewFormModule,
-    DxPopupModule,
-    ProjectEditModule,
-  ],
-  declarations: [ProjectsComponent],
-})
-export class ProjectsModule { }

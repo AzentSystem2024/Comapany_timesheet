@@ -1,8 +1,7 @@
-import { Component, NgModule } from '@angular/core';
+import { Component } from '@angular/core';
 import { DxButtonModule } from 'devextreme-angular';
 
 
-import { CardAuthModule, ResetPasswordFormModule } from 'src/app/components';
 
 @Component({
   selector: 'app-reset-password-form',
@@ -12,16 +11,3 @@ import { CardAuthModule, ResetPasswordFormModule } from 'src/app/components';
 export class AppResetPasswordComponent {
 
 }
-
-@NgModule({
-  imports: [
-    CardAuthModule,
-    ResetPasswordFormModule,
-    DxButtonModule
-  ],
-  providers: [],
-  exports: [AppResetPasswordComponent],
-  declarations: [AppResetPasswordComponent],
-})
-export class AppResetPasswordModule { }
-

@@ -3,8 +3,7 @@ import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+  Validators } from '@angular/forms';
 import {
   AfterViewChecked,
   ChangeDetectorRef,
@@ -16,9 +15,7 @@ import {
   OnInit,
   Output,
   SimpleChanges,
-  ViewChild,
-  NgModule
-} from '@angular/core';
+  ViewChild } from '@angular/core';
 import {
   DxSelectBoxModule,
   DxTextBoxModule,
@@ -38,8 +35,7 @@ import notify from 'devextreme/ui/notify';
   selector: 'app-time-sheet-new-form',
   templateUrl: './time-sheet-new-form.component.html',
   styleUrls: ['./time-sheet-new-form.component.scss'],
-  providers: [MasterReportService, ReactiveFormsModule],
-})
+  providers: [MasterReportService, ReactiveFormsModule] })
 export class TimeSheetNewFormComponent implements OnInit, AfterViewChecked, OnChanges {
   @ViewChild('validationGroup', { static: true }) validationGroup!: DxValidationGroupComponent;
   @ViewChild(DxDataGridComponent, { static: false }) dataGrid!: DxDataGridComponent;

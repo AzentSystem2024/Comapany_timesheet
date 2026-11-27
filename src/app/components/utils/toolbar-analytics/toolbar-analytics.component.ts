@@ -1,10 +1,8 @@
 import {
   Component,
-  NgModule,
   Input,
   Output,
-  EventEmitter,
-} from '@angular/core';
+  EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ScreenService } from 'src/app/services';
 import { DxButtonModule } from 'devextreme-angular/ui/button';
@@ -16,8 +14,7 @@ import { Dates, PanelItem } from 'src/app/types/resource';
 @Component({
   selector: 'toolbar-analytics',
   templateUrl: './toolbar-analytics.component.html',
-  styleUrls: ['./toolbar-analytics.component.scss'],
-})
+  styleUrls: ['./toolbar-analytics.component.scss'] })
 export class ToolbarAnalyticsComponent {
   @Input() selectedItems!: Array<number>;
 
@@ -29,16 +26,9 @@ export class ToolbarAnalyticsComponent {
 
   constructor(protected screen: ScreenService) {}
 
-  selectionChange(e: DxTabsTypes.SelectionChangedEvent) {
+  selectionChange(e: any) {
     const dates = e.addedItems[0].value.split('/');
 
     this.selectionChanged.emit({ startDate: dates[0], endDate: dates[1] });
   }
 }
-
-@NgModule({
-  imports: [CommonModule, DxButtonModule, DxTabsModule, DxToolbarModule],
-  declarations: [ToolbarAnalyticsComponent],
-  exports: [ToolbarAnalyticsComponent],
-})
-export class ToolbarAnalyticsModule {}

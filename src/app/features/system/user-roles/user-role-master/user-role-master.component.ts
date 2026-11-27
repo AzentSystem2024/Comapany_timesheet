@@ -1,29 +1,8 @@
-import { CommonModule } from '@angular/common';
-import {
-  Component,
-  EventEmitter,
-  NgModule,
-  OnDestroy,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
-import {
-  DxTabPanelModule,
-  DxCheckBoxModule,
-  DxSelectBoxModule,
-  DxTemplateModule,
-  DxButtonModule,
-  DxDataGridModule,
-  DxDataGridComponent,
-} from 'devextreme-angular';
+import { Component, EventEmitter, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxDataGridComponent } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
-import { DxTabsModule } from 'devextreme-angular/ui/tabs';
-import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { DxTreeViewModule } from 'devextreme-angular';
-import { UserLevelNewFormModule } from '../user-level-new-form/user-level-new-form.component';
 import { UserLevelNewFormComponent } from '../user-level-new-form/user-level-new-form.component';
 
-import { FormPopupModule } from 'src/app/components';
 import { MasterReportService } from '../../../master/master-report.service';
 import { ReportService } from 'src/app/services/Report-data.service';
 import DataSource from 'devextreme/data/data_source';
@@ -34,8 +13,7 @@ import { DataService } from 'src/app/services';
   selector: 'app-user-role-master',
   templateUrl: './user-role-master.component.html',
   styleUrls: ['./user-role-master.component.scss'],
-  providers: [MasterReportService, ReportService, DataService],
-})
+  providers: [MasterReportService, ReportService, DataService] })
 export class UserLevelMasterComponent {
   @ViewChild(DxDataGridComponent, { static: true })
   dataGrid: DxDataGridComponent;
@@ -63,10 +41,8 @@ export class UserLevelMasterComponent {
           next: (response: any) => {
             resolve(response.data);
           },
-          error: (error) => reject(error.message),
-        });
-      }),
-  });
+          error: (error) => reject(error.message) });
+      }) });
 
   addButtonOptions :any
 
@@ -93,8 +69,7 @@ export class UserLevelMasterComponent {
       hint: 'Add new entry',
       disabled: !this.menuPrevilage.CanAdd,
       onClick: () => this.show_new_Form(),
-      elementAttr: { class: 'add-button' },
-    };
+      elementAttr: { class: 'add-button' } };
   }
 
   toggleFilterRow = () => {
@@ -135,16 +110,14 @@ export class UserLevelMasterComponent {
           notify(
             {
               message: `New User Level  saved Successfully`,
-              position: { at: 'top right', my: 'top right' },
-            },
+              position: { at: 'top right', my: 'top right' } },
             'success'
           );
         } else {
           notify(
             {
               message: ` Your Data Not Saved`,
-              position: { at: 'top right', my: 'top right' },
-            },
+              position: { at: 'top right', my: 'top right' } },
             'error'
           );
         }
@@ -170,8 +143,7 @@ export class UserLevelMasterComponent {
             {
               message: `User Level updated Successfully`,
               position: { at: 'top right', my: 'top right' },
-              displayTime: 500,
-            },
+              displayTime: 500 },
             'success'
           );
         } else {
@@ -179,8 +151,7 @@ export class UserLevelMasterComponent {
             {
               message: `Your Data Not Saved`,
               position: { at: 'top right', my: 'top right' },
-              displayTime: 500,
-            },
+              displayTime: 500 },
             'error'
           );
         }
@@ -200,8 +171,7 @@ export class UserLevelMasterComponent {
             {
               message: 'Delete operation successful',
               position: { at: 'top right', my: 'top right' },
-              displayTime: 500,
-            },
+              displayTime: 500 },
             'success'
           );
         } catch (error) {
@@ -209,8 +179,7 @@ export class UserLevelMasterComponent {
             {
               message: 'Delete operation failed',
               position: { at: 'top right', my: 'top right' },
-              displayTime: 500,
-            },
+              displayTime: 500 },
             'error'
           );
         }
@@ -242,23 +211,3 @@ export class UserLevelMasterComponent {
     return `${day} ${month} ${year}, ${hour12}:${minutes} ${ampm}`;
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTabPanelModule,
-    DxCheckBoxModule,
-    DxSelectBoxModule,
-    DxTemplateModule,
-    DxTabsModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxTreeViewModule,
-    FormPopupModule,
-    UserLevelNewFormModule,
-  ],
-  providers: [],
-  exports: [],
-  declarations: [UserLevelMasterComponent],
-})
-export class UserLevelMasterModule {}

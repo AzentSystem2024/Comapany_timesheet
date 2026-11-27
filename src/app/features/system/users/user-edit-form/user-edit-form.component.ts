@@ -1,66 +1,17 @@
-import { CommonModule } from '@angular/common';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import {
-  AfterViewChecked,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  EventEmitter,
-  Input,
-  NgModule,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core'; 
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { SystemServicesService } from '../../system-services.service';
 import notify from 'devextreme/ui/notify';
-import {
-  DxTabPanelModule,
-  DxCheckBoxModule,
-  DxSelectBoxModule,
-  DxTemplateModule,
-  DxTabsModule,
-  DxTextBoxModule,
-  DxButtonModule,
-  DxDataGridModule,
-  DxTreeViewModule,
-  DxValidatorModule,
-  DxValidatorComponent,
-  DxValidationSummaryModule,
-  DxRadioGroupModule,
-  DxDateBoxModule,
-  DxFileUploaderModule,
-  DxProgressBarModule,
-  DxFileUploaderComponent,
-  DxTooltipModule,
-  DxValidationGroupModule,
-  DxNumberBoxModule,
-  DxValidationGroupComponent,
-  DxPopupModule,
-  DxListModule,
-  DxDropDownBoxModule,
-} from 'devextreme-angular';
+import { DxValidatorComponent, DxFileUploaderComponent, DxValidationGroupComponent } from 'devextreme-angular';
 import { MasterReportService } from '../../../master/master-report.service';
-import { FormTextboxModule } from 'src/app/components';
 import CountryList from 'country-list-with-dial-code-and-flag';
 import { UserComponent } from '../user/user.component';
-import {
-  ResetPasswordComponent,
-  ResetPasswordModule,
-} from '../../../auth/reset-password/reset-password.component';
+import { ResetPasswordComponent } from '../../../auth/reset-password/reset-password.component';
 
 @Component({
   selector: 'app-user-edit-form',
   templateUrl: './user-edit-form.component.html',
-  styleUrls: ['./user-edit-form.component.scss'],
-})
+  styleUrls: ['./user-edit-form.component.scss'] })
 export class UserEditFormComponent implements OnInit, OnChanges {
   @ViewChild('validationGroup', { static: true })
   validationGroup: DxValidationGroupComponent;
@@ -81,9 +32,7 @@ export class UserEditFormComponent implements OnInit, OnChanges {
       widget: 'dxButton',
       location: 'after',
       options: {
-        onClick: () => (this.resetConfirmationVisible = false),
-      },
-    },
+        onClick: () => (this.resetConfirmationVisible = false) } },
   ];
   PhotoFile: any;
 
@@ -109,7 +58,7 @@ export class UserEditFormComponent implements OnInit, OnChanges {
     Date_Format: '',
     Time_Format: '',
     // Decimal_Points:'',
-    // Currency_Symbol:'',
+    // Currency_Symbol:''
   };
 
   newUserData = this.userData;
@@ -256,8 +205,7 @@ export class UserEditFormComponent implements OnInit, OnChanges {
 
   onSelectionChanged(e: any) {
     this.newUserData.user_facility = e.selectedRowKeys.map((key: number) => ({
-      FacilityID: key, 
-    }));
+      FacilityID: key }));
     console.log('User Facility:', this.userData.user_facility);
     this.selectedRowCount = e.selectedRowKeys.length;
     this.facilityList = [
@@ -356,8 +304,7 @@ export class UserEditFormComponent implements OnInit, OnChanges {
   getCountryCodeList() {
     const codes = CountryList.getAll(); 
     this.countryCodes = codes.map((country: any) => ({
-      data: country.data,
-    }));
+      data: country.data }));
     console.log(this.countryCodes, 'country code'); 
   }
 
@@ -822,8 +769,7 @@ export class UserEditFormComponent implements OnInit, OnChanges {
             {
               message: 'data updated successfully',
               position: { at: 'top right', my: 'top right' },
-              displayTime: 500,
-            },
+              displayTime: 500 },
             'success'
           );
           this.close();
@@ -832,8 +778,7 @@ export class UserEditFormComponent implements OnInit, OnChanges {
             {
               message: 'An unexpected error occurred',
               position: { at: 'top right', my: 'top right' },
-              displayTime: 500,
-            },
+              displayTime: 500 },
             'error'
           );
         }
@@ -842,8 +787,7 @@ export class UserEditFormComponent implements OnInit, OnChanges {
           {
             message: 'update operation failed',
             position: { at: 'top right', my: 'top right' },
-            displayTime: 500,
-          },
+            displayTime: 500 },
           'error'
         );
       }
@@ -936,36 +880,3 @@ export class UserEditFormComponent implements OnInit, OnChanges {
   }
 
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTabPanelModule,
-    DxCheckBoxModule,
-    DxSelectBoxModule,
-    DxTemplateModule,
-    DxTabsModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxTreeViewModule,
-    DxValidatorModule,
-    DxRadioGroupModule,
-    FormTextboxModule,
-    DxDateBoxModule,
-    DxFileUploaderModule,
-    DxProgressBarModule,
-    DxTooltipModule,
-    ReactiveFormsModule,
-    DxValidationGroupModule,
-    DxNumberBoxModule,
-    DxPopupModule,
-    ResetPasswordModule,
-    DxListModule,
-    DxDropDownBoxModule,
-  ],
-  providers: [],
-  declarations: [UserEditFormComponent],
-  exports: [UserEditFormComponent],
-})
-export class UserEditFormModule {}

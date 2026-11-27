@@ -1,4 +1,4 @@
-import { Component, NgModule, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DataService } from 'src/app/services';
 import {
@@ -10,8 +10,7 @@ import {
   DxLoadPanelModule,
   DxPieChartModule,
   DxSelectBoxModule,
-  DxToolbarModule,
-} from 'devextreme-angular';
+  DxToolbarModule } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { ReportService } from 'src/app/services/Report-data.service';
 import html2canvas from 'html2canvas';
@@ -19,8 +18,7 @@ import jsPDF from 'jspdf';
 @Component({
   templateUrl: './analytics-dashboard.component.html',
   styleUrls: ['./analytics-dashboard.component.scss'],
-  providers: [DataService, ReportService],
-})
+  providers: [DataService, ReportService] })
 export class AnalyticsDashboardComponent {
   @ViewChild('topCPTGrid') topCPTGrid!: DxDataGridComponent;
   @ViewChild('topClinicianGrid') topClinicianGrid!: DxDataGridComponent;
@@ -123,8 +121,7 @@ export class AnalyticsDashboardComponent {
     this.loadingVisible = true;
     const inputData = {
       DateFrom: this.formatDate(this.fromDate),
-      DateTo: this.formatDate(this.toDate),
-    };
+      DateTo: this.formatDate(this.toDate) };
     this.dataService.fetch_chart_data_List(inputData).subscribe({
       next: (res: any) => {
         this.loadingVisible = false;
@@ -154,8 +151,7 @@ export class AnalyticsDashboardComponent {
         this.loadingVisible = false;
         this.showError('Failed to load chart data.');
         console.error(err);
-      },
-    });
+      } });
     */
   }
 
@@ -196,8 +192,7 @@ export class AnalyticsDashboardComponent {
         Count : ${arg.value} (${arg.percentText})<br/>
         
       </div>
-    `,
-    };
+    ` };
   };
 
   percentAxisLabel = (e: any) => {
@@ -250,8 +245,7 @@ export class AnalyticsDashboardComponent {
         <div>ADOC : <b>AED ${Number(data.ADOCValue).toLocaleString()}</b></div>
         <div>Impact : <b>${Number(data.ImpactPercent).toFixed(2)}%</b></div>
       </div>
-    `,
-    };
+    ` };
   };
 
   // ============== helper notify ============
@@ -310,8 +304,7 @@ export class AnalyticsDashboardComponent {
     pdf.setFontSize(16);
     pdf.setFont('helvetica', 'bold');
     pdf.text(reportname, pageWidth / 2, 10, {
-      align: 'center',
-    });
+      align: 'center' });
 
     for (let i = 0; i < elements.length; i++) {
       const element = elements[i];
@@ -320,8 +313,7 @@ export class AnalyticsDashboardComponent {
         scale: 2,
         useCORS: true,
         backgroundColor: '#ffffff',
-        logging: false,
-      });
+        logging: false });
 
       const imgData = canvas.toDataURL('image/png');
 
@@ -334,8 +326,7 @@ export class AnalyticsDashboardComponent {
         pdf.setFontSize(16);
         pdf.setFont('helvetica', 'bold');
         pdf.text(reportname, pageWidth / 2, 10, {
-          align: 'center',
-        });
+          align: 'center' });
 
         yPos = 15;
       }
@@ -363,21 +354,3 @@ export class AnalyticsDashboardComponent {
     pdf.save(`${reportname}.pdf`);
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxChartModule,
-    DxDateBoxModule,
-    DxButtonModule,
-    DxLoadPanelModule,
-    DxSelectBoxModule,
-    DxPieChartModule,
-    DxDataGridModule,
-    DxToolbarModule,
-  ],
-  providers: [],
-  exports: [],
-  declarations: [AnalyticsDashboardComponent],
-})
-export class AnalyticsDashboardModule {}

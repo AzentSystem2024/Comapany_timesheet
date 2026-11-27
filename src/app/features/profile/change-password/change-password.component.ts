@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import {
   DxButtonModule,
   DxDataGridModule,
@@ -10,7 +10,6 @@ import {
   DxSwitchModule,
   DxPopupModule
 } from 'devextreme-angular';
-import { FormPopupModule } from 'src/app/components';
 import { UserService } from 'src/app/services/user.service';
 import { MasterReportService } from '../../master/master-report.service';
 import notify from 'devextreme/ui/notify';
@@ -22,8 +21,7 @@ import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
   styleUrls: ['./change-password.component.scss'],
-  providers: [CustomReuseStrategy],
-})
+  providers: [CustomReuseStrategy] })
 export class ChangePasswordComponent implements OnInit {
   @ViewChild('validationGroup', { static: true })
   validationGroup: DxValidationGroupComponent;
@@ -97,8 +95,7 @@ export class ChangePasswordComponent implements OnInit {
         {
           message: policyError,
           position: { at: 'top right', my: 'top right' },
-          displayTime: 4000,
-        },
+          displayTime: 4000 },
         'error'
       );
       return;
@@ -301,21 +298,3 @@ export class ChangePasswordComponent implements OnInit {
     return (this.newPassword || '').length >= Number(this.securityPolicyData.MinimumLength);
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxTextBoxModule,
-    FormPopupModule,
-    DxValidatorModule,
-    DxValidationGroupModule,
-    DxSwitchModule,
-    DxPopupModule
-  ],
-  providers: [],
-  exports: [],
-  declarations: [ChangePasswordComponent],
-})
-export class ChangePasswordModule {}

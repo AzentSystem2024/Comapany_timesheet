@@ -1,12 +1,10 @@
 import {
-  Component, EventEmitter, Input, NgModule, Output, ViewChild,
-} from '@angular/core';
+  Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import {
   DxCalendarModule,
   DxDropDownButtonModule,
   DxDropDownButtonComponent,
-  DxDateBoxModule,
-} from 'devextreme-angular';
+  DxDateBoxModule } from 'devextreme-angular';
 
 import { DxCalendarTypes } from 'devextreme-angular/ui/calendar';
 import { CommonModule } from '@angular/common';
@@ -24,8 +22,7 @@ import { CommonModule } from '@angular/common';
       placeholder="MM/dd/y"
       displayFormat="MM/dd/y"
       pickerType="calendar"
-  ></dx-date-box>`,
-})
+  ></dx-date-box>` })
 export class FormDateboxComponent {
   @ViewChild(DxDropDownButtonComponent) dropDownButtonComponent!: DxDropDownButtonComponent;
 
@@ -46,16 +43,3 @@ export class FormDateboxComponent {
     this.dropDownButtonComponent.instance.close();
   };
 }
-
-@NgModule({
-  imports: [
-    DxCalendarModule,
-    DxDropDownButtonModule,
-    DxDateBoxModule,
-    CommonModule,
-  ],
-  providers: [],
-  exports: [FormDateboxComponent],
-  declarations: [FormDateboxComponent],
-})
-export class FormItemDateModule { }

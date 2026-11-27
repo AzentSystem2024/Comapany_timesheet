@@ -1,17 +1,7 @@
-// import {Component, EventEmitter, Input, NgModule, Output, ViewChild} from '@angular/core';
-// import { CommonModule } from '@angular/common';
-// import {
-//   DxButtonModule, DxDateBoxModule, DxFormComponent, DxFormModule, DxNumberBoxModule, DxSelectBoxModule,
-//   DxTextBoxModule, DxToolbarModule,
-//   DxValidatorModule,
-//   DxScrollViewModule
-// } from 'devextreme-angular';
-// import { FormTextboxModule } from 'src/app/components/utils/form-textbox/form-textbox.component';
-// import { FormPhotoModule } from 'src/app/components/utils/form-photo/form-photo.component';
-// import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
-// import { PicturedItemSelectBoxModule } from 'src/app/components/library/pictured-item-select-box/pictured-item-select-box.component';
-// import { ScreenService } from 'src/app/services';
-// import { StatusSelectBoxModule } from 'src/app/components/library/status-select-box/status-select-box.component';
+// import { Component, EventEmitter, Input, Output, ViewChild} from '@angular/core';, // import {, DxFormComponent, // } from 'devextreme-angular'; } from 'src/app/components/utils/form-textbox/form-textbox.component';
+//
+//
+// import { ScreenService } from 'src/app/services'; } from 'src/app/components/library/status-select-box/status-select-box.component';
 // import { getSizeQualifier } from 'src/app/services/screen.service';
 
 // type CardData = Record<string, any>;
@@ -59,25 +49,3 @@
 //   }
 // }
 
-// @NgModule({
-//   imports: [
-//     ApplyPipeModule,
-//     DxButtonModule,
-//     DxDateBoxModule,
-//     DxFormModule,
-//     DxNumberBoxModule,
-//     DxToolbarModule,
-//     DxSelectBoxModule,
-//     DxScrollViewModule,
-//     DxTextBoxModule,
-//     FormTextboxModule,
-//     FormPhotoModule,
-//     DxValidatorModule,
-//     CommonModule,
-//     PicturedItemSelectBoxModule,
-//     StatusSelectBoxModule,
-//   ],
-//   declarations: [ProfileCardComponent],
-//   exports: [ProfileCardComponent],
-// })
-// export class ProfileCardModule { }

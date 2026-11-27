@@ -1,7 +1,6 @@
 import { AuthService, DataService } from 'src/app/services';
 import {
   Component,
-  NgModule,
   Output,
   Input,
   EventEmitter,
@@ -10,13 +9,11 @@ import {
   AfterViewInit,
   OnDestroy,
   OnInit,
-  CUSTOM_ELEMENTS_SCHEMA,
-} from '@angular/core';
+  CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {
   DxTreeViewModule,
   DxTreeViewComponent,
-  DxTreeViewTypes,
-} from 'devextreme-angular/ui/tree-view';
+  DxTreeViewTypes } from 'devextreme-angular/ui/tree-view';
 import { DxTabPanelModule } from 'devextreme-angular';
 import * as events from 'devextreme/events';
 import { AnyARecord } from 'dns';
@@ -25,8 +22,7 @@ import { AuthorizationService } from 'src/app/core/permissions/authorization.ser
 @Component({
   selector: 'side-navigation-menu',
   templateUrl: './side-navigation-menu.component.html',
-  styleUrls: ['./side-navigation-menu.component.scss'],
-})
+  styleUrls: ['./side-navigation-menu.component.scss'] })
 export class SideNavigationMenuComponent
   implements AfterViewInit, OnDestroy, OnInit {
   @ViewChild(DxTreeViewComponent, { static: true })
@@ -347,11 +343,3 @@ export class SideNavigationMenuComponent
     return rootMenus;
   }
 }
-
-@NgModule({
-  imports: [DxTreeViewModule, DxTabPanelModule],
-  declarations: [SideNavigationMenuComponent],
-  exports: [SideNavigationMenuComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-})
-export class SideNavigationMenuModule { }

@@ -1,34 +1,10 @@
-import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectorRef,
-  Component,
-  NgModule,
-  OnDestroy,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
-import {
-  DxDataGridModule,
-  DxButtonModule,
-  DxDropDownButtonModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxLookupModule,
-  DxDataGridComponent,
-  DxPopupModule,
-} from 'devextreme-angular';
-import { FormPopupModule } from 'src/app/components';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxDataGridComponent } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { MasterReportService } from '../../../master/master-report.service';
-import {
-  UserNewFormComponent,
-  UserNewFormModule,
-} from '../user-new-form/user-new-form.component';
-import {
-  UserEditFormComponent,
-  UserEditFormModule,
-} from '../user-edit-form/user-edit-form.component';
+import { UserNewFormComponent } from '../user-new-form/user-new-form.component';
+import { UserEditFormComponent } from '../user-edit-form/user-edit-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from 'src/app/services';
@@ -37,8 +13,7 @@ import { DataService } from 'src/app/services';
   selector: 'app-user',
   templateUrl: './user.component.html',
   styleUrls: ['./user.component.scss'],
-  providers: [MasterReportService, ReportService, DataService],
-})
+  providers: [MasterReportService, ReportService, DataService] })
 export class UserComponent {
   @ViewChild(DxDataGridComponent, { static: true })
   dataGrid!: DxDataGridComponent;
@@ -64,10 +39,8 @@ export class UserComponent {
           next: (data: any) => {
             resolve(data);
           },
-          error: (error) => reject(error.message),
-        });
-      }),
-  });
+          error: (error) => reject(error.message) });
+      }) });
   addButtonOptions: any;
 
   isFilterRowVisible: boolean = false;
@@ -96,8 +69,7 @@ export class UserComponent {
       hint: 'Add new entry',
       disabled: !this.menuPrevilage.CanAdd,
       onClick: () => this.show_new_Form(),
-      elementAttr: { class: 'add-button' },
-    };
+      elementAttr: { class: 'add-button' } };
   }
 
   toggleFilterRow = () => {
@@ -135,8 +107,7 @@ export class UserComponent {
             {
               message: 'data saved successfully',
               position: { at: 'top right', my: 'top right' },
-              displayTime: 500,
-            },
+              displayTime: 500 },
             'success'
           );
           this.dataGrid.instance.refresh();
@@ -146,8 +117,7 @@ export class UserComponent {
           {
             message: 'save operation failed',
             position: { at: 'top right', my: 'top right' },
-            displayTime: 500,
-          },
+            displayTime: 500 },
           'error'
         );
       }
@@ -168,8 +138,7 @@ export class UserComponent {
           {
             message: 'Delete operation successful',
             position: { at: 'top right', my: 'top right' },
-            displayTime: 500,
-          },
+            displayTime: 500 },
           'success'
         );
         this.dataGrid.instance.refresh();
@@ -178,8 +147,7 @@ export class UserComponent {
           {
             message: 'Delete operation failed',
             position: { at: 'top right', my: 'top right' },
-            displayTime: 500,
-          },
+            displayTime: 500 },
           'error'
         );
       }
@@ -203,23 +171,3 @@ export class UserComponent {
     this.dataGrid.instance.refresh();
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxDropDownButtonModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    DxLookupModule,
-    FormPopupModule,
-    UserNewFormModule,
-    DxPopupModule,
-    UserEditFormModule,
-  ],
-  providers: [],
-  exports: [],
-  declarations: [UserComponent],
-})
-export class UserModule {}

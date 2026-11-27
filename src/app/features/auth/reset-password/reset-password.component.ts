@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, NgModule, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { DxButtonModule, DxPopupModule, DxTextBoxModule, DxTooltipModule, DxValidatorModule } from 'devextreme-angular';
 import { MasterReportService } from '../../master/master-report.service';
 import notify from 'devextreme/ui/notify';
@@ -132,8 +132,7 @@ export class ResetPasswordComponent implements OnChanges {
           {
             message: 'Password reset done successfully',
             position: { at: 'top right', my: 'top right' },
-            displayTime: 500,
-          },
+            displayTime: 500 },
           'success'
         );
         this.close();
@@ -143,8 +142,7 @@ export class ResetPasswordComponent implements OnChanges {
           {
             message: 'Password reset operation failed',
             position: { at: 'top right', my: 'top right' },
-            displayTime: 500,
-          },
+            displayTime: 500 },
           'error'
         );
       }
@@ -163,17 +161,3 @@ export class ResetPasswordComponent implements OnChanges {
   }
 
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxValidatorModule,
-    DxTooltipModule,
-    DxPopupModule
-  ],
-  providers: [],
-  declarations: [ResetPasswordComponent],
-  exports: [ResetPasswordComponent],
-})
-export class ResetPasswordModule {}

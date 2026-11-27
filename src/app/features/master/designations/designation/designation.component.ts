@@ -1,37 +1,20 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, NgModule, ViewChild } from '@angular/core';
-import {
-  DxButtonModule,
-  DxDataGridComponent,
-  DxDataGridModule,
-  DxDropDownButtonModule,
-  DxLookupModule,
-  DxPopupModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-} from 'devextreme-angular';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { DxDataGridComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 import notify from 'devextreme/ui/notify';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormPopupModule } from 'src/app/components';
 import { DataService } from 'src/app/services';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { MasterReportService } from '../../master-report.service';
-import {
-  DesignationNewFormComponent,
-  DesignationNewFormModule,
-} from '../designation-new-form/designation-new-form.component';
-import {
-  DesignationEditComponent,
-  DesignationEditModule,
-} from '../designation-edit/designation-edit.component';
+import { DesignationNewFormComponent } from '../designation-new-form/designation-new-form.component';
+import { DesignationEditComponent } from '../designation-edit/designation-edit.component';
 
 @Component({
   selector: 'app-designation',
   templateUrl: './designation.component.html',
   styleUrls: ['./designation.component.scss'],
-  providers: [MasterReportService, ReportService, DataService],
-})
+  providers: [MasterReportService, ReportService, DataService] })
 export class DesignationComponent {
   @ViewChild(DxDataGridComponent, { static: true })
   dataGrid!: DxDataGridComponent;
@@ -61,10 +44,8 @@ export class DesignationComponent {
         const logData = JSON.parse(localStorage.getItem('logData') || '{}');
         this.service.get_Designation_List().subscribe({
           next: (res: any) => resolve(res.data || res),
-          error: (err: any) => reject(err),
-        });
-      }),
-  });
+          error: (err: any) => reject(err) });
+      }) });
 
   constructor(
     private service: MasterReportService,
@@ -90,8 +71,7 @@ export class DesignationComponent {
       disabled: false,
       visible: true,
       onClick: () => this.show_new_Form(),
-      elementAttr: { class: 'add-button' },
-    };
+      elementAttr: { class: 'add-button' } };
   }
 
   toggleFilterRow = () => {
@@ -194,21 +174,3 @@ export class DesignationComponent {
     this.dataGrid.instance.refresh();
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxButtonModule,
-    DxDropDownButtonModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    DxLookupModule,
-    FormPopupModule,
-    DesignationNewFormModule,
-    DxPopupModule,
-    DesignationEditModule,
-  ],
-  declarations: [DesignationComponent],
-})
-export class DesignationModule {}

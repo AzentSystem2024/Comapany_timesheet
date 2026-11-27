@@ -1,17 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
   DxCheckBoxModule,
   DxLoadPanelModule,
-  DxSwitchModule,
-} from 'devextreme-angular';
+  DxSwitchModule } from 'devextreme-angular';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { DxNumberBoxModule } from 'devextreme-angular';
 import {
   DxRadioGroupModule,
   DxTemplateModule,
-  DxButtonModule,
-} from 'devextreme-angular';
+  DxButtonModule } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { DxFormModule } from 'devextreme-angular';
 import { SystemServicesService } from '../../system-services.service';
@@ -21,8 +19,7 @@ import { DataService } from 'src/app/services';
   selector: 'app-security-policy',
   templateUrl: './security-policy.component.html',
   styleUrls: ['./security-policy.component.scss'],
-  providers: [DataService],
-})
+  providers: [DataService] })
 export class SecurityPolicyComponent implements OnInit {
   validationRequired: boolean = false;
   readOnlyValue: boolean = true;
@@ -175,8 +172,7 @@ export class SecurityPolicyComponent implements OnInit {
       UnauthorizedBannerMessage: this.unautherizedMessage,
       UppercaseCharacters: this.isUppercaseChecked,
       UserID: this.userId,
-      UserMustChangePasswordOnLogin: this.changePasswordOnLogin,
-    };
+      UserMustChangePasswordOnLogin: this.changePasswordOnLogin };
 
     this.isLoading = true;
     this.systemService
@@ -186,8 +182,7 @@ export class SecurityPolicyComponent implements OnInit {
           notify(
             {
               message: `Security Policy saved Successfully`,
-              position: { at: 'top right', my: 'top right' },
-            },
+              position: { at: 'top right', my: 'top right' } },
             'success'
           );
           this.get_Present_Security_Policy();
@@ -195,8 +190,7 @@ export class SecurityPolicyComponent implements OnInit {
           notify(
             {
               message: `Your Data Not Saved`,
-              position: { at: 'top right', my: 'top right' },
-            },
+              position: { at: 'top right', my: 'top right' } },
             'error'
           );
           this.isLoading = false;
@@ -303,21 +297,3 @@ export class SecurityPolicyComponent implements OnInit {
     return `${value} minutes`;
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxCheckBoxModule,
-    DxTextBoxModule,
-    DxNumberBoxModule,
-    DxRadioGroupModule,
-    DxTemplateModule,
-    DxFormModule,
-    DxButtonModule,
-    DxSwitchModule,
-    DxLoadPanelModule,
-  ],
-  providers: [],
-  exports: [],
-  declarations: [SecurityPolicyComponent],
-})
-export class SecurityPolicyModule { }

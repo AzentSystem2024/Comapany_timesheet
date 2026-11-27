@@ -1,19 +1,5 @@
-import {
-  Component,
-  NgModule,
-  Input,
-  Output,
-  EventEmitter,
-  OnInit,
-} from '@angular/core';
-import { CommonModule } from '@angular/common';
-
-import { DxButtonModule } from 'devextreme-angular/ui/button';
-import { DxToolbarModule } from 'devextreme-angular/ui/toolbar';
-
-import { UserPanelModule } from '../user-panel/user-panel.component';
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { AuthService, DataService, IUser } from 'src/app/services';
-import { ThemeSwitcherModule } from 'src/app/components/library/theme-switcher/theme-switcher.component';
 import { DxTooltipModule } from 'devextreme-angular';
 import { Router } from '@angular/router';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
@@ -22,8 +8,7 @@ import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
   selector: 'app-header',
   templateUrl: 'app-header.component.html',
   styleUrls: ['./app-header.component.scss'],
-  providers: [CustomReuseStrategy],
-})
+  providers: [CustomReuseStrategy] })
 export class AppHeaderComponent implements OnInit {
   @Output()
   menuToggle = new EventEmitter<boolean>();
@@ -42,8 +27,7 @@ export class AppHeaderComponent implements OnInit {
       icon: 'key',
       onClick: () => {
         this.changePassword();
-      },
-    },
+      } },
     {
       text: 'Logout',
       icon: 'runner',
@@ -62,8 +46,7 @@ export class AppHeaderComponent implements OnInit {
             window.location.href = '/#/auth/login';
           }
         });
-      },
-    },
+      } },
   ];
   customerInfo: any;
 
@@ -111,17 +94,3 @@ export class AppHeaderComponent implements OnInit {
     this.menuToggle.emit();
   };
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxButtonModule,
-    DxToolbarModule,
-    ThemeSwitcherModule,
-    UserPanelModule,
-    DxTooltipModule,
-  ],
-  declarations: [AppHeaderComponent],
-  exports: [AppHeaderComponent],
-})
-export class AppHeaderModule {}

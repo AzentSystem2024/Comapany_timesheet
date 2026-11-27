@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
   Component,
-  NgModule,
   Input,
   OnInit,
   ViewChildren,
@@ -9,8 +8,7 @@ import {
   NgZone,
   ChangeDetectorRef,
   OnDestroy,
-  ViewChild,
-} from '@angular/core';
+  ViewChild } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import {
   DxButtonModule,
@@ -18,8 +16,7 @@ import {
   DxTextBoxModule,
   DxValidationGroupComponent,
   DxValidationGroupModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
+  DxValidatorModule } from 'devextreme-angular';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import notify from 'devextreme/ui/notify';
@@ -33,8 +30,7 @@ const notificationText =
 @Component({
   selector: 'reset-password-form',
   templateUrl: './reset-password-form.component.html',
-  styleUrls: ['./reset-password-form.component.scss'],
-})
+  styleUrls: ['./reset-password-form.component.scss'] })
 export class ResetPasswordFormComponent implements OnInit, OnDestroy {
   @Input() buttonLink = '/auth/login';
   @ViewChild('validationGroup', { static: true })
@@ -73,8 +69,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
     {
       type: 'custom',
       validationCallback: (e) => this.validateEmailOrPhone(e.value),
-      message: 'Invalid email or phone number format',
-    },
+      message: 'Invalid email or phone number format' },
   ];
 
   EmailEnabled: boolean = false;
@@ -110,8 +105,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
       email: '',
       otp: '',
       newPassword: '',
-      confirmPassword: '',
-    };
+      confirmPassword: '' };
 
     this.getSecurityPolicyData();
     this.isGetOtpButtonDisabled = true;
@@ -139,8 +133,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
             {
               message: 'OTP expired. Please request a new one.',
               position: { at: 'top center', my: 'top center' },
-              delay: 4000,
-            },
+              delay: 4000 },
             'error'
           );
           this.isGetOtpButtonDisabled = false;
@@ -197,8 +190,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
         {
           message: 'Please enter your email or phone number',
           position: { at: 'top center', my: 'top center' },
-          delay: 4000,
-        },
+          delay: 4000 },
         'error'
       );
       return;
@@ -215,8 +207,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
 
     const data = {
       MobileNo: '',
-      EmailID: emailorphone,
-    };
+      EmailID: emailorphone };
 
     this.userservice.getOtp(data).subscribe((res) => {
       // console.log(res,"result");
@@ -228,8 +219,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
           {
             message: `OTP has been sent to ${maskedContact}`,
             position: { at: 'top center', my: 'top center' },
-            delay: 4000,
-          },
+            delay: 4000 },
           'success'
         );
         this.otpMessage = `OTP has been sent to ${maskedContact}`;
@@ -248,8 +238,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
           {
             message: `${res.Message}`,
             position: { at: 'top center', my: 'top center' },
-            delay: 4000,
-          },
+            delay: 4000 },
           'error'
         );
       }
@@ -298,8 +287,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
         {
           message: 'OTP verified successfully',
           position: { at: 'top center', my: 'top center' },
-          delay: 4000,
-        },
+          delay: 4000 },
         'success'
       );
       this.otpSent = false;
@@ -312,8 +300,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
         {
           message: 'Invalid OTP. Please try again.',
           position: { at: 'top center', my: 'top center' },
-          delay: 4000,
-        },
+          delay: 4000 },
         'error'
       );
     }
@@ -335,8 +322,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
         {
           message: 'New password does not meet the security requirements.',
           position: { at: 'top right', my: 'top right' },
-          displayTime: 500,
-        },
+          displayTime: 500 },
         'error'
       );
       return; // Stop execution if the password does not meet the policy
@@ -346,8 +332,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
       UserID: this.UserID,
       NewPassword: this.formData.newPassword,
       ChangePasswordOnLogin: false,
-      ModifiedFrom: this.UserID,
-    };
+      ModifiedFrom: this.UserID };
 
     // console.log(data, 'postdata');
 
@@ -357,8 +342,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
           {
             message: 'Password reset successfully. Redirecting to login...',
             position: { at: 'top center', my: 'top center' },
-            delay: 3000,
-          },
+            delay: 3000 },
           'success'
         );
         // Redirect to login page after successful password reset
@@ -371,8 +355,7 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
           {
             message: `${res.message}`,
             position: { at: 'top center', my: 'top center' },
-            delay: 2000,
-          },
+            delay: 2000 },
           'error'
         );
       }
@@ -488,19 +471,3 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
     this.router.navigate(['/auth/login']); // Adjust the route to your actual login page path
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    RouterModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-    DxButtonModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-    DxValidationGroupModule,
-  ],
-  declarations: [ResetPasswordFormComponent],
-  exports: [ResetPasswordFormComponent],
-})
-export class ResetPasswordFormModule { }
-

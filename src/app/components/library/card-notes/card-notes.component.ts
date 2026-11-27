@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
-  Component, Input, NgModule, OnInit,
-} from '@angular/core';
+  Component, Input, OnInit } from '@angular/core';
 import {
   DxTextAreaModule,
   DxToolbarModule,
@@ -15,8 +14,7 @@ import { Notes, Note } from 'src/app/types/notes';
 @Component({
   selector: 'card-notes',
   templateUrl: './card-notes.component.html',
-  styleUrls: ['./card-notes.component.scss'],
-})
+  styleUrls: ['./card-notes.component.scss'] })
 export class CardNotesComponent {
   @Input() user: string;
 
@@ -32,26 +30,10 @@ export class CardNotesComponent {
     const newNote: Note = {
       manager: this.user,
       date: new Date(),
-      text: this.nodeText,
-    };
+      text: this.nodeText };
 
     this.items.push(newNote);
 
     e.validationGroup.reset();
   };
 }
-
-@NgModule({
-  imports: [
-    DxTextAreaModule,
-    DxToolbarModule,
-    DxButtonModule,
-    DxValidationGroupModule,
-    DxValidatorModule,
-    DxScrollViewModule,
-    CommonModule,
-  ],
-  declarations: [CardNotesComponent],
-  exports: [CardNotesComponent],
-})
-export class CardNotesModule { }

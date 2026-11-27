@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, NgModule, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import {
   DxTabPanelModule,
   DxCheckBoxModule,
@@ -11,8 +11,7 @@ import {
   DxDataGridModule,
   DxTreeViewModule,
   DxValidatorModule,
-  DxValidatorComponent,
-} from 'devextreme-angular';
+  DxValidatorComponent } from 'devextreme-angular';
 import { MasterReportService } from '../../../master/master-report.service';
 import notify from 'devextreme/ui/notify';
 
@@ -20,8 +19,7 @@ import notify from 'devextreme/ui/notify';
   selector: 'app-user-level-new-form',
   templateUrl: './user-level-new-form.component.html',
   styleUrls: ['./user-level-new-form.component.scss'],
-  providers: [MasterReportService],
-})
+  providers: [MasterReportService] })
 export class UserLevelNewFormComponent implements OnInit {
   @Input() editValue: any;
   @ViewChild('dataGrid', { static: false }) dataGrid: any;
@@ -291,8 +289,7 @@ export class UserLevelNewFormComponent implements OnInit {
           MenuId: menu.MenuId,
           canAdd: menu.canAdd,
           canEdit: menu.canEdit,
-          canDelete: menu.canDelete,
-        }));
+          canDelete: menu.canDelete }));
 
         const existingEntry = this.allSelectedRows.find(
           (row) => row.userLevelname === this.UserLevelValue
@@ -305,8 +302,7 @@ export class UserLevelNewFormComponent implements OnInit {
           canUploadCostingData: this.canUploadCostingData,
           canReprocessCostingData : this.canReprocessCostingData,
           Menus: menus,
-          ...(this.editValue ? { userLevelID: this.editValue.ID } : {}),
-        };
+          ...(this.editValue ? { userLevelID: this.editValue.ID } : {}) };
 
         if (existingEntry) {
           existingEntry.Menus.push(...menus);
@@ -330,22 +326,3 @@ export class UserLevelNewFormComponent implements OnInit {
   // ======= returns new user level data of all selected menu permissions =======
   getNewUSerLevelData = () => ({ ...this.allSelectedRows });
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTabPanelModule,
-    DxCheckBoxModule,
-    DxSelectBoxModule,
-    DxTemplateModule,
-    DxTabsModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxTreeViewModule,
-    DxValidatorModule,
-  ],
-  declarations: [UserLevelNewFormComponent],
-  exports: [UserLevelNewFormComponent],
-})
-export class UserLevelNewFormModule {}

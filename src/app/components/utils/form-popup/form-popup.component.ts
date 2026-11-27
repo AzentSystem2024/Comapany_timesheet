@@ -1,11 +1,9 @@
 import {
   Component,
-  NgModule,
   Input,
   ViewChild,
   Output,
-  EventEmitter,
-} from '@angular/core';
+  EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   DxButtonModule,
@@ -13,16 +11,14 @@ import {
   DxPopupModule,
   DxValidationGroupModule,
   DxValidationGroupComponent,
-  DxFormComponent,
-} from 'devextreme-angular';
+  DxFormComponent } from 'devextreme-angular';
 import { ScreenService } from 'src/app/services';
 import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
 
 @Component({
   selector: 'form-popup',
   templateUrl: './form-popup.component.html',
-  styleUrls: ['./form-popup.component.scss'],
-})
+  styleUrls: ['./form-popup.component.scss'] })
 export class FormPopupComponent {
   @ViewChild('validationGroup', { static: true })
   validationGroup!: DxValidationGroupComponent;
@@ -83,21 +79,6 @@ export class FormPopupComponent {
   getWrapperAttrs = (inputWrapperAttr:any) => {
     return {
       ...inputWrapperAttr,
-      class: `${inputWrapperAttr.class} form-popup`,
-    };
+      class: `${inputWrapperAttr.class} form-popup` };
   };
 }
-
-@NgModule({
-  imports: [
-    ApplyPipeModule,
-    DxButtonModule,
-    DxToolbarModule,
-    DxPopupModule,
-    DxValidationGroupModule,
-    CommonModule,
-  ],
-  declarations: [FormPopupComponent],
-  exports: [FormPopupComponent],
-})
-export class FormPopupModule {}

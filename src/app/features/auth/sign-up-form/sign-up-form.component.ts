@@ -1,6 +1,5 @@
-import { Component, NgModule } from '@angular/core';
+import { Component } from '@angular/core';
 
-import { CardAuthModule, CreateAccountFormModule } from 'src/app/components';
 
 @Component({
   selector: 'app-sign-up-form',
@@ -15,15 +14,3 @@ export class AppSignUpComponent {
 
   constructor() { }
 }
-
-@NgModule({
-  imports: [
-    CreateAccountFormModule,
-    CardAuthModule,
-  ],
-  providers: [],
-  exports: [AppSignUpComponent],
-  declarations: [AppSignUpComponent],
-})
-export class AppSignUpComponentModule { }
-

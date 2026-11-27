@@ -2,10 +2,8 @@ import {
   Component,
   EventEmitter,
   Input,
-  NgModule,
   Output, 
-  ViewChild,
-} from '@angular/core';
+  ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   DxSelectBoxModule,
@@ -20,8 +18,7 @@ import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
 @Component({
   selector: 'password-text-box',
   templateUrl: 'password-text-box.component.html',
-  styles: [],
-})
+  styles: [] })
 export class PasswordTextBoxComponent {
   @ViewChild('validator', { static: true }) validator!: DxValidatorComponent;
 
@@ -56,15 +53,3 @@ export class PasswordTextBoxComponent {
     this.validator?.instance.validate();
   }
 }
-
-@NgModule({
-  imports: [
-    ApplyPipeModule,
-    DxSelectBoxModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-    CommonModule],
-  declarations: [PasswordTextBoxComponent],
-  exports: [PasswordTextBoxComponent],
-})
-export class PasswordTextBoxModule {}

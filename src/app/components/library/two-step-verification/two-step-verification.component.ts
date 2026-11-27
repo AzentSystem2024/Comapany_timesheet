@@ -1,31 +1,14 @@
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import {
-  AfterViewInit,
-  ChangeDetectorRef,
-  Component,
-  NgModule,
-  OnInit,
-  QueryList,
-  ViewChildren,
-} from '@angular/core';
-import {
-  DxButtonModule,
-  DxTextBoxComponent,
-  DxTextBoxModule,
-} from 'devextreme-angular';
-import { FormsModule } from '@angular/forms';
-import { CardAuthModule } from '../card-auth/card-auth.component';
-import { ResetPasswordFormModule } from '../reset-password-form/reset-password-form.component';
-import { SingleCardModule } from 'src/app/layouts';
+import { AfterViewInit, ChangeDetectorRef, Component, OnInit, QueryList, ViewChildren } from '@angular/core';
+import { DxTextBoxComponent } from 'devextreme-angular';
+
 import notify from 'devextreme/ui/notify';
 import { InactivityService } from 'src/app/services/inactivity.service';
 
 @Component({
   selector: 'app-two-step-verification',
   templateUrl: './two-step-verification.component.html',
-  styleUrls: ['./two-step-verification.component.scss'],
-})
+  styleUrls: ['./two-step-verification.component.scss'] })
 export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
   @ViewChildren('sms1, sms2, sms3, sms4, sms5, sms6')
   smsInputs!: QueryList<DxTextBoxComponent>;
@@ -195,8 +178,7 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
         notify({
           message: 'Invalid SMS OTP',
           type: 'error',
-          position: { at: 'top right', my: 'top right' },
-        });
+          position: { at: 'top right', my: 'top right' } });
         return;
       }
       this.inactive.setUserLoggedIn(true);
@@ -212,8 +194,7 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
           notify({
             message: 'Invalid SMS OTP',
             type: 'error',
-            position: { at: 'top right', my: 'top right' },
-          });
+            position: { at: 'top right', my: 'top right' } });
           return;
         }
         this.currentOtpStep = this.mfaEmail
@@ -230,8 +211,7 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
           notify({
             message: 'Invalid Email OTP',
             type: 'error',
-            position: { at: 'top right', my: 'top right' },
-          });
+            position: { at: 'top right', my: 'top right' } });
           return;
         }
         this.currentOtpStep = this.mfaWhatsapp ? 'whatsapp' : '';
@@ -244,8 +224,7 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
           notify({
             message: 'Invalid WhatsApp OTP',
             type: 'error',
-            position: { at: 'top right', my: 'top right' },
-          });
+            position: { at: 'top right', my: 'top right' } });
           return;
         }
 
@@ -291,18 +270,3 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
     }, 1000);
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    CardAuthModule,
-    ResetPasswordFormModule,
-    DxButtonModule,
-    FormsModule,
-    SingleCardModule,
-    DxTextBoxModule,
-  ],
-  declarations: [TwoStepVerificationComponent],
-  exports: [TwoStepVerificationComponent],
-})
-export class TwoStepVerificationModule {}

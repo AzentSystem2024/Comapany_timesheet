@@ -1,16 +1,9 @@
 import { CommonModule } from '@angular/common';
-import {Component, EventEmitter, Input, NgModule, OnInit, Output, ViewChild} from '@angular/core';
-import { DxFormModule } from 'devextreme-angular/ui/form';
-import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { DxSwitchModule } from 'devextreme-angular';
-import {FormPopupComponent, FormPopupModule} from 'src/app/components/utils/form-popup/form-popup.component';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { FormPopupComponent } from 'src/app/components/utils/form-popup/form-popup.component';
 import notify from 'devextreme/ui/notify';
 import { AuthService } from 'src/app/services/auth.service';
-
-import {
-  PasswordTextBoxComponent,
-  PasswordTextBoxModule,
-} from 'src/app/components/library/password-text-box/password-text-box.component';
+import { PasswordTextBoxComponent } from 'src/app/components/library/password-text-box/password-text-box.component';
 
 import { ValidationRule } from 'devextreme-angular/common';
 
@@ -48,8 +41,7 @@ export class ChangeProfilePasswordFormComponent implements OnInit {
     {
       type: 'compare',
       message: 'Passwords do not match',
-      comparisonTarget: () => this.formData.password,
-    },
+      comparisonTarget: () => this.formData.password },
   ];
 
   async onFieldChanged() {
@@ -104,22 +96,8 @@ export class ChangeProfilePasswordFormComponent implements OnInit {
     this.onFieldChanged();
   }
 
-  changeVisible(visible: boolean): void {
+  changeVisible(visible: any): void {
     this.visible = visible;
     this.visibleChange.emit(this.visible);
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-    PasswordTextBoxModule,
-    FormPopupModule,
-    DxSwitchModule
-  ],
-  declarations: [ChangeProfilePasswordFormComponent],
-  exports: [ChangeProfilePasswordFormComponent],
-})
-export class ChangeProfilePasswordFormModule { }

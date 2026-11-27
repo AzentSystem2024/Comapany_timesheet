@@ -1,4 +1,4 @@
-import { Component, NgModule, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxButtonModule, DxPopupModule } from 'devextreme-angular';
@@ -798,15 +798,3 @@ export class CalendarComponent implements OnInit, OnDestroy {
     return `${y}-${m}-${day}`;
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DxButtonModule,
-    DxPopupModule
-  ],
-  declarations: [CalendarComponent],
-  exports: [CalendarComponent]
-})
-export class CalendarModule {}

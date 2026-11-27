@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, NgModule, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DxButtonModule, DxPopupModule } from 'devextreme-angular';
 
@@ -14,6 +14,3 @@ export class UiDialogComponent {
   close(): void { this.visibleChange.emit(false); this.cancelled.emit(); }
   confirm(): void { this.confirmed.emit(); }
 }
-
-@NgModule({ imports: [CommonModule, DxButtonModule, DxPopupModule], declarations: [UiDialogComponent], exports: [UiDialogComponent] })
-export class UiDialogModule {}

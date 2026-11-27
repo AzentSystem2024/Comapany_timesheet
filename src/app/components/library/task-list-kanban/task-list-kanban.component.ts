@@ -1,18 +1,8 @@
-import {
-  Component, NgModule, Input, SimpleChanges, OnChanges, ViewChild, Output, EventEmitter,
-} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { DxButtonModule } from 'devextreme-angular/ui/button';
-import { DxScrollViewModule } from 'devextreme-angular/ui/scroll-view';
-import { DxSortableModule, DxSortableComponent } from 'devextreme-angular/ui/sortable';
-
+import { Component, Input, SimpleChanges, OnChanges, ViewChild, Output, EventEmitter } from '@angular/core';
+import { DxSortableComponent } from 'devextreme-angular/ui/sortable';
 import notify from 'devextreme/ui/notify';
 import { DxSortableTypes } from 'devextreme-angular/ui/sortable';
-
-import { CardMenuModule } from 'src/app/components';
-import { Task } from 'src/app/types/task';
-import { TaskStatus, taskStatusList } from 'src/app/types/task';
-import { TaskKanbanCardModule } from '../task-kanban-card/task-kanban-card.component';
+import { Task, TaskStatus, taskStatusList } from 'src/app/types/task';
 
 type Board = {
   name: TaskStatus
@@ -22,8 +12,7 @@ type Board = {
 @Component({
   selector: 'task-list-kanban',
   templateUrl: './task-list-kanban.component.html',
-  styleUrls: ['./task-list-kanban.component.scss'],
-})
+  styleUrls: ['./task-list-kanban.component.scss'] })
 export class TaskListKanbanComponent implements OnChanges {
   @ViewChild(DxSortableComponent, { static: false }) sortable: DxSortableComponent;
 
@@ -82,8 +71,7 @@ export class TaskListKanbanComponent implements OnChanges {
 
   onTaskDrop(e: DxSortableTypes.ReorderEvent | DxSortableTypes.AddEvent) {
     const {
-      fromData, toData, fromIndex, toIndex, itemData,
-    } = e;
+      fromData, toData, fromIndex, toIndex, itemData } = e;
 
     itemData.status = toData.name;
 
@@ -95,20 +83,3 @@ export class TaskListKanbanComponent implements OnChanges {
     this.addTaskEvent.emit();
   }
 }
-
-@NgModule({
-  imports: [
-    DxButtonModule,
-    DxScrollViewModule,
-    DxSortableModule,
-
-    TaskKanbanCardModule,
-    CardMenuModule,
-
-    CommonModule,
-  ],
-  providers: [],
-  exports: [TaskListKanbanComponent],
-  declarations: [TaskListKanbanComponent],
-})
-export class TaskListKanbanModule { }

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule, Input } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxButtonModule } from 'devextreme-angular';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
@@ -7,8 +7,7 @@ import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 @Component({
   selector: 'app-card-auth',
   templateUrl: './card-auth.component.html',
-  styleUrls: ['./card-auth.component.scss'],
-})
+  styleUrls: ['./card-auth.component.scss'] })
 export class CardAuthComponent {
   @Input()
   title!: string;
@@ -33,10 +32,3 @@ export class CardAuthComponent {
     this.router.navigateByUrl('auth/login');
   }
 }
-
-@NgModule({
-  imports: [CommonModule, DxLoadIndicatorModule, DxButtonModule],
-  declarations: [CardAuthComponent],
-  exports: [CardAuthComponent],
-})
-export class CardAuthModule {}

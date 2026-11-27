@@ -1,8 +1,7 @@
 import { SystemServicesService } from 'src/app/features/system/system-services.service';
 import { CommonModule } from '@angular/common';
-import { Component, NgModule, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { LoginOauthModule } from 'src/app/components/library/login-oauth/login-oauth.component';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import { DxButtonModule, DxButtonTypes } from 'devextreme-angular/ui/button';
@@ -11,16 +10,14 @@ import {
   AuthService,
   DataService,
   IResponse,
-  ThemeService,
-} from 'src/app/services';
+  ThemeService } from 'src/app/services';
 import { SharedServiceService } from 'src/app/services/shared-service.service';
 import { confirm } from 'devextreme/ui/dialog';
 import { InactivityService } from 'src/app/services/inactivity.service';
 import {
   DxLoadPanelModule,
   DxPopupModule,
-  DxTextBoxModule,
-} from 'devextreme-angular';
+  DxTextBoxModule } from 'devextreme-angular';
 import { firstValueFrom } from 'rxjs';
 import { UserService } from 'src/app/services/user.service';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
@@ -28,8 +25,7 @@ import { MasterReportService } from 'src/app/features/master/master-report.servi
 @Component({
   selector: 'app-login-form',
   templateUrl: './login-form.component.html',
-  styleUrls: ['./login-form.component.scss'],
-})
+  styleUrls: ['./login-form.component.scss'] })
 export class LoginFormComponent implements OnInit {
   @Input() resetLink = '/auth/reset-password';
   @Input() createAccountLink = '/auth/create-account';
@@ -443,8 +439,7 @@ export class LoginFormComponent implements OnInit {
       {
         message,
         position: { at: 'top right', my: 'top right' },
-        displayTime: 5000,
-      },
+        displayTime: 5000 },
       type,
     );
   }
@@ -484,24 +479,7 @@ export class LoginFormComponent implements OnInit {
         message:
           'Password Reset is not allowed because Email service is disabled. Please contact your Administrator.',
         position: { at: 'top right', my: 'top right' },
-        type: 'error',
-      });
+        type: 'error' });
     }
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    RouterModule,
-    LoginOauthModule,
-    DxFormModule,
-    DxLoadIndicatorModule,
-    DxButtonModule,
-    DxPopupModule,
-    DxTextBoxModule,
-    DxLoadPanelModule,
-  ],
-  declarations: [LoginFormComponent],
-  exports: [LoginFormComponent],
-})
-export class LoginFormModule { }

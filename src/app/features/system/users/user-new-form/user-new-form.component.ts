@@ -3,8 +3,7 @@ import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+  Validators } from '@angular/forms';
 import {
   AfterViewChecked,
   ChangeDetectorRef,
@@ -12,12 +11,10 @@ import {
   ElementRef,
   HostListener,
   Input,
-  NgModule,
   OnChanges,
   OnInit,
   SimpleChanges,
-  ViewChild,
-} from '@angular/core'; 
+  ViewChild } from '@angular/core';
 import { SystemServicesService } from '../../system-services.service';
 import {
   DxTabPanelModule,
@@ -41,18 +38,15 @@ import {
   DxValidationGroupModule,
   DxNumberBoxModule,
   DxDropDownBoxModule,
-  DxListModule,
-} from 'devextreme-angular';
+  DxListModule } from 'devextreme-angular';
 import { MasterReportService } from '../../../master/master-report.service';
-import { FormTextboxModule } from 'src/app/components';
 import CountryList from 'country-list-with-dial-code-and-flag';
 
 @Component({
   selector: 'app-user-new-form',
   templateUrl: './user-new-form.component.html',
   styleUrls: ['./user-new-form.component.scss'],
-  providers: [MasterReportService, ReactiveFormsModule],
-})
+  providers: [MasterReportService, ReactiveFormsModule] })
 export class UserNewFormComponent implements OnInit, AfterViewChecked {
   @ViewChild('fileUploader', { static: false })
   fileUploader!: DxFileUploaderComponent; // Update the type here
@@ -81,7 +75,7 @@ export class UserNewFormComponent implements OnInit, AfterViewChecked {
     Date_Format: '',
     Time_Format: '',
     // Decimal_Points:'',
-    // Currency_Symbol:'',
+    // Currency_Symbol:''
   };
   newUserData = this.userData;
   selectedRows: any[] = [];
@@ -346,7 +340,7 @@ export class UserNewFormComponent implements OnInit, AfterViewChecked {
     // Regular expression to allow only alphabets with a single space between words
     let sanitizedValue = target.value
       .replace(/[^a-zA-Z\s]/g, '') // Remove all characters except alphabets and spaces
-      .replace(/\s{2,}/g, ' ') // Replace multiple spaces with a single space
+      .replace(/\s{2 }/g, ' ') // Replace multiple spaces with a single space
       .replace(/^\s+/g, '') // Remove spaces at the beginning of the string
       .toUpperCase();
 
@@ -486,8 +480,7 @@ export class UserNewFormComponent implements OnInit, AfterViewChecked {
   getCountryCodeList() {
     const codes = CountryList.getAll(); // Get all country codes
     this.countryCodes = codes.map((country: any) => ({
-      data: country.data,
-    }));
+      data: country.data }));
     console.log(this.countryCodes, 'country code'); // Optional: For debugging
   }
 
@@ -896,33 +889,3 @@ export class UserNewFormComponent implements OnInit, AfterViewChecked {
       });
   }
 }
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTabPanelModule,
-    DxCheckBoxModule,
-    DxSelectBoxModule,
-    DxTemplateModule,
-    DxTabsModule,
-    DxTextBoxModule,
-    DxButtonModule,
-    DxDataGridModule,
-    DxTreeViewModule,
-    DxValidatorModule,
-    DxRadioGroupModule,
-    FormTextboxModule,
-    DxDateBoxModule,
-    DxFileUploaderModule,
-    DxProgressBarModule,
-    DxTooltipModule,
-    ReactiveFormsModule,
-    DxValidationGroupModule,
-    DxNumberBoxModule,
-    DxDropDownBoxModule,
-    DxListModule,
-  ],
-  providers: [],
-  declarations: [UserNewFormComponent],
-  exports: [UserNewFormComponent],
-})
-export class UserNewFormModule {}

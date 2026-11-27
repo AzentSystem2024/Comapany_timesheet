@@ -1,6 +1,5 @@
 import {
-  Component, NgModule, Input, ViewChild,
-} from '@angular/core';
+  Component, Input, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DxGanttModule, DxGanttComponent } from 'devextreme-angular/ui/gantt';
@@ -13,8 +12,7 @@ import 'jspdf-autotable';
 @Component({
   selector: 'task-list-gantt',
   templateUrl: './task-list-gantt.component.html',
-  styleUrls: ['./task-list-gantt.component.scss'],
-})
+  styleUrls: ['./task-list-gantt.component.scss'] })
 export class TaskListGanttComponent {
   @ViewChild(DxGanttComponent, { static: false }) gantt: DxGanttComponent;
 
@@ -31,8 +29,7 @@ export class TaskListGanttComponent {
     exportGanttToPdf(
       {
         component: this.gantt.instance,
-        createDocumentMethod: (args?: any) => new jsPDF(args),
-      },
+        createDocumentMethod: (args?: any) => new jsPDF(args) },
     ).then((doc) => doc.save('Tasks.pdf'));
   };
 
@@ -40,15 +37,3 @@ export class TaskListGanttComponent {
     this.router.navigate(['/planning-task-details']);
   };
 }
-
-@NgModule({
-  imports: [
-    DxGanttModule,
-
-    CommonModule,
-  ],
-  providers: [],
-  exports: [TaskListGanttComponent],
-  declarations: [TaskListGanttComponent],
-})
-export class TaskListGanttModule { }

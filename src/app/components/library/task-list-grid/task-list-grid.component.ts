@@ -1,6 +1,4 @@
-import {
-  Component, NgModule, ViewChild, EventEmitter, Output, Input, SimpleChanges, OnChanges,
-} from '@angular/core';
+import { Component, ViewChild, EventEmitter, Output, Input, SimpleChanges, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -15,9 +13,6 @@ import {
 } from 'devextreme-angular';
 import { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import { DxTabsTypes } from 'devextreme-angular/ui/tabs';
-import {
-  StatusIndicatorModule,
-} from 'src/app/components';
 import { exportDataGrid as exportToPdf } from 'devextreme/pdf_exporter';
 import { exportDataGrid as exportToXLSX } from 'devextreme/excel_exporter';
 import { Workbook } from 'exceljs';
@@ -30,8 +25,7 @@ import 'jspdf-autotable';
 @Component({
   selector: 'task-list-grid',
   templateUrl: './task-list-grid.component.html',
-  styleUrls: ['./task-list-grid.component.scss'],
-})
+  styleUrls: ['./task-list-grid.component.scss'] })
 export class TaskListGridComponent implements OnChanges {
   @ViewChild(DxDataGridComponent, { static: false }) grid: DxDataGridComponent;
 
@@ -68,8 +62,7 @@ export class TaskListGridComponent implements OnChanges {
     const doc = new jsPDF();
     exportToPdf({
       jsPDFDocument: doc,
-      component: this.grid.instance,
-    }).then(() => {
+      component: this.grid.instance }).then(() => {
       doc.save('Tasks.pdf');
     });
   };
@@ -81,8 +74,7 @@ export class TaskListGridComponent implements OnChanges {
     exportToXLSX({
       component: this.grid.instance,
       worksheet,
-      autoFilterEnabled: true,
-    }).then(() => {
+      autoFilterEnabled: true }).then(() => {
       workbook.xlsx.writeBuffer().then((buffer) => {
         saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'Tasks.xlsx');
       });
@@ -109,14 +101,3 @@ export class TaskListGridComponent implements OnChanges {
     }
   };
 }
-
-@NgModule({ exports: [TaskListGridComponent],
-    declarations: [TaskListGridComponent], imports: [DxButtonModule,
-        DxDataGridModule,
-        DxDropDownButtonModule,
-        DxSelectBoxModule,
-        DxTextBoxModule,
-        DxToolbarModule,
-        StatusIndicatorModule,
-        CommonModule], providers: [provideHttpClient(withInterceptorsFromDi())] })
-export class TaskListModule { }

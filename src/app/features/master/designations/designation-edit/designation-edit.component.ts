@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, NgModule, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import {
   DxTextBoxModule,
   DxValidatorModule,
@@ -13,8 +13,7 @@ import { MasterReportService } from '../../master-report.service';
 @Component({
   selector: 'app-designation-edit',
   templateUrl: './designation-edit.component.html',
-  styleUrls: ['./designation-edit.component.scss'],
-})
+  styleUrls: ['./designation-edit.component.scss'] })
 export class DesignationEditComponent implements OnChanges {
   @ViewChild('validationGroup', { static: true }) validationGroup!: DxValidationGroupComponent;
   @Input() formdata: any;
@@ -62,16 +61,3 @@ export class DesignationEditComponent implements OnChanges {
     this.closeForm.emit();
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-    DxButtonModule,
-    DxValidationGroupModule
-  ],
-  declarations: [DesignationEditComponent],
-  exports: [DesignationEditComponent],
-})
-export class DesignationEditModule {}

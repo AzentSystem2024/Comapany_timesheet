@@ -1,21 +1,19 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   DxButtonModule,
   DxLoadPanelModule,
   DxNumberBoxModule,
   DxSelectBoxModule,
-  DxTextBoxModule,
-} from 'devextreme-angular';
+  DxTextBoxModule } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { SystemServicesService } from '../../system-services.service';
 
 @Component({
   selector: 'app-configuration',
   templateUrl: './configuration.component.html',
-  styleUrls: ['./configuration.component.scss'],
-})
+  styleUrls: ['./configuration.component.scss'] })
 export class ConfigurationComponent implements OnInit {
   isLoading: boolean = false;
 
@@ -79,15 +77,13 @@ export class ConfigurationComponent implements OnInit {
             cutoffTime12: this.cutoffTime12,
             cutoffPeriod: this.cutoffPeriod,
             halfDayTime: this.halfDayTime,
-            fullDayTime: this.fullDayTime,
-          };
+            fullDayTime: this.fullDayTime };
         }
       },
       error: (err: any) => {
         this.isLoading = false;
         notify('Failed to load configuration.', 'error', 3000);
-      },
-    });
+      } });
   }
 
   /**
@@ -235,8 +231,7 @@ export class ConfigurationComponent implements OnInit {
     const payload = {
       TimesheetCutoffTime: formatted24,
       HalfDayMinutes: halfMinutes,
-      FullDayMinutes: fullMinutes,
-    };
+      FullDayMinutes: fullMinutes };
 
     this.isLoading = true;
     this.systemServices.saveConfiguration(payload).subscribe({
@@ -248,8 +243,7 @@ export class ConfigurationComponent implements OnInit {
             cutoffTime12: this.cutoffTime12,
             cutoffPeriod: this.cutoffPeriod,
             halfDayTime: this.halfDayTime,
-            fullDayTime: this.fullDayTime,
-          };
+            fullDayTime: this.fullDayTime };
         } else {
           notify(res?.message || 'Failed to save configuration.', 'error', 3000);
         }
@@ -257,21 +251,6 @@ export class ConfigurationComponent implements OnInit {
       error: (err: any) => {
         this.isLoading = false;
         notify('Failed to save configuration: ' + (err?.message || 'Server error'), 'error', 3000);
-      },
-    });
+      } });
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTextBoxModule,
-    DxSelectBoxModule,
-    DxNumberBoxModule,
-    DxButtonModule,
-    DxLoadPanelModule,
-  ],
-  declarations: [ConfigurationComponent],
-  exports: [ConfigurationComponent],
-})
-export class ConfigurationModule {}

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, NgModule } from '@angular/core';
+import { Component } from '@angular/core';
 import {
   DxCheckBoxModule,
   DxDateBoxModule,
@@ -7,16 +7,14 @@ import {
   DxSelectBoxModule,
   DxTextAreaModule,
   DxTextBoxModule,
-  DxValidatorModule,
-} from 'devextreme-angular';
+  DxValidatorModule } from 'devextreme-angular';
 
 import { MasterReportService } from '../../master-report.service';
 
 @Component({
   selector: 'app-project-new-form',
   templateUrl: './project-new-form.component.html',
-  styleUrls: ['./project-new-form.component.scss'],
-})
+  styleUrls: ['./project-new-form.component.scss'] })
 export class ProjectNewFormComponent {
   isAdmin: boolean = false;
   currentUserId: number | null = null;
@@ -44,8 +42,7 @@ export class ProjectNewFormComponent {
     ProjectCode: '',
     ProjectName: '',
     IsInactive: 0,
-    EmployeeId: null,
-  };
+    EmployeeId: null };
 
   newProjectData: any = { ...this.defaultProjectData };
 
@@ -62,19 +59,3 @@ export class ProjectNewFormComponent {
     this.newProjectData = { ...this.defaultProjectData };
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxCheckBoxModule,
-    DxDateBoxModule,
-    DxNumberBoxModule,
-    DxSelectBoxModule,
-    DxTextAreaModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-  ],
-  declarations: [ProjectNewFormComponent],
-  exports: [ProjectNewFormComponent],
-})
-export class ProjectNewFormModule { }

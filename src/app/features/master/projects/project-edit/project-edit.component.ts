@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, NgModule, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import {
   DxCheckBoxModule,
   DxTextBoxModule,
@@ -17,8 +17,7 @@ import { MasterReportService } from '../../master-report.service';
 @Component({
   selector: 'app-project-edit',
   templateUrl: './project-edit.component.html',
-  styleUrls: ['./project-edit.component.scss'],
-})
+  styleUrls: ['./project-edit.component.scss'] })
 export class ProjectEditComponent implements OnChanges {
   @ViewChild('validationGroup', { static: true }) validationGroup!: DxValidationGroupComponent;
   @Input() formdata: any;
@@ -82,19 +81,3 @@ export class ProjectEditComponent implements OnChanges {
     this.closeForm.emit();
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxCheckBoxModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-    DxButtonModule,
-    DxValidationGroupModule,
-    DxNumberBoxModule,
-    DxSelectBoxModule
-  ],
-  declarations: [ProjectEditComponent],
-  exports: [ProjectEditComponent],
-})
-export class ProjectEditModule { }

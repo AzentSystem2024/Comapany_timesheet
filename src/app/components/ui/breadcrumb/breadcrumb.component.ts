@@ -1,12 +1,11 @@
-import { Component, Input, NgModule, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-breadcrumb',
   templateUrl: './breadcrumb.component.html',
-  styleUrls: ['./breadcrumb.component.scss'],
-})
+  styleUrls: ['./breadcrumb.component.scss'] })
 export class BreadcrumbComponent implements OnChanges {
   @Input() items: Array<{ label: string; url?: string }> = [];
   @Input() current = '';
@@ -18,10 +17,3 @@ export class BreadcrumbComponent implements OnChanges {
     }
   }
 }
-
-@NgModule({
-  imports: [CommonModule, RouterModule],
-  declarations: [BreadcrumbComponent],
-  exports: [BreadcrumbComponent],
-})
-export class BreadcrumbModule {}

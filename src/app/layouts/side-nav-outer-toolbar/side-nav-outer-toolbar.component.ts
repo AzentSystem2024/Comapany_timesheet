@@ -2,10 +2,8 @@ import {
   Component,
   OnInit,
   OnDestroy,
-  NgModule,
   Input,
-  ViewChild,
-} from '@angular/core';
+  ViewChild } from '@angular/core';
 import { DxTreeViewTypes } from 'devextreme-angular/ui/tree-view';
 import { DxDrawerModule, DxDrawerTypes } from 'devextreme-angular/ui/drawer';
 import { DxScrollViewComponent } from 'devextreme-angular/ui/scroll-view';
@@ -14,30 +12,22 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule, NavigationEnd, Event } from '@angular/router';
 import { ScreenService, AppInfoService, DataService } from '../../services';
 import {
-  SideNavigationMenuModule,
-  AppHeaderModule,
-  AppFooterModule,
-} from '../../components';
-import {
   DxButtonModule,
   DxSortableModule,
   DxTabPanelModule,
   DxListModule,
-  DxTemplateModule,
-} from 'devextreme-angular';
+  DxTemplateModule } from 'devextreme-angular';
 import { Subscription } from 'rxjs';
 import { DxSortableTypes } from 'devextreme-angular/ui/sortable';
 import { InactivityService } from 'src/app/services/inactivity.service';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
 import { ReuseStrategyService } from 'src/app/reuse-strategy.service';
-import { UiFoundationModule } from 'src/app/components/ui/ui-foundation.module';
 
 @Component({
   selector: 'app-side-nav-outer-toolbar',
   templateUrl: './side-nav-outer-toolbar.component.html',
   styleUrls: ['./side-nav-outer-toolbar.component.scss'],
-  providers: [DataService, CustomReuseStrategy],
-})
+  providers: [DataService, CustomReuseStrategy] })
 export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
   @ViewChild(DxScrollViewComponent, { static: true })
   scrollView!: DxScrollViewComponent;
@@ -101,8 +91,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
 
     this.tabs.push({
       title: title,
-      path: path,
-    });
+      path: path });
     this.selectedIndex = this.tabs.findIndex((tab) => tab.path === path);
     this.router.navigate([path]);
 
@@ -156,8 +145,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
       if (!tabExists) {
         this.tabs.push({
           title: event.itemData.text,
-          path: path,
-        });
+          path: path });
       }
       this.selectedIndex = this.tabs.findIndex((tab) => tab.path === path);
       this.selectedRoute = path;
@@ -195,7 +183,7 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     return false;
   }
 
-  onTabDragStart(e: DxSortableTypes.DragStartEvent) {
+  onTabDragStart(e: any) {
     e.itemData = e.fromData[e.fromIndex];
   }
 
@@ -268,23 +256,3 @@ export class SideNavOuterToolbarComponent implements OnInit, OnDestroy {
     this.reuseStrategyService.updateReuseWhitelist(this.tabs);
   }
 }
-
-@NgModule({
-  imports: [
-    RouterModule,
-    SideNavigationMenuModule,
-    DxDrawerModule,
-    AppHeaderModule,
-    CommonModule,
-    AppFooterModule,
-    DxButtonModule,
-    DxSortableModule,
-    DxTabPanelModule,
-    DxListModule,
-    DxTemplateModule,
-    UiFoundationModule,
-  ],
-  exports: [SideNavOuterToolbarComponent],
-  declarations: [SideNavOuterToolbarComponent],
-})
-export class SideNavOuterToolbarModule { }

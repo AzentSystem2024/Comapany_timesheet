@@ -89,21 +89,6 @@ export class AttendanceComponent implements OnInit {
   }
 }
 
-import { NgModule } from '@angular/core';
+import { } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DxDataGridModule, DxDateBoxModule, DxSelectBoxModule, DxButtonModule, DxPopupModule } from 'devextreme-angular';
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxDataGridModule,
-    DxDateBoxModule,
-    DxSelectBoxModule,
-    DxButtonModule,
-    DxPopupModule
-  ],
-  declarations: [AttendanceComponent],
-  exports: [AttendanceComponent]
-})
-export class AttendanceModule { }
-

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, NgModule, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   DxButtonModule,
@@ -10,8 +10,7 @@ import { ValidationRule } from 'devextreme-angular/common';
 @Component({
   selector: 'form-textbox',
   templateUrl: './form-textbox.component.html',
-  styleUrls: ['form-textbox.component.scss'],
-})
+  styleUrls: ['form-textbox.component.scss'] })
 export class FormTextboxComponent {
   @Input() isEditing = false;
 
@@ -34,15 +33,3 @@ export class FormTextboxComponent {
   }
 
 }
-
-@NgModule({
-  imports: [
-    DxButtonModule,
-    DxTextBoxModule,
-    DxValidatorModule,
-    CommonModule,
-  ],
-  declarations: [FormTextboxComponent],
-  exports: [FormTextboxComponent],
-})
-export class FormTextboxModule { }

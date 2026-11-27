@@ -1,29 +1,9 @@
-import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectorRef,
-  Component,
-  OnDestroy,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
-import {
-  DxDataGridModule,
-  DxButtonModule,
-  DxDropDownButtonModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxLookupModule,
-  DxDataGridComponent,
-  DxPopupModule,
-  DxDateBoxModule,
-} from 'devextreme-angular';
-import { FormPopupModule } from 'src/app/components';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxDataGridComponent } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { ReportService } from 'src/app/services/Report-data.service';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
-import {
-  TimeSheetEditFormComponent,
-} from '../time-sheet-edit-form/time-sheet-edit-form.component';
+import { TimeSheetEditFormComponent } from '../time-sheet-edit-form/time-sheet-edit-form.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from 'src/app/services';
@@ -33,8 +13,7 @@ import { TimeSheetNewFormComponent } from '../time-sheet-new-form/time-sheet-new
   selector: 'app-time-sheet',
   templateUrl: './time-sheet.component.html',
   styleUrls: ['./time-sheet.component.scss'],
-  providers: [MasterReportService, ReportService, DataService],
-})
+  providers: [MasterReportService, ReportService, DataService] })
 export class TimeSheetComponent {
   @ViewChild(DxDataGridComponent, { static: false }) dataGrid!: DxDataGridComponent;
   @ViewChild(TimeSheetNewFormComponent) newFormComponent!: TimeSheetNewFormComponent;
@@ -147,10 +126,8 @@ export class TimeSheetComponent {
               ? 'Unable to connect to the server. Please ensure the backend API is running.'
               : (err?.error?.message || err?.message || 'Failed to load timesheet data.');
             reject(errorMessage);
-          },
-        });
-      }),
-  });
+          } });
+      }) });
 
   todayDate: Date = new Date();
   minDate: Date | null = null;
@@ -238,8 +215,7 @@ export class TimeSheetComponent {
       hint: 'Add new entry',
       disabled: false, // Ensure the Add button is enabled for testing
       onClick: () => this.show_new_Form(),
-      elementAttr: { class: 'add-button' },
-    };
+      elementAttr: { class: 'add-button' } };
   }
 
   toggleFilterRow = () => {

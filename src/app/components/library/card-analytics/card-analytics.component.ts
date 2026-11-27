@@ -1,17 +1,9 @@
-import { CommonModule } from '@angular/common';
-import {
-  Component,
-  NgModule,
-  Input
-} from '@angular/core';
-import { DxLoadPanelModule } from 'devextreme-angular/ui/load-panel';
+import { Component, Input } from '@angular/core';
 import { PositionConfig } from 'devextreme/animation/position';
-import { CardMenuModule } from '../card-menu/card-menu.component';
 @Component({
   selector: 'card-analytics',
   templateUrl: './card-analytics.component.html',
-  styleUrls: ['./card-analytics.component.scss'],
-})
+  styleUrls: ['./card-analytics.component.scss'] })
 
 export class CardAnalyticsComponent {
   @Input() titleText: string;
@@ -28,15 +20,3 @@ export class CardAnalyticsComponent {
 
   position: PositionConfig;
 }
-
-@NgModule({
-  imports: [
-    DxLoadPanelModule,
-    CardMenuModule,
-
-    CommonModule,
-  ],
-  declarations: [CardAnalyticsComponent],
-  exports: [CardAnalyticsComponent],
-})
-export class CardAnalyticsModule { }
