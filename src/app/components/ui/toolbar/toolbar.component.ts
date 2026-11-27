@@ -1,8 +1,0 @@
-import { Component } from '@angular/core';
-
-
-@Component({ selector: 'app-action-toolbar', template: '<div class="ui-toolbar"><ng-content></ng-content></div>', styleUrls: ['./toolbar.component.scss'] })
-export class ActionToolbarComponent {}
-
-@Component({ selector: 'app-filter-toolbar', template: '<div class="ui-filter-toolbar"><ng-content></ng-content></div>', styleUrls: ['./toolbar.component.scss'] })
-export class FilterToolbarComponent {}

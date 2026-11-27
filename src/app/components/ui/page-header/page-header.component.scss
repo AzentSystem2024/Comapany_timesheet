@@ -1,6 +1,0 @@
-.ui-page-header { margin-bottom: var(--ui-space-5); }
-.ui-page-header__row { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-4); }
-h1 { margin: 0; color: var(--ui-color-text); font-size: var(--ui-font-size-xl); font-weight: 700; }
-p { margin: var(--ui-space-1) 0 0; color: var(--ui-color-text-muted); }
-.ui-page-header__actions { display: flex; align-items: center; gap: var(--ui-space-2); }
-@media (max-width: 640px) { .ui-page-header__row { align-items: flex-start; flex-direction: column; } }

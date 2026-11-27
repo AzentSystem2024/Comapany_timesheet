@@ -650,14 +650,6 @@ body {
     }
   }
 
-  .profile-card {
-    .panel {
-      @include card-shadow();
-
-      background-color: var(--base-bg);
-    }
-  }
-
   .right-side-panel.open {
     background-color: var(--base-bg);
   }
