@@ -1,44 +1,8 @@
-import { CommonModule } from '@angular/common';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators } from '@angular/forms';
-import {
-  AfterViewChecked,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  HostListener,
-  Input,
-  OnChanges,
-  OnInit,
-  SimpleChanges,
-  ViewChild } from '@angular/core';
+
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, HostListener, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { SystemServicesService } from '../../system-services.service';
-import {
-  DxTabPanelModule,
-  DxCheckBoxModule,
-  DxSelectBoxModule,
-  DxTemplateModule,
-  DxTabsModule,
-  DxTextBoxModule,
-  DxButtonModule,
-  DxDataGridModule,
-  DxTreeViewModule,
-  DxValidatorModule,
-  DxValidatorComponent,
-  DxValidationSummaryModule,
-  DxRadioGroupModule,
-  DxDateBoxModule,
-  DxFileUploaderModule,
-  DxProgressBarModule,
-  DxFileUploaderComponent,
-  DxTooltipModule,
-  DxValidationGroupModule,
-  DxNumberBoxModule,
-  DxDropDownBoxModule,
-  DxListModule } from 'devextreme-angular';
+import { DxValidatorComponent, DxFileUploaderComponent } from 'devextreme-angular';
 import { MasterReportService } from '../../../master/master-report.service';
 import CountryList from 'country-list-with-dial-code-and-flag';
 
@@ -46,7 +10,7 @@ import CountryList from 'country-list-with-dial-code-and-flag';
   selector: 'app-user-new-form',
   templateUrl: './user-new-form.component.html',
   styleUrls: ['./user-new-form.component.scss'],
-  providers: [MasterReportService, ReactiveFormsModule] })
+  providers: [MasterReportService] })
 export class UserNewFormComponent implements OnInit, AfterViewChecked {
   @ViewChild('fileUploader', { static: false })
   fileUploader!: DxFileUploaderComponent; // Update the type here

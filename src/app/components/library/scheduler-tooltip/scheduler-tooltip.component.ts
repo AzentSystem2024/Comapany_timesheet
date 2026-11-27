@@ -1,8 +1,7 @@
-import {
-  Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { DxButtonModule } from 'devextreme-angular';
-import {ApplyPipeModule} from "../../../pipes/apply.pipe";
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+
+
+
 
 @Component({
   selector: 'scheduler-tooltip',

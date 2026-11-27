@@ -1,10 +1,8 @@
-import {
-  Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {
-  DxButtonModule } from 'devextreme-angular';
+import { Component } from '@angular/core';
+
+
 import { ScreenService } from 'src/app/services';
-import {DxScrollViewModule} from "devextreme-angular/ui/scroll-view";
+
 
 @Component({
   selector: 'left-side-panel',

@@ -1,19 +1,8 @@
-import {
-  Component,
-  Input,
-  ViewChild,
-  Output,
-  EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {
-  DxButtonModule,
-  DxToolbarModule,
-  DxPopupModule,
-  DxValidationGroupModule,
-  DxValidationGroupComponent,
-  DxFormComponent } from 'devextreme-angular';
+import { Component, Input, ViewChild, Output, EventEmitter } from '@angular/core';
+
+import { DxValidationGroupComponent, DxFormComponent } from 'devextreme-angular';
 import { ScreenService } from 'src/app/services';
-import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
+
 
 @Component({
   selector: 'form-popup',

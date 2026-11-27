@@ -1,33 +1,7 @@
-import { CommonModule } from '@angular/common';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators } from '@angular/forms';
-import {
-  AfterViewChecked,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-  ViewChild } from '@angular/core';
-import {
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxButtonModule,
-  DxValidatorModule,
-  DxDateBoxModule,
-  DxNumberBoxModule,
-  DxValidationGroupComponent,
-  DxValidationGroupModule,
-  DxDataGridModule,
-  DxDataGridComponent
-} from 'devextreme-angular';
+
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AfterViewChecked, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { DxValidationGroupComponent, DxDataGridComponent } from 'devextreme-angular';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
 import notify from 'devextreme/ui/notify';
 
@@ -35,7 +9,7 @@ import notify from 'devextreme/ui/notify';
   selector: 'app-time-sheet-new-form',
   templateUrl: './time-sheet-new-form.component.html',
   styleUrls: ['./time-sheet-new-form.component.scss'],
-  providers: [MasterReportService, ReactiveFormsModule] })
+  providers: [MasterReportService] })
 export class TimeSheetNewFormComponent implements OnInit, AfterViewChecked, OnChanges {
   @ViewChild('validationGroup', { static: true }) validationGroup!: DxValidationGroupComponent;
   @ViewChild(DxDataGridComponent, { static: false }) dataGrid!: DxDataGridComponent;

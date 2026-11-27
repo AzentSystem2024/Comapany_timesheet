@@ -1,18 +1,8 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output, 
-  ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxValidatorComponent,
-  DxValidatorModule
-} from 'devextreme-angular';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+
+import { DxValidatorComponent } from 'devextreme-angular';
 import { ValidationRule, EditorStyle } from 'devextreme-angular/common';
-import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
+
 
 
 @Component({

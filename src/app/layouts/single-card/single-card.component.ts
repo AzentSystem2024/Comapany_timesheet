@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
+
 import { SharedServiceService } from 'src/app/services/shared-service.service';
 @Component({
   selector: 'app-single-card',

@@ -1,19 +1,7 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MasterReportService } from '../../master-report.service';
-import {
-  DxCheckBoxModule,
-  DxDateBoxModule,
-  DxNumberBoxModule,
-  DxSelectBoxModule,
-  DxTextAreaModule,
-  DxTextBoxModule,
-  DxValidatorModule,
-  DxButtonModule,
-  DxSwitchModule,
-  DxValidationGroupModule,
-  DxValidationGroupComponent
-} from 'devextreme-angular';
+import { DxValidationGroupComponent } from 'devextreme-angular';
 import { SystemServicesService } from '../../../system/system-services.service';
 
 @Component({

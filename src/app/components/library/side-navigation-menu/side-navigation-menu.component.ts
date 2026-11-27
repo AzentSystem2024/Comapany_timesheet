@@ -1,20 +1,7 @@
 import { AuthService, DataService } from 'src/app/services';
-import {
-  Component,
-  Output,
-  Input,
-  EventEmitter,
-  ViewChild,
-  ElementRef,
-  AfterViewInit,
-  OnDestroy,
-  OnInit,
-  CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import {
-  DxTreeViewModule,
-  DxTreeViewComponent,
-  DxTreeViewTypes } from 'devextreme-angular/ui/tree-view';
-import { DxTabPanelModule } from 'devextreme-angular';
+import { Component, Output, Input, EventEmitter, ViewChild, ElementRef, AfterViewInit, OnDestroy, OnInit, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { DxTreeViewComponent, DxTreeViewTypes } from 'devextreme-angular/ui/tree-view';
+
 import * as events from 'devextreme/events';
 import { AnyARecord } from 'dns';
 import { AuthorizationService } from 'src/app/core/permissions/authorization.service';

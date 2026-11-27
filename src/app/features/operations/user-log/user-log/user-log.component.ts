@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { DxDataGridModule, DxButtonModule, DxDateBoxModule, DxPopupModule } from 'devextreme-angular';
+
 import { ConfigService } from 'src/app/services/config.service';
 
 @Component({

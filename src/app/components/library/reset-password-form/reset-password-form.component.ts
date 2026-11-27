@@ -1,24 +1,9 @@
-import { CommonModule } from '@angular/common';
-import {
-  Component,
-  Input,
-  OnInit,
-  ViewChildren,
-  QueryList,
-  NgZone,
-  ChangeDetectorRef,
-  OnDestroy,
-  ViewChild } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
-import {
-  DxButtonModule,
-  DxTextBoxComponent,
-  DxTextBoxModule,
-  DxValidationGroupComponent,
-  DxValidationGroupModule,
-  DxValidatorModule } from 'devextreme-angular';
-import { DxFormModule } from 'devextreme-angular/ui/form';
-import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
+
+import { Component, Input, OnInit, ViewChildren, QueryList, NgZone, ChangeDetectorRef, OnDestroy, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxTextBoxComponent, DxValidationGroupComponent } from 'devextreme-angular';
+
+
 import notify from 'devextreme/ui/notify';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
 import { AuthService, IResponse } from 'src/app/services';

@@ -1,22 +1,12 @@
-import {
-  Component,
-  OnInit,
-  OnDestroy,
-  Input,
-  ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, ViewChild } from '@angular/core';
 import { DxTreeViewTypes } from 'devextreme-angular/ui/tree-view';
-import { DxDrawerModule, DxDrawerTypes } from 'devextreme-angular/ui/drawer';
+import { DxDrawerTypes } from 'devextreme-angular/ui/drawer';
 import { DxScrollViewComponent } from 'devextreme-angular/ui/scroll-view';
-import { CommonModule } from '@angular/common';
 
-import { Router, RouterModule, NavigationEnd, Event } from '@angular/router';
+
+import { Router, NavigationEnd, Event } from '@angular/router';
 import { ScreenService, AppInfoService, DataService } from '../../services';
-import {
-  DxButtonModule,
-  DxSortableModule,
-  DxTabPanelModule,
-  DxListModule,
-  DxTemplateModule } from 'devextreme-angular';
+
 import { Subscription } from 'rxjs';
 import { DxSortableTypes } from 'devextreme-angular/ui/sortable';
 import { InactivityService } from 'src/app/services/inactivity.service';

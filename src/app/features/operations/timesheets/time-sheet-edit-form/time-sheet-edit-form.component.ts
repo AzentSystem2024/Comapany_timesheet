@@ -1,30 +1,8 @@
-import { CommonModule } from '@angular/common';
-import {
-  ReactiveFormsModule } from '@angular/forms';
-import {
-  AfterViewChecked,
-  ChangeDetectorRef,
-  Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-  ViewChild } from '@angular/core';
+
+
+import { AfterViewChecked, ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import notify from 'devextreme/ui/notify';
-import {
-  DxSelectBoxModule,
-  DxTextBoxModule,
-  DxButtonModule,
-  DxValidatorModule,
-  DxDateBoxModule,
-  DxValidationGroupModule,
-  DxNumberBoxModule,
-  DxValidationGroupComponent,
-  DxDataGridModule,
-  DxDataGridComponent
-} from 'devextreme-angular';
+import { DxValidationGroupComponent, DxDataGridComponent } from 'devextreme-angular';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
 
 @Component({

@@ -1,7 +1,6 @@
-import { CommonModule } from '@angular/common';
-import {
-  Component, ElementRef, Input, OnInit } from '@angular/core';
-import { DxFileUploaderModule } from 'devextreme-angular/ui/file-uploader';
+
+import { Component, ElementRef, Input, OnInit } from '@angular/core';
+
 
 @Component({
   selector: 'form-photo',

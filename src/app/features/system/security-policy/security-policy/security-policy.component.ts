@@ -1,17 +1,11 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {
-  DxCheckBoxModule,
-  DxLoadPanelModule,
-  DxSwitchModule } from 'devextreme-angular';
-import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
-import { DxNumberBoxModule } from 'devextreme-angular';
-import {
-  DxRadioGroupModule,
-  DxTemplateModule,
-  DxButtonModule } from 'devextreme-angular';
+
+
+
+
 import notify from 'devextreme/ui/notify';
-import { DxFormModule } from 'devextreme-angular';
+
 import { SystemServicesService } from '../../system-services.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from 'src/app/services';

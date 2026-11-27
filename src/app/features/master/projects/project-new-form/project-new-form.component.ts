@@ -1,13 +1,6 @@
-import { CommonModule } from '@angular/common';
+
 import { Component } from '@angular/core';
-import {
-  DxCheckBoxModule,
-  DxDateBoxModule,
-  DxNumberBoxModule,
-  DxSelectBoxModule,
-  DxTextAreaModule,
-  DxTextBoxModule,
-  DxValidatorModule } from 'devextreme-angular';
+
 
 import { MasterReportService } from '../../master-report.service';
 

@@ -1,10 +1,10 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, Input, OnInit } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import { ValidationCallbackData } from 'devextreme-angular/common';
-import { DxFormModule } from 'devextreme-angular/ui/form';
-import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { DxSelectBoxModule } from 'devextreme-angular/ui/select-box';
+
+
+
 import notify from 'devextreme/ui/notify';
 import { AuthService, IResponse } from 'src/app/services';
 import { MasterReportService } from 'src/app/features/master/master-report.service';

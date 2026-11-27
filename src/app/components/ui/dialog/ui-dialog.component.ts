@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { DxButtonModule, DxPopupModule } from 'devextreme-angular';
+
+
 
 @Component({ selector: 'app-ui-dialog', templateUrl: './ui-dialog.component.html', styleUrls: ['./ui-dialog.component.scss'] })
 export class UiDialogComponent {

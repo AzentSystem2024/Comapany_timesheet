@@ -1,14 +1,6 @@
-import { CommonModule } from '@angular/common';
-import {
-  Component, Input, OnInit } from '@angular/core';
-import {
-  DxTextAreaModule,
-  DxToolbarModule,
-  DxButtonModule,
-  DxValidationGroupModule,
-  DxValidatorModule,
-  DxScrollViewModule
-} from 'devextreme-angular';
+
+import { Component, Input, OnInit } from '@angular/core';
+
 import { Notes, Note } from 'src/app/types/notes';
 
 @Component({

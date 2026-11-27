@@ -1,12 +1,7 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import {
-  DxButtonModule,
-  DxLoadPanelModule,
-  DxNumberBoxModule,
-  DxSelectBoxModule,
-  DxTextBoxModule } from 'devextreme-angular';
+
 import notify from 'devextreme/ui/notify';
 import { SystemServicesService } from '../../system-services.service';
 

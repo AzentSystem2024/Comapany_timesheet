@@ -1,15 +1,6 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
-import {
-  DxCheckBoxModule,
-  DxTextBoxModule,
-  DxValidatorModule,
-  DxButtonModule,
-  DxValidationGroupModule,
-  DxValidationGroupComponent,
-  DxNumberBoxModule,
-  DxSelectBoxModule
-} from 'devextreme-angular';
+import { DxValidationGroupComponent } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 
 import { MasterReportService } from '../../master-report.service';

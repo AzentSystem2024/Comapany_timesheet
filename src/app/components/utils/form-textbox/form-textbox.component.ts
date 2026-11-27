@@ -1,10 +1,6 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {
-  DxButtonModule,
-  DxTextBoxModule,
-  DxValidatorModule
-} from 'devextreme-angular';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+
+
 import { ValidationRule } from 'devextreme-angular/common';
 
 @Component({

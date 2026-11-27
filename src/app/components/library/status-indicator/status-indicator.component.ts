@@ -1,8 +1,7 @@
-import { CommonModule } from '@angular/common';
-import {
-  Component, Input, OnInit } from '@angular/core';
+
+import { Component, Input, OnInit } from '@angular/core';
 import { TaskStatus, TaskPriority } from 'src/app/types/task';
-import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+
 
 @Component({
   selector: 'status-indicator',

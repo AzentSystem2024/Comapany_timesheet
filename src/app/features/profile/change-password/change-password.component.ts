@@ -1,15 +1,6 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, OnInit, ViewChild } from '@angular/core';
-import {
-  DxButtonModule,
-  DxDataGridModule,
-  DxTextBoxModule,
-  DxValidationGroupComponent,
-  DxValidationGroupModule,
-  DxValidatorModule,
-  DxSwitchModule,
-  DxPopupModule
-} from 'devextreme-angular';
+import { DxValidationGroupComponent } from 'devextreme-angular';
 import { UserService } from 'src/app/services/user.service';
 import { MasterReportService } from '../../master/master-report.service';
 import notify from 'devextreme/ui/notify';

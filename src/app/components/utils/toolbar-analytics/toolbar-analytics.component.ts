@@ -1,13 +1,9 @@
-import {
-  Component,
-  Input,
-  Output,
-  EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+
 import { ScreenService } from 'src/app/services';
-import { DxButtonModule } from 'devextreme-angular/ui/button';
-import { DxTabsModule } from 'devextreme-angular/ui/tabs';
-import { DxToolbarModule } from 'devextreme-angular/ui/toolbar';
+
+
+
 import { DxTabsTypes } from 'devextreme-angular/ui/tabs';
 import { Dates, PanelItem } from 'src/app/types/resource';
 

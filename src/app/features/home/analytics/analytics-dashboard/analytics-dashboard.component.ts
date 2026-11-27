@@ -1,16 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { DataService } from 'src/app/services';
-import {
-  DxButtonModule,
-  DxChartModule,
-  DxDataGridComponent,
-  DxDataGridModule,
-  DxDateBoxModule,
-  DxLoadPanelModule,
-  DxPieChartModule,
-  DxSelectBoxModule,
-  DxToolbarModule } from 'devextreme-angular';
+import { DxDataGridComponent } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { ReportService } from 'src/app/services/Report-data.service';
 import html2canvas from 'html2canvas';

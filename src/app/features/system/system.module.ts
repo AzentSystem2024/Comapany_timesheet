@@ -12,7 +12,6 @@ import { UserLevelMasterComponent } from './user-roles/user-role-master/user-rol
 import { UserLevelNewFormComponent } from './user-roles/user-level-new-form/user-level-new-form.component';
 import { SecurityPolicyComponent } from './security-policy/security-policy/security-policy.component';
 import { ConfigurationComponent } from './configuration/configuration/configuration.component';
-import { ResetPasswordComponent } from '../auth/reset-password/reset-password.component';
 import { AuthFeatureModule } from '../auth/auth.module';
 import { SYSTEM_ROUTES } from './routes';
 

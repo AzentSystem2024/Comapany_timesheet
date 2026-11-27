@@ -1,8 +1,7 @@
-import {
-  Component, Input, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Input, ViewChild } from '@angular/core';
+
 import { Router } from '@angular/router';
-import { DxGanttModule, DxGanttComponent } from 'devextreme-angular/ui/gantt';
+import { DxGanttComponent } from 'devextreme-angular/ui/gantt';
 import { exportGantt as exportGanttToPdf } from 'devextreme/pdf_exporter';
 import { jsPDF } from 'jspdf';
 import { Task } from 'src/app/types/task';

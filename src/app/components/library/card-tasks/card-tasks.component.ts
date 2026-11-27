@@ -1,10 +1,6 @@
-import {
-  Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {
-  DxDataGridComponent,
-  DxDataGridModule,
-  DxLoadPanelModule } from 'devextreme-angular';
+import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+
+import { DxDataGridComponent } from 'devextreme-angular';
 import { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import { Task } from '../../../types/task';
 

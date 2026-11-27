@@ -1,13 +1,6 @@
-import { CommonModule } from '@angular/common';
+
 import { Component } from '@angular/core';
-import {
-  DxCheckBoxModule,
-  DxDateBoxModule,
-  DxNumberBoxModule,
-  DxSelectBoxModule,
-  DxTextAreaModule,
-  DxTextBoxModule,
-  DxValidatorModule } from 'devextreme-angular';
+
 
 @Component({
   selector: 'app-designation-new-form',

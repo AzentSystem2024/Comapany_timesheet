@@ -1,28 +1,10 @@
-import {
-  Component,
-  OnInit,
-  OnChanges,
-  OnDestroy,
-  Output,
-  Input,
-  SimpleChanges,
-  EventEmitter,
-  AfterViewChecked } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, OnChanges, OnDestroy, Output, Input, SimpleChanges, EventEmitter, AfterViewChecked } from '@angular/core';
+
 import { Router } from '@angular/router';
-import {
-  DxAccordionModule,
-  DxButtonModule,
-  DxDropDownButtonModule,
-  DxToolbarModule,
-  DxLoadPanelModule,
-  DxScrollViewModule,
-  DxFormModule,
-  DxValidatorModule,
-  DxValidationGroupModule } from 'devextreme-angular';
+
 import { DxButtonTypes } from 'devextreme-angular/ui/button';
 import { ScreenService, DataService } from 'src/app/services';
-import { distinctUntilChanged, Subject, Subscription} from 'rxjs';
+import { distinctUntilChanged, Subject, Subscription } from 'rxjs';
 import { Contact } from 'src/app/types/contact';
 
 @Component({

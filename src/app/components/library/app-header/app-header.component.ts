@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { AuthService, DataService, IUser } from 'src/app/services';
-import { DxTooltipModule } from 'devextreme-angular';
+
 import { Router } from '@angular/router';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
 

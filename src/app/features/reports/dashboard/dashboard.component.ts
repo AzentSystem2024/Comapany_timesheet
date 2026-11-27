@@ -1,9 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Router } from '@angular/router';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { RouterModule } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
+
+import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { DxButtonModule, DxPopupModule, DxTextBoxModule, DxDropDownButtonModule } from 'devextreme-angular';
+
 import { confirm, alert } from 'devextreme/ui/dialog';
 
 @Component({

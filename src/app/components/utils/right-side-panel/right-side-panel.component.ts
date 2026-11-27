@@ -1,13 +1,8 @@
-import {
-  Component,
-  Output,
-  Input,
-  EventEmitter, HostBinding } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {
-  DxButtonModule } from 'devextreme-angular';
+import { Component, Output, Input, EventEmitter, HostBinding } from '@angular/core';
+
+
 import { DxButtonTypes } from 'devextreme-angular/ui/button';
-import {DataService, ScreenService} from 'src/app/services';
+import { DataService, ScreenService } from 'src/app/services';
 
 @Component({
   selector: 'right-side-panel',
