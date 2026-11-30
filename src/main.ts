@@ -15,19 +15,8 @@ if (environment.production) {
   enableProdMode();
 }
 
-const configFile = environment.production
-  ? '/assets/config.prod.json'
-  : '/assets/config.dev.json';
-
-fetch(configFile)
-  .then((res) => res.json())
-  .then((config) => {
-    (window as any).__env = config;
-
-    themes.initialized(() => {
-      platformBrowserDynamic()
-        .bootstrapModule(AppModule)
-        .catch((err) => console.error(err));
-    });
-  })
-  .catch((err) => console.error('Config load failed', err));
+themes.initialized(() => {
+  platformBrowserDynamic()
+    .bootstrapModule(AppModule)
+    .catch((err) => console.error(err));
+});

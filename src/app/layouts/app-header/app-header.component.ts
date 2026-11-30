@@ -5,7 +5,8 @@ import {
   EventEmitter,
   OnInit,
 } from '@angular/core';
-import { AuthService, DataService, IUser } from 'src/app/services';
+import { AuthService, IUser } from '../../core/auth/auth.service';
+import { DataService } from '../../services/data.service';
 import { Router } from '@angular/router';
 import { CustomReuseStrategy } from 'src/app/custom-reuse-strategy';
 
@@ -36,10 +37,7 @@ export class AppHeaderComponent implements OnInit {
         // Call the logout service
         this.authService.logOut().subscribe((response: any) => {
           if (response) {
-            // Clear storage
-            localStorage.removeItem('sidemenuItems');
-            localStorage.clear();
-            sessionStorage.clear();
+            this.authService.clearSession();
             // Clear stored routes again to ensure no leftovers
             this.reuseStrategy.clearStoredData();
             // Navigate to the login page directly for a smooth refresh

@@ -24,7 +24,7 @@ import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import notify from 'devextreme/ui/notify';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
-import { AuthService, IResponse } from 'src/app/services';
+import { AuthService, IResponse } from 'src/app/core/auth/auth.service';
 import { UserService } from 'src/app/services/user.service';
 
 const notificationText =

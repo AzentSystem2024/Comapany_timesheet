@@ -25,6 +25,8 @@ export class TimesheetSummaryComponent implements OnInit {
   startDate: Date | null = null;
   endDate: Date | null = null;
   today: Date = new Date();
+  isFilterRowVisible: boolean = false;
+  isContentVisible: boolean = true;
 
   constructor(private reportService: ReportService, private router: Router) {
     const currentYear = new Date().getFullYear();
@@ -53,6 +55,10 @@ export class TimesheetSummaryComponent implements OnInit {
     this.fetchData();
   }
 
+  onExporting(event: any): void {
+    this.reportService.exportDataGrid(event, 'timesheet-summary');
+  }
+
   onYearChanged(e: any) {
     this.selectedYear = e.value;
     this.updateDateRangeFromYearMonth();
@@ -62,9 +68,6 @@ export class TimesheetSummaryComponent implements OnInit {
     this.selectedMonth = e.value;
     this.updateDateRangeFromYearMonth();
   }
-
-  isFilterRowVisible: boolean = false;
-  isContentVisible: boolean = true;
 
   updateDateRangeFromYearMonth() {
     if (this.selectedYear) {

@@ -1,11 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { Token } from '@angular/compiler';
 import { Injectable } from '@angular/core';
-import { CanActivate, Router, ActivatedRouteSnapshot } from '@angular/router';
-import { BehaviorSubject } from 'rxjs';
-import { map } from 'rxjs/operators';
-
-import { ConfigService } from './config.service';
+import { BehaviorSubject, finalize } from 'rxjs';
+import { ConfigService } from '../config/config.service';
 
 export interface IUser {
   email: string;
@@ -15,19 +11,9 @@ export interface IUser {
 
 export interface IResponse {
   isOk: boolean;
-  data?: IUser;
+  data?: IUser | null;
   message?: string;
 }
-
-const defaultPath = '/';
-// const BaseURL = environment.PROJECTX_API_BASE_URL;
-
-export const defaultUser: IUser = {
-  email: 'Nithin@gmail.com',
-  name: 'Nithin Sivadas',
-  avatarUrl:
-    'https://js.devexpress.com/Demos/WidgetsGallery/JSDemos/images/employees/01.png',
-};
 
 @Injectable({
   providedIn: 'root',
@@ -37,15 +23,22 @@ export class AuthService {
   private menuData = new BehaviorSubject<any>(null);
 
   SideMenu: any;
-  private _user: IUser | null = defaultUser;
+  private _user: IUser | null = null;
   UserData: any;
-  private _lastAuthenticatedPath: string = defaultPath;
 
   constructor(
-    private router: Router,
     private http: HttpClient,
     private config: ConfigService,
-  ) { }
+  ) {
+    this.UserData = this.readStoredUserData();
+    this._user = this.mapUser(this.UserData);
+    try {
+      this.menuData.next(JSON.parse(localStorage.getItem('sidemenuItems') || 'null'));
+    } catch {
+      this.menuData.next(null);
+    }
+    this.loggedin.next(this.isTokenValid);
+  }
 
   private get BaseURL(): string {
     return this.config.apiBaseUrl;
@@ -59,32 +52,72 @@ export class AuthService {
     sessionStorage.setItem('loginName', value);
   }
 
-  // Existing logic: based on user object
   get loggedIn(): boolean {
-    return !!this._user;
+    return this.isTokenValid;
   }
 
-  //  New logic: based on localStorage token (for guard)
   get isTokenValid(): boolean {
     try {
-      const token = sessionStorage.getItem('AuthToken') || '';
-      console.log('Checking token validity:', token);
-      return !!token;
+      const token = sessionStorage.getItem('AuthToken');
+      if (!token) return false;
+
+      const expiresAt = this.getTokenExpiry(token);
+      if (expiresAt !== null && expiresAt <= Date.now() / 1000) {
+        this.clearSession();
+        return false;
+      }
+      return true;
     } catch {
       return false;
     }
   }
 
-  set lastAuthenticatedPath(value: string) {
-    this._lastAuthenticatedPath = value;
+  get isAuthenticated(): boolean {
+    return this.isTokenValid;
   }
 
   setUserData(data: any) {
     this.UserData = data;
+    this._user = this.mapUser(data);
+    this.loggedin.next(this.isTokenValid);
   }
 
   getUserData() {
     return this.UserData;
+  }
+
+  storeSession(response: any): void {
+    const { data, menus } = response;
+
+    sessionStorage.setItem('loginName', data.LoginName);
+    sessionStorage.setItem('UserID', data.UserID);
+    sessionStorage.setItem('UserPhoto', data.PhotoFile);
+    sessionStorage.setItem('AuthToken', data.Token);
+
+    localStorage.setItem('logData', JSON.stringify(data));
+    localStorage.setItem('Token', JSON.stringify(data.Token));
+    localStorage.setItem('sidemenuItems', JSON.stringify(menus));
+
+    this.menuData.next(menus);
+    this.setUserData(data);
+  }
+
+  clearSession(): void {
+    [
+      'loginName',
+      'UserID',
+      'UserPhoto',
+      'AuthToken',
+    ].forEach((key) => sessionStorage.removeItem(key));
+
+    ['logData', 'Token', 'sidemenuItems'].forEach((key) =>
+      localStorage.removeItem(key),
+    );
+
+    this.UserData = null;
+    this._user = null;
+    this.menuData.next(null);
+    this.loggedin.next(false);
   }
 
   getIPAddress() {
@@ -142,17 +175,12 @@ export class AuthService {
   }
 
   async getUser() {
-    try {
-      return {
-        isOk: true,
-        data: this._user,
-      };
-    } catch {
-      return {
-        isOk: false,
-        data: null,
-      };
+    if (!this._user) {
+      this.UserData = this.readStoredUserData();
+      this._user = this.mapUser(this.UserData);
     }
+
+    return { isOk: !!this._user, data: this._user };
   }
 
   async createAccount(formData: any) {
@@ -186,67 +214,54 @@ export class AuthService {
     return this.http.post<any>(API_URL, reqData);
   }
 
-  async changePassword(email: string, recoveryCode: string) {
-    try {
-      return {
-        isOk: true,
-      };
-    } catch {
-      return {
-        isOk: false,
-        message: 'Failed to change password',
-      };
-    }
-  }
-
-  async resetPassword(email: string) {
-    try {
-      return {
-        isOk: true,
-      };
-    } catch {
-      return {
-        isOk: false,
-        message: 'Failed to reset password',
-      };
-    }
+  async changePassword(_password: string, _recoveryCode: string): Promise<IResponse> {
+    return {
+      isOk: false,
+      message: 'This password recovery link cannot be used. Please request a password reset.',
+    };
   }
 
   logOut() {
     const API_URL = `${this.BaseURL}Employee/logout`;
-    const token = JSON.parse(localStorage.getItem('logData') || '{}')?.Token;
+    const token = this.readStoredUserData()?.Token;
     const ReqBody = { Token: token };
-    return this.http.post(API_URL, ReqBody);
+    return this.http.post(API_URL, ReqBody).pipe(
+      finalize(() => this.clearSession()),
+    );
   }
-}
 
-@Injectable()
-export class AuthGuardService implements CanActivate {
-  constructor(
-    private router: Router,
-    private authService: AuthService,
-  ) { }
-
-  canActivate(route: ActivatedRouteSnapshot): boolean {
-    const isLoggedIn = this.authService.isTokenValid;
-
-    const isAuthForm = [
-      'login',
-      'reset-password',
-      'create-account',
-      'change-password/:recoveryCode',
-    ].includes(route.routeConfig?.path || defaultPath);
-
-    if (!isLoggedIn && !isAuthForm) {
-      this.router.navigate(['/auth/login']);
-      return false;
+  private readStoredUserData(): any {
+    try {
+      return JSON.parse(localStorage.getItem('logData') || 'null');
+    } catch {
+      return null;
     }
+  }
 
-    if (isLoggedIn) {
-      this.authService.lastAuthenticatedPath =
-        route.routeConfig?.path || defaultPath;
+  private mapUser(data: any): IUser | null {
+    if (!data || typeof data !== 'object') return null;
+
+    const email = data.EmailID || data.emailID || data.email || '';
+    const name =
+      data.EmployeeName || data.employeeName || data.LoginName || this.loginName;
+    if (!email && !name) return null;
+
+    const avatarUrl =
+      data.PhotoFile || sessionStorage.getItem('UserPhoto') || undefined;
+    return { email, name, avatarUrl };
+  }
+
+  private getTokenExpiry(token: string): number | null {
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+
+    try {
+      const payload = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      const decoded = JSON.parse(atob(payload));
+      return typeof decoded.exp === 'number' ? decoded.exp : null;
+    } catch {
+      // Opaque or non-standard tokens are validated by the API on request.
+      return null;
     }
-
-    return true;
   }
 }

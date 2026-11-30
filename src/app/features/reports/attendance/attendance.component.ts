@@ -45,6 +45,10 @@ export class AttendanceComponent implements OnInit {
     this.fetchData();
   }
 
+  onExporting(event: any): void {
+    this.reportService.exportDataGrid(event, 'attendance');
+  }
+
   onYearChanged(e: any): void {
     this.selectedYear = e.value;
   }

@@ -1,12 +1,14 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { ConfigService } from 'src/app/services/config.service';
+import { ConfigService } from 'src/app/core/config/config.service';
+import { ReportService } from 'src/app/services/Report-data.service';
 
 @Component({
   selector: 'app-user-log',
   templateUrl: './user-log.component.html',
-  styleUrls: ['./user-log.component.scss']
+  styleUrls: ['./user-log.component.scss'],
+  providers: [ReportService]
 })
 export class UserLogComponent implements OnInit {
   userLogData: any[] = [];
@@ -27,7 +29,8 @@ export class UserLogComponent implements OnInit {
   constructor(
     private http: HttpClient,
     private configService: ConfigService,
-    private router: Router
+    private router: Router,
+    private reportService: ReportService
   ) {
     this.refreshButtonOptions = {
       icon: 'refresh',
@@ -122,6 +125,10 @@ export class UserLogComponent implements OnInit {
 
   refreshData() {
     this.fetchUserLogs();
+  }
+
+  onExporting(event: any): void {
+    this.reportService.exportDataGrid(event, 'user-log');
   }
 
   viewDetailedLog = (e: any) => {

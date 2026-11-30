@@ -1,28 +1,15 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { BrowserModule } from '@angular/platform-browser';
 import {
   LoginFormComponent,
   ResetPasswordFormComponent,
   CreateAccountFormComponent,
-  ChangePasswordFormComponent,
 } from './shared';
-import { AuthGuardService } from './services';
+import { AuthGuardService } from './core/auth/auth.guard';
 import {
   SideNavOuterToolbarComponent,
   UnauthenticatedContentComponent,
 } from './layouts';
-import { TimeSheetComponent } from './features/operations/timesheet/time-sheet-list/time-sheet.component';
-import { TwoStepVerificationComponent } from './shared';
-import { SecurityPolicyComponent } from './features/system/security-policy/security-policy.component';
-import { ConfigurationComponent } from './features/system/configuration/configuration.component';
-import { EmployeeMasterComponent } from './features/master/employee/employee-master/employee-master.component';
-import { DesignationComponent } from './features/master/designation/designation-list/designation.component';
-import { ProjectsComponent } from './features/master/project/project-list/projects.component';
-import { TimesheetSummaryComponent } from './features/reports/timesheet-summary/timesheet-summary.component';
-import { AttendanceComponent } from './features/reports/attendance/attendance.component';
-import { UserLogComponent } from './features/operations/user-log/user-log.component';
-import { CalendarComponent } from './features/operations/calendar/calendar.component';
 
 const routes: Routes = [
   {
@@ -50,16 +37,6 @@ const routes: Routes = [
         canActivate: [AuthGuardService],
       },
       {
-        path: 'change-password/:recoveryCode',
-        component: ChangePasswordFormComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'two-step-verification',
-        component: TwoStepVerificationComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
         path: '**',
         redirectTo: 'login',
         pathMatch: 'full',
@@ -71,59 +48,24 @@ const routes: Routes = [
     component: SideNavOuterToolbarComponent,
     children: [
       {
-        path: 'security-policy',
-        component: SecurityPolicyComponent,
-        canActivate: [AuthGuardService],
+        path: '',
+        loadChildren: () =>
+          import('./features/master/master.module').then((module) => module.MasterModule),
       },
       {
-        path: 'configuration',
-        component: ConfigurationComponent,
-        canActivate: [AuthGuardService],
+        path: '',
+        loadChildren: () =>
+          import('./features/operations/operations.module').then((module) => module.OperationsModule),
       },
       {
-        path: 'timesheet',
-        component: TimeSheetComponent,
-        canActivate: [AuthGuardService],
+        path: '',
+        loadChildren: () =>
+          import('./features/reports/reports.module').then((module) => module.ReportsModule),
       },
       {
-        path: 'facility-page',
-        component: EmployeeMasterComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'employee-master',
-        component: EmployeeMasterComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'projects',
-        component: ProjectsComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'designation',
-        component: DesignationComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'user-log',
-        component: UserLogComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'calendar',
-        component: CalendarComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'timesheet-summary',
-        component: TimesheetSummaryComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'attendance',
-        component: AttendanceComponent,
-        canActivate: [AuthGuardService],
+        path: '',
+        loadChildren: () =>
+          import('./features/system/system.module').then((module) => module.SystemModule),
       },
       {
         path: '**',
@@ -135,8 +77,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { useHash: true }), BrowserModule],
-  providers: [AuthGuardService],
+  imports: [RouterModule.forRoot(routes, { useHash: true })],
   exports: [RouterModule],
   declarations: [],
 })

@@ -7,7 +7,7 @@ import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import { DxSelectBoxModule } from 'devextreme-angular/ui/select-box';
 import notify from 'devextreme/ui/notify';
-import { AuthService, IResponse } from 'src/app/services';
+import { AuthService, IResponse } from 'src/app/core/auth/auth.service';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
 
 @Component({

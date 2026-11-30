@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgModule } from '@angular/core';
+import { OperationsRoutingModule } from './operations-routing.module';
 import {
   DxButtonModule,
   DxDataGridModule,
@@ -44,6 +45,7 @@ import { UserLogComponent } from './user-log/user-log.component';
     DxTextBoxModule,
     DxValidationGroupModule,
     DxValidatorModule,
+    OperationsRoutingModule,
     SharedModule,
   ],
   exports: [TimeSheetComponent, UserLogComponent, CalendarComponent],

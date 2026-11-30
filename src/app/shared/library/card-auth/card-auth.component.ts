@@ -19,10 +19,7 @@ export class CardAuthComponent {
   constructor(private router: Router) {}
 
   get isResetPasswordPage(): boolean {
-    return (
-      this.router.url.includes('reset-password') ||
-      this.router.url.includes('two-step-verification')
-    );
+    return this.router.url.includes('reset-password');
   }
 
   get isCreateAccountPage(): boolean {

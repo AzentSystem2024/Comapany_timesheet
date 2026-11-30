@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { MasterRoutingModule } from './master-routing.module';
 import {
   DxButtonModule,
   DxCheckBoxModule,
@@ -55,6 +56,7 @@ import { ProjectsComponent } from './project/project-list/projects.component';
     DxTextBoxModule,
     DxValidationGroupModule,
     DxValidatorModule,
+    MasterRoutingModule,
     SharedModule,
   ],
   exports: [EmployeeMasterComponent, ProjectsComponent, DesignationComponent],

@@ -43,6 +43,7 @@
   </div>
 
   <dx-data-grid
+    (onExporting)="onExporting($event)"
     id="timesheetSummaryGrid"
     [dataSource]="timesheetData"
     [showBorders]="true"
@@ -116,7 +117,7 @@
   maxHeight="80vh"
   [showTitle]="true"
   [dragEnabled]="true"
-  [closeOnOutsideClick]="true"
+  [hideOnOutsideClick]="true"
   [showCloseButton]="true"
 >
   <div *dxTemplate="let data of 'content'">

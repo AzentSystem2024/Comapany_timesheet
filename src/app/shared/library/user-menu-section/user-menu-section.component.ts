@@ -1,6 +1,6 @@
 import { Component, Input, ViewChild, ElementRef } from '@angular/core';
 import { DxListTypes } from 'devextreme-angular/ui/list';
-import { IUser } from '../../../services/auth.service';
+import { IUser } from '../../../core/auth/auth.service';
 
 @Component({
   selector: 'user-menu-section',

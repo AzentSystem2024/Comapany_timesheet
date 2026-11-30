@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxDataGridComponent } from 'devextreme-angular';
-import { ConfigService } from 'src/app/services/config.service';
+import { ConfigService } from 'src/app/core/config/config.service';
 
 
 @Injectable({

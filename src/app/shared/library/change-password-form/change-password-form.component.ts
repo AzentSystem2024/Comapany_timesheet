@@ -5,7 +5,7 @@ import { ValidationCallbackData } from 'devextreme-angular/common';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import notify from 'devextreme/ui/notify';
-import { AuthService } from '../../../services';
+import { AuthService } from '../../../core/auth/auth.service';
 
 import { Subscription } from 'rxjs';
 

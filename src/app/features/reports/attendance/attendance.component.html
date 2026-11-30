@@ -6,6 +6,7 @@
 
   <!-- Attendance DataGrid -->
   <dx-data-grid
+    (onExporting)="onExporting($event)"
     id="attendanceGrid"
     [dataSource]="attendanceData"
     [showBorders]="true"

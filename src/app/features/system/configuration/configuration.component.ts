@@ -1,13 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import {
-  DxButtonModule,
-  DxLoadPanelModule,
-  DxNumberBoxModule,
-  DxSelectBoxModule,
-  DxTextBoxModule,
-} from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { SystemServicesService } from '../../../services/system-services.service';
 
@@ -261,17 +253,3 @@ export class ConfigurationComponent implements OnInit {
     });
   }
 }
-
-@NgModule({
-  imports: [
-    CommonModule,
-    DxTextBoxModule,
-    DxSelectBoxModule,
-    DxNumberBoxModule,
-    DxButtonModule,
-    DxLoadPanelModule,
-  ],
-  declarations: [ConfigurationComponent],
-  exports: [ConfigurationComponent],
-})
-export class ConfigurationModule {}

@@ -7,14 +7,17 @@ import {
   DxLoadPanelModule,
   DxNumberBoxModule,
   DxRadioGroupModule,
+  DxSelectBoxModule,
   DxSwitchModule,
   DxTemplateModule,
 } from 'devextreme-angular';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { SecurityPolicyComponent } from './security-policy/security-policy.component';
+import { ConfigurationComponent } from './configuration/configuration.component';
+import { SystemRoutingModule } from './system-routing.module';
 
 @NgModule({
-  declarations: [SecurityPolicyComponent],
+  declarations: [SecurityPolicyComponent, ConfigurationComponent],
   imports: [
     CommonModule,
     DxButtonModule,
@@ -23,10 +26,12 @@ import { SecurityPolicyComponent } from './security-policy/security-policy.compo
     DxLoadPanelModule,
     DxNumberBoxModule,
     DxRadioGroupModule,
+    DxSelectBoxModule,
     DxSwitchModule,
     DxTemplateModule,
     DxTextBoxModule,
+    SystemRoutingModule,
   ],
-  exports: [SecurityPolicyComponent],
+  exports: [SecurityPolicyComponent, ConfigurationComponent],
 })
 export class SystemModule {}

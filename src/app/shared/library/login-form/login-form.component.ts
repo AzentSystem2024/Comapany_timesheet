@@ -7,11 +7,10 @@ import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import { DxButtonModule, DxButtonTypes } from 'devextreme-angular/ui/button';
 import notify from 'devextreme/ui/notify';
 import {
-  AuthService,
   DataService,
-  IResponse,
   ThemeService,
 } from 'src/app/services';
+import { AuthService, IResponse } from 'src/app/core/auth/auth.service';
 import { SharedServiceService } from 'src/app/services/shared-service.service';
 import { confirm } from 'devextreme/ui/dialog';
 import { InactivityService } from 'src/app/services/inactivity.service';
@@ -393,19 +392,7 @@ export class LoginFormComponent implements OnInit {
   }
 
   storeSession(response: any) {
-    const { data, menus } = response;
-
-    // ====== Store in session storage ======
-    sessionStorage.setItem('loginName', data.LoginName);
-    sessionStorage.setItem('UserID', data.UserID);
-    sessionStorage.setItem('UserPhoto', data.PhotoFile);
-    sessionStorage.setItem('AuthToken', data.Token);
-
-    localStorage.setItem('logData', JSON.stringify(data));
-    localStorage.setItem('Token', JSON.stringify(data.Token));
-    localStorage.setItem('sidemenuItems', JSON.stringify(menus));
-
-    this.authService.setUserData(data);
+    this.authService.storeSession(response);
   }
   verify_PostOfficeCredencial_Data() {
     this.inactive.setUserlogginValue();

@@ -1,5 +1,5 @@
 <div class="view-wrapper list-page">
-  <dx-data-grid #timeSheetGrid class="grid theme-dependent" noDataText="" [dataSource]="datasource" [showBorders]="true"
+  <dx-data-grid (onExporting)="onExporting($event)" #timeSheetGrid class="grid theme-dependent" noDataText="" [dataSource]="datasource" [showBorders]="true"
     [allowColumnResizing]="true" [allowColumnReordering]="true" [rowAlternationEnabled]="true"
     rowAlternationInterval="2" (onEditingStart)="onEditingRow($event)" (onRowRemoving)="onRowRemoving($event)"
     height="78vh">

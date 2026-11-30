@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { ConfigService } from 'src/app/services/config.service';
+import { ConfigService } from '../core/config/config.service';
 
 const Token = JSON.parse(localStorage.getItem('Token') || '{}');
 @Injectable({

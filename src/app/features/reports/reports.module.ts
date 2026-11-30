@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { ReportsRoutingModule } from './reports-routing.module';
 import {
   DxButtonModule,
   DxDataGridModule,
@@ -20,6 +21,7 @@ import { TimesheetSummaryComponent } from './timesheet-summary/timesheet-summary
     DxDateBoxModule,
     DxPopupModule,
     DxSelectBoxModule,
+    ReportsRoutingModule,
     DxReportDesignerModule,
   ],
   exports: [TimesheetSummaryComponent, AttendanceComponent],

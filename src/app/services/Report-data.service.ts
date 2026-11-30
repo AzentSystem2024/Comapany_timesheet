@@ -9,7 +9,7 @@ import { saveAs } from 'file-saver-es';
 
 
 import { Router } from '@angular/router';
-import { ConfigService } from './config.service';
+import { ConfigService } from '../core/config/config.service';
 
 
 

@@ -131,7 +131,7 @@
 </form>
 
 <dx-popup [width]="400" [height]="'auto'" [showTitle]="true" title="Force Password Change" [dragEnabled]="false"
-  [closeOnOutsideClick]="false" [showCloseButton]="false" [(visible)]="isForcePasswordChangePopupVisible">
+  [hideOnOutsideClick]="false" [showCloseButton]="false" [(visible)]="isForcePasswordChangePopupVisible">
   <div *dxTemplate="let data of 'content'">
     <p style="margin-bottom: 16px; color: #888; font-size: 13px;">Your password was set by an administrator. You must
       change it before continuing.</p>
