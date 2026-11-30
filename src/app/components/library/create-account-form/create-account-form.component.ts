@@ -9,7 +9,7 @@ import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import { DxSelectBoxModule } from 'devextreme-angular/ui/select-box';
 import notify from 'devextreme/ui/notify';
 import { AuthService, IResponse } from 'src/app/services';
-import { MasterReportService } from '../../../pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from 'src/app/features/master/master-report.service';
 
 @Component({
   selector: 'app-create-account-form',

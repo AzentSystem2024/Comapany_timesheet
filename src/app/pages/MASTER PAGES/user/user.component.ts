@@ -20,7 +20,7 @@ import {
 import { FormPopupModule } from 'src/app/components';
 import notify from 'devextreme/ui/notify';
 import { ReportService } from 'src/app/services/Report-data.service';
-import { MasterReportService } from '../master-report.service';
+import { MasterReportService } from 'src/app/features/master/master-report.service';
 import {
   UserNewFormComponent,
   UserNewFormModule,

@@ -1,7 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { SingleCardModule } from 'src/app/layouts';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -51,9 +48,3 @@ export class UnauthenticatedContentComponent {
     }
   }
 }
-@NgModule({
-  imports: [CommonModule, RouterModule, SingleCardModule],
-  declarations: [UnauthenticatedContentComponent],
-  exports: [UnauthenticatedContentComponent],
-})
-export class UnauthenticatedContentModule {}

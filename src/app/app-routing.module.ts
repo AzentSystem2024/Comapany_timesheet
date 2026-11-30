@@ -18,20 +18,20 @@ import { AppSignUpComponent } from './pages/sign-up-form/sign-up-form.component'
 import { AppResetPasswordComponent } from './pages/reset-password-form/reset-password-form.component';
 import { UserLevelMasterComponent } from './pages/MASTER PAGES/user-role-master/user-role-master.component';
 import { UserComponent } from './pages/MASTER PAGES/user/user.component';
-import { TimeSheetComponent } from './pages/MASTER PAGES/time-sheet/time-sheet.component';
+import { TimeSheetComponent } from './features/operations/timesheet/time-sheet-list/time-sheet.component';
 import { ChangePasswordComponent } from './pages/PROFILE PAGES/change-password/change-password.component';
 import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
 import { AboutPageComponent } from './pages/about-page/about-page.component';
-import { SecurityPolicyComponent } from './pages/SYSTEM PAGES/security-policy/security-policy.component';
+import { SecurityPolicyComponent } from './features/system/security-policy/security-policy.component';
 import { ConfigurationComponent } from './pages/SYSTEM PAGES/configuration/configuration.component';
-import { EmployeeMasterComponent } from './pages/MASTER PAGES/employee-master/employee-master.component';
-import { DesignationComponent } from './pages/MASTER PAGES/designation/designation.component';
-import { ProjectsComponent } from './pages/MASTER PAGES/projects/projects.component';
-import { TimesheetSummaryComponent } from './pages/REPORT PAGES/timesheet-summary/timesheet-summary.component';
-import { AttendanceComponent } from './pages/REPORT PAGES/attendance/attendance.component';
-import { UserLogComponent } from './pages/REPORT PAGES/user-log/user-log.component';
-import { CalendarComponent } from './pages/calendar/calendar.component';
-import { ReportDesignerComponent } from './report-designer/report-designer.component';
+import { EmployeeMasterComponent } from './features/master/employee/employee-master/employee-master.component';
+import { DesignationComponent } from './features/master/designation/designation-list/designation.component';
+import { ProjectsComponent } from './features/master/project/project-list/projects.component';
+import { TimesheetSummaryComponent } from './features/reports/timesheet-summary/timesheet-summary.component';
+import { AttendanceComponent } from './features/reports/attendance/attendance.component';
+import { UserLogComponent } from './features/operations/user-log/user-log.component';
+import { CalendarComponent } from './features/operations/calendar/calendar.component';
+import { ReportDesignerComponent } from './features/reports/report-designer/report-designer.component';
 
 const routes: Routes = [
   {

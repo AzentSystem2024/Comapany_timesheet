@@ -13,7 +13,7 @@ import {
   DxValidatorModule,
   DxValidatorComponent,
 } from 'devextreme-angular';
-import { MasterReportService } from '../../MASTER PAGES/master-report.service';
+import { MasterReportService } from 'src/app/features/master/master-report.service';
 import notify from 'devextreme/ui/notify';
 
 @Component({

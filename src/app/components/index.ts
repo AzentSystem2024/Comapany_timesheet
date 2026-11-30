@@ -1,5 +1,4 @@
 export * from './library/app-footer/app-footer.component';
-export * from './library/app-header/app-header.component';
 export * from './library/card-activities/card-activities.component';
 export * from './library/card-auth/card-auth.component';
 export * from './library/card-menu/card-menu.component';

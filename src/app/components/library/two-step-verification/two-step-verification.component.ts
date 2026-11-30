@@ -17,7 +17,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { CardAuthModule } from '../card-auth/card-auth.component';
 import { ResetPasswordFormModule } from '../reset-password-form/reset-password-form.component';
-import { SingleCardModule } from 'src/app/layouts';
+import { LayoutsModule } from 'src/app/layouts';
 import notify from 'devextreme/ui/notify';
 import { InactivityService } from 'src/app/services/inactivity.service';
 
@@ -299,7 +299,7 @@ export class TwoStepVerificationComponent implements OnInit, AfterViewInit {
     ResetPasswordFormModule,
     DxButtonModule,
     FormsModule,
-    SingleCardModule,
+    LayoutsModule,
     DxTextBoxModule,
   ],
   declarations: [TwoStepVerificationComponent],

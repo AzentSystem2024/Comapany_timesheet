@@ -23,7 +23,7 @@ import {
 } from 'devextreme-angular';
 import { firstValueFrom } from 'rxjs';
 import { UserService } from 'src/app/services/user.service';
-import { MasterReportService } from 'src/app/pages/MASTER PAGES/master-report.service';
+import { MasterReportService } from 'src/app/features/master/master-report.service';
 
 @Component({
   selector: 'app-login-form',

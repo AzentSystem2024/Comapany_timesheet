@@ -24,7 +24,7 @@ import { UserLevelNewFormModule } from '../../POP-UP_PAGES/user-level-new-form/u
 import { UserLevelNewFormComponent } from '../../POP-UP_PAGES/user-level-new-form/user-level-new-form.component';
 
 import { FormPopupModule } from 'src/app/components';
-import { MasterReportService } from '../master-report.service';
+import { MasterReportService } from 'src/app/features/master/master-report.service';
 import { ReportService } from 'src/app/services/Report-data.service';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
