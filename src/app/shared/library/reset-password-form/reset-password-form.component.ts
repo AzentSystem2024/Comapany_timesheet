@@ -1,31 +1,19 @@
-import { CommonModule } from '@angular/common';
 import {
-  Component,
-  NgModule,
-  Input,
+  Component, Input,
   OnInit,
   ViewChildren,
   QueryList,
   NgZone,
   ChangeDetectorRef,
   OnDestroy,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import {
-  DxButtonModule,
-  DxTextBoxComponent,
-  DxTextBoxModule,
-  DxValidationGroupComponent,
-  DxValidationGroupModule,
-  DxValidatorModule,
+  DxTextBoxComponent, DxValidationGroupComponent
 } from 'devextreme-angular';
-import { DxFormModule } from 'devextreme-angular/ui/form';
-import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 import notify from 'devextreme/ui/notify';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
-import { AuthService, IResponse } from 'src/app/core/auth/auth.service';
-import { UserService } from 'src/app/services/user.service';
 
 const notificationText =
   "We've sent a link to reset your password. Check your inbox.";

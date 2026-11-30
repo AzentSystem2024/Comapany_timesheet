@@ -9,9 +9,6 @@ import { MasterReportService } from 'src/app/features/master/master-report.servi
 import {
   DesignationNewFormComponent,
 } from '../designation-new-form/designation-new-form.component';
-import {
-  DesignationEditComponent,
-} from '../designation-edit/designation-edit.component';
 
 @Component({
   selector: 'app-designation',

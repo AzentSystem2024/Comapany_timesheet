@@ -1,9 +1,6 @@
 import {
   ChangeDetectorRef,
-  Component,
-  OnDestroy,
-  OnInit,
-  ViewChild,
+  Component, ViewChild
 } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
@@ -13,9 +10,6 @@ import { MasterReportService } from 'src/app/features/master/master-report.servi
 import {
   NewEmployeemasterComponent,
 } from '../new-employeemaster/new-employeemaster.component';
-import {
-  EmployeemasterEditComponent,
-} from '../employeemaster-edit/employeemaster-edit.component';
 import DataSource from 'devextreme/data/data_source';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from 'src/app/services';

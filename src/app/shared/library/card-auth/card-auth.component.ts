@@ -1,8 +1,5 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
-import { DxButtonModule } from 'devextreme-angular';
-import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 
 @Component({
   selector: 'app-card-auth',

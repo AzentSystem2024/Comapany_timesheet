@@ -1,20 +1,14 @@
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectorRef,
-  Component,
-  NgModule,
-  OnInit,
+  Component, OnInit,
   QueryList,
-  ViewChildren,
+  ViewChildren
 } from '@angular/core';
 import {
-  DxButtonModule,
-  DxTextBoxComponent,
-  DxTextBoxModule,
+  DxTextBoxComponent
 } from 'devextreme-angular';
-import { FormsModule } from '@angular/forms';
 import notify from 'devextreme/ui/notify';
 import { InactivityService } from 'src/app/services/inactivity.service';
 

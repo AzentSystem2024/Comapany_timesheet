@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import notify from 'devextreme/ui/notify';
 import { SystemServicesService } from '../../../services/system-services.service';
 import { ActivatedRoute, Router } from '@angular/router';

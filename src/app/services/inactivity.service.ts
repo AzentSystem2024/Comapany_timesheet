@@ -1,8 +1,7 @@
 import { Injectable, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../core/auth/auth.service';
-import notify from 'devextreme/ui/notify';
-import { confirm, custom } from 'devextreme/ui/dialog';
+import { custom } from 'devextreme/ui/dialog';
 import { SystemServicesService } from './system-services.service';
 
 @Injectable({

@@ -9,9 +9,6 @@ import { MasterReportService } from 'src/app/features/master/master-report.servi
 import {
   ProjectNewFormComponent,
 } from '../project-new-form/project-new-form.component';
-import {
-  ProjectEditComponent,
-} from '../project-edit/project-edit.component';
 
 @Component({
   selector: 'app-projects',

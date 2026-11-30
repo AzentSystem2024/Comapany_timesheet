@@ -1,20 +1,13 @@
 import {
-  FormBuilder,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
-import {
   AfterViewChecked,
   ChangeDetectorRef,
-  Component,
-  ElementRef,
-  EventEmitter,
+  Component, EventEmitter,
   Input,
   OnChanges,
   OnInit,
   Output,
   SimpleChanges,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { DxValidationGroupComponent, DxDataGridComponent } from 'devextreme-angular';
 import { MasterReportService } from 'src/app/features/master/master-report.service';

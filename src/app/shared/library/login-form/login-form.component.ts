@@ -1,10 +1,7 @@
 import { SystemServicesService } from '../../../services/system-services.service';
-import { CommonModule } from '@angular/common';
-import { Component, NgModule, Input, OnInit } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
-import { DxFormModule } from 'devextreme-angular/ui/form';
-import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
-import { DxButtonModule, DxButtonTypes } from 'devextreme-angular/ui/button';
+import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxButtonTypes } from 'devextreme-angular/ui/button';
 import notify from 'devextreme/ui/notify';
 import {
   DataService,
@@ -14,13 +11,7 @@ import { AuthService, IResponse } from 'src/app/core/auth/auth.service';
 import { SharedServiceService } from 'src/app/services/shared-service.service';
 import { confirm } from 'devextreme/ui/dialog';
 import { InactivityService } from 'src/app/services/inactivity.service';
-import {
-  DxLoadPanelModule,
-  DxPopupModule,
-  DxTextBoxModule,
-} from 'devextreme-angular';
 import { firstValueFrom } from 'rxjs';
-import { UserService } from 'src/app/services/user.service';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
 
 @Component({

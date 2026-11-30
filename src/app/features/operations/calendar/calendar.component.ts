@@ -3,7 +3,7 @@ import notify from 'devextreme/ui/notify';
 import { confirm } from 'devextreme/ui/dialog';
 import { Subscription } from 'rxjs';
 import { ThemeService } from 'src/app/services';
-import { HolidayService, HolidayDto, SaturdayConfigDto } from './holiday.service';
+import { HolidayService, HolidayDto } from './holiday.service';
 
 export interface CalendarEvent {
   id: string;

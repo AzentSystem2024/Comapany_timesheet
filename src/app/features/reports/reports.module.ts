@@ -8,7 +8,6 @@ import {
   DxPopupModule,
   DxSelectBoxModule,
 } from 'devextreme-angular';
-import { DxReportDesignerModule } from 'devexpress-reporting-angular';
 import { AttendanceComponent } from './attendance/attendance.component';
 import { TimesheetSummaryComponent } from './timesheet-summary/timesheet-summary.component';
 
@@ -22,7 +21,6 @@ import { TimesheetSummaryComponent } from './timesheet-summary/timesheet-summary
     DxPopupModule,
     DxSelectBoxModule,
     ReportsRoutingModule,
-    DxReportDesignerModule,
   ],
   exports: [TimesheetSummaryComponent, AttendanceComponent],
 })

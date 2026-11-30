@@ -7,7 +7,6 @@ import {
 } from '@angular/core';
 import { DxValidationGroupComponent, DxFormComponent } from 'devextreme-angular';
 import { ScreenService } from 'src/app/services';
-import { ApplyPipeModule } from 'src/app/pipes/apply.pipe';
 
 @Component({
   selector: 'form-popup',
