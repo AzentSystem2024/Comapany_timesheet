@@ -14,7 +14,7 @@ import {
   DxValidationGroupModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { FormPopupModule } from 'src/app/components';
+import { SharedModule } from '../../shared/shared.module';
 import { CalendarComponent } from './calendar/calendar.component';
 import { TimeSheetEditFormComponent } from './timesheet/time-sheet-edit-form/time-sheet-edit-form.component';
 import { TimeSheetNewFormComponent } from './timesheet/time-sheet-new-form/time-sheet-new-form.component';
@@ -44,7 +44,7 @@ import { UserLogComponent } from './user-log/user-log.component';
     DxTextBoxModule,
     DxValidationGroupModule,
     DxValidatorModule,
-    FormPopupModule,
+    SharedModule,
   ],
   exports: [TimeSheetComponent, UserLogComponent, CalendarComponent],
 })

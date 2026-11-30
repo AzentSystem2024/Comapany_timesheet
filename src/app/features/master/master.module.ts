@@ -16,7 +16,7 @@ import {
   DxValidationGroupModule,
   DxValidatorModule,
 } from 'devextreme-angular';
-import { FormPopupModule } from 'src/app/components';
+import { SharedModule } from '../../shared/shared.module';
 import { DesignationEditComponent } from './designation/designation-edit/designation-edit.component';
 import { DesignationNewFormComponent } from './designation/designation-new-form/designation-new-form.component';
 import { DesignationComponent } from './designation/designation-list/designation.component';
@@ -55,7 +55,7 @@ import { ProjectsComponent } from './project/project-list/projects.component';
     DxTextBoxModule,
     DxValidationGroupModule,
     DxValidatorModule,
-    FormPopupModule,
+    SharedModule,
   ],
   exports: [EmployeeMasterComponent, ProjectsComponent, DesignationComponent],
 })

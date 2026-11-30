@@ -13,11 +13,7 @@ import {
   DxToolbarModule,
 } from 'devextreme-angular';
 import { DxScrollViewModule } from 'devextreme-angular/ui/scroll-view';
-import { CardAuthModule } from '../components/library/card-auth/card-auth.component';
-import { AppFooterModule } from '../components/library/app-footer/app-footer.component';
-import { SideNavigationMenuModule } from '../components/library/side-navigation-menu/side-navigation-menu.component';
-import { ThemeSwitcherModule } from '../components/library/theme-switcher/theme-switcher.component';
-import { UserPanelModule } from '../components/library/user-panel/user-panel.component';
+import { SharedModule } from '../shared/shared.module';
 import { AppHeaderComponent } from './app-header/app-header.component';
 import { SideNavOuterToolbarComponent } from './side-nav-outer-toolbar/side-nav-outer-toolbar.component';
 import { SingleCardComponent } from './single-card/single-card.component';
@@ -33,11 +29,7 @@ import { UnauthenticatedContentComponent } from './unauthenticated-content/unaut
   imports: [
     CommonModule,
     RouterModule,
-    CardAuthModule,
-    AppFooterModule,
-    SideNavigationMenuModule,
-    ThemeSwitcherModule,
-    UserPanelModule,
+    SharedModule,
     DxButtonModule,
     DxDrawerModule,
     DxListModule,

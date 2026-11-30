@@ -2,7 +2,7 @@ import { Component, NgModule } from '@angular/core';
 import { DxButtonModule } from 'devextreme-angular';
 
 
-import { CardAuthModule, ResetPasswordFormModule } from 'src/app/components';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @Component({
   selector: 'app-reset-password-form',
@@ -15,8 +15,7 @@ export class AppResetPasswordComponent {
 
 @NgModule({
   imports: [
-    CardAuthModule,
-    ResetPasswordFormModule,
+    SharedModule,
     DxButtonModule
   ],
   providers: [],

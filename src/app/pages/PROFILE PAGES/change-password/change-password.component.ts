@@ -10,7 +10,7 @@ import {
   DxSwitchModule,
   DxPopupModule
 } from 'devextreme-angular';
-import { FormPopupModule } from 'src/app/components';
+import { SharedModule } from 'src/app/shared/shared.module';
 import { UserService } from 'src/app/services/user.service';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
 import notify from 'devextreme/ui/notify';
@@ -308,7 +308,7 @@ export class ChangePasswordComponent implements OnInit {
     DxDataGridModule,
     DxButtonModule,
     DxTextBoxModule,
-    FormPopupModule,
+    SharedModule,
     DxValidatorModule,
     DxValidationGroupModule,
     DxSwitchModule,

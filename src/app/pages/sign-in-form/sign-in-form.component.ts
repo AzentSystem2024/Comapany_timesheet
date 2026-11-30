@@ -1,7 +1,7 @@
 import { Component, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { CardAuthModule, LoginFormModule } from 'src/app/components';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @Component({
   selector: 'app-sign-in-form',
@@ -15,8 +15,7 @@ export class AppSignInComponent {
 @NgModule({
   imports: [
     CommonModule,
-    LoginFormModule,
-    CardAuthModule,
+    SharedModule,
   ],
   providers: [],
   exports: [AppSignInComponent],

@@ -6,22 +6,18 @@ import {
   ResetPasswordFormComponent,
   CreateAccountFormComponent,
   ChangePasswordFormComponent,
-} from './components';
+} from './shared';
 import { AuthGuardService } from './services';
 import {
   SideNavOuterToolbarComponent,
   UnauthenticatedContentComponent,
 } from './layouts';
-import { AnalyticsDashboardComponent } from './pages/HOME/analytics-dashboard/analytics-dashboard.component';
 import { AppSignInComponent } from './pages/sign-in-form/sign-in-form.component';
 import { AppSignUpComponent } from './pages/sign-up-form/sign-up-form.component';
 import { AppResetPasswordComponent } from './pages/reset-password-form/reset-password-form.component';
-import { UserLevelMasterComponent } from './pages/MASTER PAGES/user-role-master/user-role-master.component';
-import { UserComponent } from './pages/MASTER PAGES/user/user.component';
 import { TimeSheetComponent } from './features/operations/timesheet/time-sheet-list/time-sheet.component';
 import { ChangePasswordComponent } from './pages/PROFILE PAGES/change-password/change-password.component';
-import { TwoStepVerificationComponent } from './components/library/two-step-verification/two-step-verification.component';
-import { AboutPageComponent } from './pages/about-page/about-page.component';
+import { TwoStepVerificationComponent } from './shared';
 import { SecurityPolicyComponent } from './features/system/security-policy/security-policy.component';
 import { ConfigurationComponent } from './pages/SYSTEM PAGES/configuration/configuration.component';
 import { EmployeeMasterComponent } from './features/master/employee/employee-master/employee-master.component';
@@ -90,18 +86,8 @@ const routes: Routes = [
         canActivate: [AuthGuardService],
       },
       {
-        path: 'user-levels-Master',
-        component: UserLevelMasterComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
         path: 'timesheet',
         component: TimeSheetComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'user',
-        component: UserComponent,
         canActivate: [AuthGuardService],
       },
       {
@@ -139,27 +125,6 @@ const routes: Routes = [
         canActivate: [AuthGuardService],
       },
       {
-        path: 'speciality',
-        redirectTo: 'projects',
-        pathMatch: 'full'
-      },
-      {
-        path: 'clinician-profession',
-        redirectTo: 'timesheet',
-        pathMatch: 'full'
-      },
-      {
-        path: 'clinician-category',
-        redirectTo: 'designation',
-        pathMatch: 'full'
-      },
-
-      {
-        path: 'analytics-dashboard',
-        component: AnalyticsDashboardComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
         path: 'sign-in-form',
         component: AppSignInComponent,
         canActivate: [AuthGuardService],
@@ -175,11 +140,6 @@ const routes: Routes = [
         canActivate: [AuthGuardService],
       },
       {
-        path: 'about',
-        component: AboutPageComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
         path: 'timesheet-summary',
         component: TimesheetSummaryComponent,
         canActivate: [AuthGuardService],
@@ -192,11 +152,6 @@ const routes: Routes = [
       {
         path: 'report-designer',
         component: ReportDesignerComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'report-dashboard',
-        loadComponent: () => import('./pages/dashboard/dashboard.component').then(m => m.DashboardComponent),
         canActivate: [AuthGuardService],
       },
       {
