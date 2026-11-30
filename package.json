@@ -2,11 +2,17 @@
   "name": "angular-app",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
+    "ng": "npm run validate && ng",
+    "validate": "npm run lint",
+    "prestart": "npm run validate",
     "start": "node --max-old-space-size=8192 node_modules/@angular/cli/bin/ng serve --open",
+    "prebuild": "npm run validate",
     "build": "node --max-old-space-size=8192 node_modules/@angular/cli/bin/ng build --base-href=./",
+    "prewatch": "npm run validate",
     "watch": "node --max-old-space-size=8192 node_modules/@angular/cli/bin/ng build --watch --configuration development",
+    "preproduction": "npm run validate",
     "production": "ng build --configuration=production",
+    "pretest": "npm run validate",
     "test": "ng test",
     "lint": "ng lint"
   },
