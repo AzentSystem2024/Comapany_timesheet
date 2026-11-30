@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { AuthService } from './auth.service';
 import notify from 'devextreme/ui/notify';
 import { confirm, custom } from 'devextreme/ui/dialog';
-import { SystemServicesService } from '../pages/SYSTEM PAGES/system-services.service';
+import { SystemServicesService } from './system-services.service';
 
 @Injectable({
   providedIn: 'root',

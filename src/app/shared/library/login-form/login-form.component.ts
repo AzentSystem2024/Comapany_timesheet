@@ -1,4 +1,4 @@
-import { SystemServicesService } from './../../../pages/SYSTEM PAGES/system-services.service';
+import { SystemServicesService } from '../../../services/system-services.service';
 import { CommonModule } from '@angular/common';
 import { Component, NgModule, Input, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';

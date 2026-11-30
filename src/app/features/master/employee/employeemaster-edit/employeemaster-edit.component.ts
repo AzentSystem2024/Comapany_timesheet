@@ -3,7 +3,7 @@ import { DxValidationGroupComponent } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { custom } from 'devextreme/ui/dialog';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
-import { SystemServicesService } from 'src/app/pages/SYSTEM PAGES/system-services.service';
+import { SystemServicesService } from 'src/app/services/system-services.service';
 
 @Component({
   selector: 'app-employeemaster-edit',

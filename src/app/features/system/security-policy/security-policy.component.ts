@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import notify from 'devextreme/ui/notify';
-import { SystemServicesService } from '../../../pages/SYSTEM PAGES/system-services.service';
+import { SystemServicesService } from '../../../services/system-services.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from 'src/app/services';
 @Component({

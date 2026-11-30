@@ -12,14 +12,12 @@ import { DxFormModule } from 'devextreme-angular';
 import { ReactiveFormsModule } from '@angular/forms';
 import { OperationsModule } from './features/operations/operations.module';
 import { MasterModule } from './features/master/master.module';
-import { ResetPasswordModule } from './pages/POP-UP_PAGES/reset-password/reset-password.component';
-import { ChangePasswordModule } from './pages/PROFILE PAGES/change-password/change-password.component';
 import { RouteReuseStrategy } from '@angular/router';
 import { CustomReuseStrategy } from './custom-reuse-strategy';
 import { AuthInterceptor } from './services/auth.interceptor';
 import { ConfigService } from './services/config.service';
 import { ReportsModule } from './features/reports/reports.module';
-import { ConfigurationModule } from './pages/SYSTEM PAGES/configuration/configuration.component';
+import { ConfigurationModule } from './features/system/configuration/configuration.component';
 import { SystemModule } from './features/system/system.module';
 import { LayoutsModule } from './layouts/layout.module';
 
@@ -39,8 +37,6 @@ export function initializeApp(configService: ConfigService) {
     HttpClientModule,
     OperationsModule,
     MasterModule,
-    ResetPasswordModule,
-    ChangePasswordModule,
     ReportsModule,
     SystemModule,
     ConfigurationModule,

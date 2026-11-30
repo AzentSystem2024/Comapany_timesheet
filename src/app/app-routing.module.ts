@@ -12,14 +12,10 @@ import {
   SideNavOuterToolbarComponent,
   UnauthenticatedContentComponent,
 } from './layouts';
-import { AppSignInComponent } from './pages/sign-in-form/sign-in-form.component';
-import { AppSignUpComponent } from './pages/sign-up-form/sign-up-form.component';
-import { AppResetPasswordComponent } from './pages/reset-password-form/reset-password-form.component';
 import { TimeSheetComponent } from './features/operations/timesheet/time-sheet-list/time-sheet.component';
-import { ChangePasswordComponent } from './pages/PROFILE PAGES/change-password/change-password.component';
 import { TwoStepVerificationComponent } from './shared';
 import { SecurityPolicyComponent } from './features/system/security-policy/security-policy.component';
-import { ConfigurationComponent } from './pages/SYSTEM PAGES/configuration/configuration.component';
+import { ConfigurationComponent } from './features/system/configuration/configuration.component';
 import { EmployeeMasterComponent } from './features/master/employee/employee-master/employee-master.component';
 import { DesignationComponent } from './features/master/designation/designation-list/designation.component';
 import { ProjectsComponent } from './features/master/project/project-list/projects.component';
@@ -27,7 +23,6 @@ import { TimesheetSummaryComponent } from './features/reports/timesheet-summary/
 import { AttendanceComponent } from './features/reports/attendance/attendance.component';
 import { UserLogComponent } from './features/operations/user-log/user-log.component';
 import { CalendarComponent } from './features/operations/calendar/calendar.component';
-import { ReportDesignerComponent } from './features/reports/report-designer/report-designer.component';
 
 const routes: Routes = [
   {
@@ -111,10 +106,6 @@ const routes: Routes = [
         canActivate: [AuthGuardService],
       },
       {
-        path: 'change-password',
-        component: ChangePasswordComponent,
-      },
-      {
         path: 'user-log',
         component: UserLogComponent,
         canActivate: [AuthGuardService],
@@ -125,21 +116,6 @@ const routes: Routes = [
         canActivate: [AuthGuardService],
       },
       {
-        path: 'sign-in-form',
-        component: AppSignInComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'sign-up-form',
-        component: AppSignUpComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'reset-password-form',
-        component: AppResetPasswordComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
         path: 'timesheet-summary',
         component: TimesheetSummaryComponent,
         canActivate: [AuthGuardService],
@@ -147,16 +123,6 @@ const routes: Routes = [
       {
         path: 'attendance',
         component: AttendanceComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'report-designer',
-        component: ReportDesignerComponent,
-        canActivate: [AuthGuardService],
-      },
-      {
-        path: 'report-viewer/:reportName',
-        loadComponent: () => import('./pages/viewer/viewer.component').then(m => m.ViewerComponent),
         canActivate: [AuthGuardService],
       },
       {

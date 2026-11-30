@@ -235,7 +235,6 @@ export class SideNavigationMenuComponent
           m.text === 'Sidebar Reports' ||
           (m.MenuName && m.MenuName.includes('Report')) ||
           m.path === 'timesheet-summary' ||
-          m.path === 'report-designer' ||
           m.text === 'System' ||
           (m.MenuName && m.MenuName.includes('System')) ||
           m.path === 'security-policy' ||

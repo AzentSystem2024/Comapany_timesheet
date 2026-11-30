@@ -3,7 +3,7 @@ import { MasterReportService } from 'src/app/features/master/master-report.servi
 import {
   DxValidationGroupComponent
 } from 'devextreme-angular';
-import { SystemServicesService } from 'src/app/pages/SYSTEM PAGES/system-services.service';
+import { SystemServicesService } from 'src/app/services/system-services.service';
 
 @Component({
   selector: 'app-new-employeemaster',

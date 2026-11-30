@@ -10,10 +10,9 @@ import {
 import { DxReportDesignerModule } from 'devexpress-reporting-angular';
 import { AttendanceComponent } from './attendance/attendance.component';
 import { TimesheetSummaryComponent } from './timesheet-summary/timesheet-summary.component';
-import { ReportDesignerComponent } from './report-designer/report-designer.component';
 
 @NgModule({
-  declarations: [TimesheetSummaryComponent, AttendanceComponent,ReportDesignerComponent],
+  declarations: [TimesheetSummaryComponent, AttendanceComponent],
   imports: [
     CommonModule,
     DxButtonModule,
@@ -23,6 +22,6 @@ import { ReportDesignerComponent } from './report-designer/report-designer.compo
     DxSelectBoxModule,
     DxReportDesignerModule,
   ],
-  exports: [TimesheetSummaryComponent, AttendanceComponent,ReportDesignerComponent],
+  exports: [TimesheetSummaryComponent, AttendanceComponent],
 })
 export class ReportsModule {}

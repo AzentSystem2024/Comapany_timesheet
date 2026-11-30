@@ -29,13 +29,6 @@ export class AppHeaderComponent implements OnInit {
 
   userMenuItems = [
     {
-      text: 'Change Password',
-      icon: 'key',
-      onClick: () => {
-        this.changePassword();
-      },
-    },
-    {
       text: 'Logout',
       icon: 'runner',
       onClick: () => {
@@ -94,10 +87,6 @@ export class AppHeaderComponent implements OnInit {
 
     this.customerInfo = this.dataservice.fetch_customer_name();
   }
-  changePassword() {
-    this.router.navigateByUrl('/change-password');
-  }
-
   toggleMenu = () => {
     this.menuToggle.emit();
   };

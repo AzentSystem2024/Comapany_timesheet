@@ -9,7 +9,7 @@ import {
   DxTextBoxModule,
 } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
-import { SystemServicesService } from '../system-services.service';
+import { SystemServicesService } from '../../../services/system-services.service';
 
 @Component({
   selector: 'app-configuration',
