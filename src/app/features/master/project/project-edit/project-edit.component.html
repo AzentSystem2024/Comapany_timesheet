@@ -12,6 +12,12 @@
           </dx-validator>
         </dx-text-box>
 
+        <dx-text-box [(value)]="newProjectData.ProjectCode" label="Project Code" hint="Project Code">
+          <dx-validator>
+            <dxi-validation-rule type="required" message="Project Code is required"></dxi-validation-rule>
+          </dx-validator>
+        </dx-text-box>
+
         <dx-text-box [(value)]="newProjectData.ProjectName" label="Project Name" hint="Project Name">
           <dx-validator>
             <dxi-validation-rule type="required" message="Project Name is required"></dxi-validation-rule>
