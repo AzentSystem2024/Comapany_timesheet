@@ -3,7 +3,7 @@ import {
   EventEmitter,
   Input,
   NgModule,
-  Output, 
+  Output,
   ViewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';

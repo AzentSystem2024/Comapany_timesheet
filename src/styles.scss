@@ -1,10 +1,6 @@
 @use "variables.scss" as *;
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
 
-@import "@devexpress/analytics-core/dist/css/dx-analytics.common.css";
-@import "@devexpress/analytics-core/dist/css/dx-analytics.material.blue.light.css";
-@import "devexpress-reporting/dist/css/dx-webdocumentviewer.css";
-@import "devexpress-reporting/dist/css/dx-reportdesigner.css";
 
 /* Fix for the Timesheet App Header when generic theme is loaded */
 .header-toolbar .dx-toolbar-before,

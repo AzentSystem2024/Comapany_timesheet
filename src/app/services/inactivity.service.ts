@@ -1,9 +1,8 @@
 import { Injectable, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from './auth.service';
-import notify from 'devextreme/ui/notify';
-import { confirm, custom } from 'devextreme/ui/dialog';
-import { SystemServicesService } from '../pages/SYSTEM PAGES/system-services.service';
+import { AuthService } from '../core/auth/auth.service';
+import { custom } from 'devextreme/ui/dialog';
+import { SystemServicesService } from './system-services.service';
 
 @Injectable({
   providedIn: 'root',
@@ -76,10 +75,7 @@ export class InactivityService {
   logout() {
     // Call logout API only once
     this.authservice.logOut().subscribe(() => {
-      // Clear storage immediately so refresh logs out
-      localStorage.removeItem('sidemenuItems');
-      localStorage.clear();
-      sessionStorage.clear();
+      this.authservice.clearSession();
       this.setUserlogginValue();
 
       // Show popup AFTER clearing
