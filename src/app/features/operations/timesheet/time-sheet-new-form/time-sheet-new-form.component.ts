@@ -83,9 +83,9 @@ export class TimeSheetNewFormComponent implements OnInit, AfterViewChecked, OnCh
 
   ngOnInit(): void {
     const logData = JSON.parse(localStorage.getItem('logData') || '{}');
-    this.loggedUserName = logData.EmployeeName || logData.UserName || 'Current User';
+    this.loggedUserName = logData.name || logData.EmployeeName || logData.UserName || 'Current User';
     const logUserRole = logData.UserRoleName || logData.userRoleName || '';
-    this.isAdmin = (logUserRole === 'Administrator' || logData.isAdmin === true || logData.isAdmin === 1);
+    this.isAdmin = (logUserRole === 'Administrator' || logData.isAdministrator === true || logData.isAdmin === true || logData.isAdmin === 1);
     this.logUserId = logData.UserID || logData.userId || logData.id || logData.ID || logData.EmployeeID || logData.employeeID || logData.employeeId;
     
     this.newUserData.TimeSheetDate = this.selectedDate ? new Date(this.selectedDate) : new Date();
@@ -107,7 +107,7 @@ export class TimeSheetNewFormComponent implements OnInit, AfterViewChecked, OnCh
     this.service.get_Employee_List().subscribe({
       next: (res: any) => {
         if (res) {
-          this.userList = res.data || res;
+          this.userList = res.data || [];
         }
       },
       error: (err) => console.error(err)
@@ -149,7 +149,7 @@ export class TimeSheetNewFormComponent implements OnInit, AfterViewChecked, OnCh
     this.service.get_Project_List().subscribe({
       next: (res: any) => {
         if (res) {
-          this.projectList = res.data || res;
+          this.projectList = res.data || [];
         }
       },
       error: (err) => {
@@ -162,7 +162,7 @@ export class TimeSheetNewFormComponent implements OnInit, AfterViewChecked, OnCh
     this.service.get_Activity_List().subscribe({
       next: (res: any) => {
         if (res) {
-          this.activityList = res.data || res;
+          this.activityList = res.data || [];
         }
       },
       error: (err) => {
@@ -297,7 +297,7 @@ export class TimeSheetNewFormComponent implements OnInit, AfterViewChecked, OnCh
       
       const checkExisting = (list: any[]) => {
         const existing = list.find(x => {
-          const tsDate = x.timesheetDate || x.TimesheetDate;
+          const tsDate = x.date;
           const empId = x.employeeID || x.EmployeeID || x.employeeId || x.EmployeeId;
           if (!tsDate || !empId) return false;
           const rowDateStr = this.formatDate(tsDate);
@@ -319,7 +319,7 @@ export class TimeSheetNewFormComponent implements OnInit, AfterViewChecked, OnCh
       } else {
         this.service.get_Timesheet_List(selDateStr, undefined, true).subscribe({
           next: (res: any) => {
-            const list = res && res.data ? res.data : (Array.isArray(res) ? res : []);
+            const list = res?.data || [];
             checkExisting(list);
           },
           error: () => {

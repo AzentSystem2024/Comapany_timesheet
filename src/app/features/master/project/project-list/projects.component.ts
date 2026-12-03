@@ -45,9 +45,7 @@ export class ProjectsComponent {
       new Promise((resolve, reject) => {
         this.service.get_Project_List().subscribe({
           next: (res: any) => {
-            const logData = JSON.parse(localStorage.getItem('logData') || '{}');
-            let data = res;
-            resolve(data);
+            resolve(res.data || []);
           },
           error: (err: any) => reject(err),
         });
@@ -99,7 +97,7 @@ export class ProjectsComponent {
   };
 
   getProjectRowId(rowData: any) {
-    return rowData?.ProjectID ?? rowData?.ID ?? rowData?.UserID ?? rowData?.Id ?? rowData?.id;
+    return rowData?.id;
   }
 
   onEditingRow(event: any): void {
@@ -116,7 +114,7 @@ export class ProjectsComponent {
   };
 
   isInactiveValue = (rowData: any): boolean => {
-    return rowData.IsInactive === 1 || rowData.IsInactive === true;
+    return rowData.isInactive === 1 || rowData.isInactive === true;
   };
 
   show_new_Form() {
@@ -130,7 +128,7 @@ export class ProjectsComponent {
 
     this.service.insert_Project_Data(data).subscribe({
       next: (res: any) => {
-        if (res.flag == "1") {
+        if (res.success) {
           notify(
             { message: 'data saved successfully', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
             'success'
@@ -146,7 +144,7 @@ export class ProjectsComponent {
       },
       error: (err: any) => {
         notify(
-          { message: 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
+          { message: err.error?.detail || err.error?.title || 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
           'error'
         );
       }
@@ -164,7 +162,7 @@ export class ProjectsComponent {
 
     this.service.Remove_Project_Row_Data(Id).subscribe({
       next: (res: any) => {
-        if (res.flag == "1") {
+        if (res.success) {
           notify(
             { message: 'Delete operation successful', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
             'success'
@@ -179,7 +177,7 @@ export class ProjectsComponent {
       },
       error: (err: any) => {
         notify(
-          { message: 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
+          { message: err.error?.detail || err.error?.title || 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
           'error'
         );
       }

@@ -53,16 +53,16 @@ export class ConfigurationComponent implements OnInit {
     this.systemServices.getConfiguration().subscribe({
       next: (res: any) => {
         this.isLoading = false;
-        if (res && res.flag === '1' && res.data) {
+        if (res && res.success && res.data) {
           const cfg = res.data;
-          const raw24 = cfg.TimesheetCutoffTime || cfg.timesheetCutoffTime || '23:00:00';
+          const raw24 = cfg.timesheetCutoffTime || '23:00:00';
 
           const converted = this.convertFrom24Hour(raw24);
           this.cutoffTime12 = converted.time12;
           this.cutoffPeriod = converted.period;
 
-          const halfMinutes = cfg.HalfDayMinutes || cfg.halfDayMinutes || 240;
-          const fullMinutes = cfg.FullDayMinutes || cfg.fullDayMinutes || 480;
+          const halfMinutes = cfg.halfDayMinutes || 240;
+          const fullMinutes = cfg.fullDayMinutes || 480;
 
           this.halfDayTime = this.minutesToTimeString(halfMinutes);
           this.fullDayTime = this.minutesToTimeString(fullMinutes);
@@ -225,16 +225,16 @@ export class ConfigurationComponent implements OnInit {
     }
 
     const payload = {
-      TimesheetCutoffTime: formatted24,
-      HalfDayMinutes: halfMinutes,
-      FullDayMinutes: fullMinutes,
+      timesheetCutoffTime: formatted24,
+      halfDayMinutes: halfMinutes,
+      fullDayMinutes: fullMinutes,
     };
 
     this.isLoading = true;
     this.systemServices.saveConfiguration(payload).subscribe({
       next: (res: any) => {
         this.isLoading = false;
-        if (res && res.flag === '1') {
+        if (res && res.success) {
           notify(res.message || 'Configuration saved successfully.', 'success', 3000);
           this.initialConfig = {
             cutoffTime12: this.cutoffTime12,
@@ -248,7 +248,7 @@ export class ConfigurationComponent implements OnInit {
       },
       error: (err: any) => {
         this.isLoading = false;
-        notify('Failed to save configuration: ' + (err?.message || 'Server error'), 'error', 3000);
+        notify('Failed to save configuration: ' + (err?.error?.detail || err?.error?.title || err?.message || 'Server error'), 'error', 3000);
       },
     });
   }

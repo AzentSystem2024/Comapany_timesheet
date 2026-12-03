@@ -2,6 +2,18 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, finalize } from 'rxjs';
 import { ConfigService } from '../config/config.service';
+import { ApiResponse, OperationResponse } from '../http/api-response';
+
+export interface AuthenticationResponse {
+  user?: { id: number; loginName?: string; name?: string; email?: string; isAdministrator?: boolean; [key: string]: unknown } | null;
+  accessToken?: string | null;
+  tokenType?: string;
+  navigation?: Array<{ id: string; label: string; icon?: string | null; route?: string | null; children: unknown[] }>;
+  requiresPasswordChange: boolean;
+  requiresMfa: boolean;
+  isMfaSetupRequired: boolean;
+  challengeToken?: string | null;
+}
 
 export interface IUser {
   email: string;
@@ -87,15 +99,26 @@ export class AuthService {
   }
 
   storeSession(response: any): void {
-    const { data, menus } = response;
+    const result = response.data as AuthenticationResponse;
+    const employee = result?.user;
+    if (!employee || !result.accessToken) throw new Error('The login response did not include an employee and access token.');
+    const data = { ...employee, UserID: employee.id, ID: employee.id, LoginName: employee.loginName, EmployeeName: employee.name, EmailID: employee.email, isAdmin: employee.isAdministrator };
+    // Preserve the existing administrator/employee navigation structure.
+    const menus = employee.isAdministrator ? [
+      { id: 'master', text: 'Master', GroupID: '0' },
+      { id: 'employee', text: 'Employee', path: 'employee-master', GroupID: 'master' },
+      { id: 'project', text: 'Projects', path: 'projects', GroupID: 'master' },
+      { id: 'designation', text: 'Designation', path: 'designation', GroupID: 'master' },
+      { id: 'reports', text: 'Reports', GroupID: '0' },
+    ] : [];
 
-    sessionStorage.setItem('loginName', data.LoginName);
-    sessionStorage.setItem('UserID', data.UserID);
-    sessionStorage.setItem('UserPhoto', data.PhotoFile);
-    sessionStorage.setItem('AuthToken', data.Token);
+    sessionStorage.setItem('loginName', data.LoginName || '');
+    sessionStorage.setItem('UserID', String(data.UserID));
+    sessionStorage.removeItem('UserPhoto');
+    sessionStorage.setItem('AuthToken', result.accessToken);
 
     localStorage.setItem('logData', JSON.stringify(data));
-    localStorage.setItem('Token', JSON.stringify(data.Token));
+    localStorage.setItem('Token', JSON.stringify(result.accessToken));
     localStorage.setItem('sidemenuItems', JSON.stringify(menus));
 
     this.menuData.next(menus);
@@ -128,40 +151,37 @@ export class AuthService {
     return this.http.get<any>(`${this.BaseURL}test`, { observe: 'response' });
   }
 
-  initializeProject(version: any) {
-    const data = {
-      ProductVersion: version,
-    };
-    return this.http.post(`${this.BaseURL}CustomerInfo/getinfo`, data);
+  initializeProject(_version: any) {
+    return this.http.post<ApiResponse<unknown>>(`${this.BaseURL}CustomerInfo/getinfo`, null);
   }
 
   logIn(username: any, password: any, forcelogin: any) {
     const API_URL = `${this.BaseURL}Employee/login`;
     const ReqBody = {
-      LoginName: username,
-      Password: password,
+      loginName: username,
+      password: password,
     };
-    return this.http.post<any>(API_URL, ReqBody);
+    return this.http.post<ApiResponse<AuthenticationResponse>>(API_URL, ReqBody);
   }
 
   get2FASetupInfo(tempToken: string) {
     const API_URL = `${this.BaseURL}Employee/setup-2fa`;
-    return this.http.get<any>(API_URL, {
+    return this.http.get<ApiResponse<{ secret: string }>>(API_URL, {
       headers: { Authorization: `Bearer ${tempToken}` }
     });
   }
 
   verify2FA(tempToken: string, code: string, secretKey: string = '') {
     const API_URL = `${this.BaseURL}Employee/verify-login-2fa`;
-    const ReqBody = { TempToken: tempToken, Code: code, SecretKey: secretKey };
-    return this.http.post<any>(API_URL, ReqBody, {
+    const ReqBody = { TempToken: tempToken, code, SecretKey: secretKey };
+    return this.http.post<ApiResponse<AuthenticationResponse>>(API_URL, ReqBody, {
       headers: { Authorization: `Bearer ${tempToken}` }
     });
   }
 
   changePasswordTemp(tempToken: string, reqBody: any) {
-    const API_URL = `${this.BaseURL}Employee/change-password`;
-    return this.http.post<any>(API_URL, reqBody, {
+    const API_URL = `${this.BaseURL}Employee/change-required-password`;
+    return this.http.post<OperationResponse>(API_URL, { ...reqBody, challengeToken: tempToken }, {
       headers: { Authorization: `Bearer ${tempToken}` }
     });
   }
@@ -186,20 +206,27 @@ export class AuthService {
   async createAccount(formData: any) {
     try {
       const API_URL = `${this.BaseURL}Employee/insert`;
-      // Map formData to what the backend expects, though formData should already match
-      // If the form has 'password' instead of 'LoginPassword', map it:
-      if (formData.password) {
-        formData.LoginPassword = formData.password;
-      }
-      if (formData.email) {
-        formData.EmailID = formData.email;
-      }
-
-      const response: any = await this.http.post(API_URL, formData).toPromise();
-      if (response && response.flag == "1") {
+      const request = {
+        EmployeeName: formData.EmployeeName,
+        EmailID: formData.email,
+        MobileNo: formData.MobileNo,
+        WhatsappNo: formData.WhatsappNo,
+        AlternateContactNo: formData.AlternateContactNo,
+        address1: formData.Address1,
+        address2: formData.Address2,
+        address3: formData.Address3,
+        DesignationID: formData.DesignationID,
+        sex: formData.Sex,
+        dateOfJoin: formData.DateOfJoin,
+        isWorking: formData.IsWorking,
+        remarks: formData.Remarks,
+        LoginPassword: formData.password,
+      };
+      const response = await this.http.post<ApiResponse<unknown>>(API_URL, request).toPromise();
+      if (response && response.success) {
         return { isOk: true };
       } else {
-        return { isOk: false, message: response.message || 'Failed to create account' };
+        return { isOk: false, message: response?.message || 'Failed to create account' };
       }
     } catch (err: any) {
       return {
@@ -223,9 +250,7 @@ export class AuthService {
 
   logOut() {
     const API_URL = `${this.BaseURL}Employee/logout`;
-    const token = this.readStoredUserData()?.Token;
-    const ReqBody = { Token: token };
-    return this.http.post(API_URL, ReqBody).pipe(
+    return this.http.post<OperationResponse>(API_URL, null).pipe(
       finalize(() => this.clearSession()),
     );
   }

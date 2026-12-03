@@ -3,6 +3,7 @@ import notify from 'devextreme/ui/notify';
 import { SystemServicesService } from '../../../services/system-services.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from 'src/app/services';
+import { securityPolicyData } from 'src/app/core/http/api-response';
 @Component({
   selector: 'app-security-policy',
   templateUrl: './security-policy.component.html',
@@ -36,7 +37,7 @@ export class SecurityPolicyComponent implements OnInit {
   tooltipData: any;
   conditionEnableValue: boolean = true;
 
-  minAllowedLength: number = 6;
+  minAllowedLength: number = 8;
   userId: any;
   currentPathName: any;
   initialized: boolean = false;
@@ -96,26 +97,26 @@ export class SecurityPolicyComponent implements OnInit {
     this.systemService
       .get_securityPolicy_List(this.userId)
       .subscribe((response: any) => {
-        if (response) {
-          this.presentSecurityData = response.data[0];
-          this.tooltipData = response.Tooltip;
+        if (response?.success) {
+          this.presentSecurityData = securityPolicyData(response.data);
+
           if (this.presentSecurityData) {
-            this.validationRequired = this.presentSecurityData.PasswordValidationRequired;
+            this.validationRequired = this.presentSecurityData.passwordValidationRequired;
             this.readOnlyValue = !this.validationRequired;
-            this.minPasswordLength = this.presentSecurityData.MinimumLength;
-            this.isNumberChecked = this.presentSecurityData.Numbers;
-            this.isUppercaseChecked = this.presentSecurityData.UppercaseCharacters;
-            this.isLowercaseChecked = this.presentSecurityData.LowercaseCharacters;
-            this.isSpecialCharactersChecked = this.presentSecurityData.SpecialCharacters;
-            this.sessionTimeOut = this.presentSecurityData.SessionTimeoutMinutes;
-            this.LoginAttempts = this.presentSecurityData.AccountLockAttempt;
-            this.resetDuration = this.presentSecurityData.AccountLockDuration;
-            this.failedLoginDuration = this.presentSecurityData.AccountLockFailedLogin;
-            this.changePasswordOnLogin = this.presentSecurityData.UserMustChangePasswordOnLogin;
-            this.passwordExpiryDaysCount = this.presentSecurityData.PasswordAge;
-            this.passwordRepeatCycle = this.presentSecurityData.PasswordRepeatCycle;
-            this.unautherizedMessage = this.presentSecurityData.UnauthorizedBannerMessage;
-            this.disableUserOn = this.presentSecurityData.DisableUserOnInactiveDays;
+            this.minPasswordLength = this.presentSecurityData.minimumLength;
+            this.isNumberChecked = this.presentSecurityData.numbers;
+            this.isUppercaseChecked = this.presentSecurityData.uppercaseCharacters;
+            this.isLowercaseChecked = this.presentSecurityData.lowercaseCharacters;
+            this.isSpecialCharactersChecked = this.presentSecurityData.specialCharacters;
+            this.sessionTimeOut = this.presentSecurityData.sessionTimeoutMinutes;
+            this.LoginAttempts = this.presentSecurityData.accountLockAttempt;
+            this.resetDuration = this.presentSecurityData.accountLockDuration;
+            this.failedLoginDuration = this.presentSecurityData.accountLockFailedLogin;
+            this.changePasswordOnLogin = this.presentSecurityData.userMustChangePasswordOnLogin;
+            this.passwordExpiryDaysCount = this.presentSecurityData.passwordAge;
+            this.passwordRepeatCycle = this.presentSecurityData.passwordRepeatCycle;
+            this.unautherizedMessage = this.presentSecurityData.unauthorizedBannerMessage;
+            this.disableUserOn = this.presentSecurityData.disableUserOnInactiveDays;
             this.MFAvalidationRequired = this.presentSecurityData.EnableMFA;
             this.isGoogleAuthenticator = this.presentSecurityData.MFAGoogle;
             this.isMicrosoftAuthenticator = this.presentSecurityData.MFAMicrosoft;
@@ -131,17 +132,20 @@ export class SecurityPolicyComponent implements OnInit {
 
           this.isLoading = false;
         }
+      }, (err: any) => {
+        this.isLoading = false;
+        notify(err?.error?.detail || err?.error?.title || 'Failed to load security policy.', 'error', 3000);
       });
   }
 
   onClickSave() {
     const formData = {
-      AccountLockAttempt: this.LoginAttempts,
-      AccountLockDuration: this.resetDuration,
-      AccountLockFailedLogin: this.failedLoginDuration,
-      DisableUserOnInactiveDays: this.disableUserOn,
+      accountLockAttempt: this.LoginAttempts,
+      accountLockDuration: this.resetDuration,
+      accountLockFailedLogin: this.failedLoginDuration,
+      disableUserOnInactiveDays: this.disableUserOn,
       EnableMFA: this.MFAvalidationRequired,
-      LowercaseCharacters: this.isLowercaseChecked,
+      lowercaseCharacters: this.isLowercaseChecked,
       MFACustom: this.isCustomAuthenticator,
       MFAEmail: this.customEmail,
       MFAGoogle: this.isGoogleAuthenticator,
@@ -151,24 +155,24 @@ export class SecurityPolicyComponent implements OnInit {
       MFASMS: this.customSMS,
       MFASingleToken: this.customSingleToken,
       MFAWhatsapp: this.customWhatsapp,
-      MinimumLength: this.minPasswordLength,
-      Numbers: this.isNumberChecked,
-      PasswordAge: this.passwordExpiryDaysCount,
-      PasswordRepeatCycle: this.passwordRepeatCycle,
-      PasswordValidationRequired: this.validationRequired,
-      SessionTimeoutMinutes: this.sessionTimeOut,
-      SpecialCharacters: this.isSpecialCharactersChecked,
-      UnauthorizedBannerMessage: this.unautherizedMessage,
-      UppercaseCharacters: this.isUppercaseChecked,
-      UserID: this.userId,
-      UserMustChangePasswordOnLogin: this.changePasswordOnLogin,
+      minimumLength: this.minPasswordLength,
+      numbers: this.isNumberChecked,
+      passwordAge: this.passwordExpiryDaysCount,
+      passwordRepeatCycle: this.passwordRepeatCycle,
+      passwordValidationRequired: this.validationRequired,
+      sessionTimeoutMinutes: this.sessionTimeOut,
+      specialCharacters: this.isSpecialCharactersChecked,
+      unauthorizedBannerMessage: this.unautherizedMessage,
+      uppercaseCharacters: this.isUppercaseChecked,
+      id: this.presentSecurityData?.id ?? 0,
+      userMustChangePasswordOnLogin: this.changePasswordOnLogin,
     };
 
     this.isLoading = true;
     this.systemService
       .save_security_Policy_Data(formData)
       .subscribe((response: any) => {
-        if (response) {
+        if (response?.success) {
           notify(
             {
               message: `Security Policy saved Successfully`,
@@ -187,6 +191,9 @@ export class SecurityPolicyComponent implements OnInit {
           );
           this.isLoading = false;
         }
+      }, (err: any) => {
+        this.isLoading = false;
+        notify(err?.error?.detail || err?.error?.title || 'Failed to save security policy.', 'error', 3000);
       });
   }
 

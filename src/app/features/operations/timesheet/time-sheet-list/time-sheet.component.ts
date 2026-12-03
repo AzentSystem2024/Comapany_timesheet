@@ -106,7 +106,7 @@ export class TimeSheetComponent {
         const logData = JSON.parse(localStorage.getItem('logData') || '{}');
         const logUserId = logData.UserID || logData.userId || logData.id || logData.ID || logData.EmployeeID || logData.employeeID || logData.employeeId;
         const logUserRole = logData.UserRoleName || logData.userRoleName || '';
-        this.isAdmin = (logUserRole === 'Administrator' || logData.isAdmin === true || logData.isAdmin === 1);
+        this.isAdmin = (logUserRole === 'Administrator' || logData.isAdministrator === true || logData.isAdmin === true || logData.isAdmin === 1);
         this.logUserId = logUserId;
         
         let reqDate: string | undefined = undefined;
@@ -119,7 +119,7 @@ export class TimeSheetComponent {
 
         this.service.get_Timesheet_List(reqDate, reqEmployeeId, reqIsAdmin).subscribe({
           next: (res: any) => {
-            let data = res && res.data ? res.data : res;
+            let data = res?.data || [];
             this.allTimesheets = data;
 
 
@@ -128,7 +128,7 @@ export class TimeSheetComponent {
           error: (err) => {
             const errorMessage = err?.status === 0 || err?.status === 504
               ? 'Unable to connect to the server. Please ensure the backend API is running.'
-              : (err?.error?.message || err?.message || 'Failed to load timesheet data.');
+              : (err?.error?.detail || err?.error?.title || err?.message || 'Failed to load timesheet data.');
             reject(errorMessage);
           },
         });
@@ -141,15 +141,15 @@ export class TimeSheetComponent {
   ngOnInit(): void {
     const logData = JSON.parse(localStorage.getItem('logData') || '{}');
     const logUserRole = logData.UserRoleName || logData.userRoleName || '';
-    this.isAdmin = (logUserRole === 'Administrator' || logData.isAdmin === true || logData.isAdmin === 1);
-    if (logData.DateOfJoin && !this.isAdmin) {
-      this.minDate = new Date(logData.DateOfJoin);
+    this.isAdmin = (logUserRole === 'Administrator' || logData.isAdministrator === true || logData.isAdmin === true || logData.isAdmin === 1);
+    if (logData.dateOfJoin && !this.isAdmin) {
+      this.minDate = new Date(logData.dateOfJoin);
       this.minDate.setHours(0, 0, 0, 0);
     }
     this.service.get_Timesheet_CutoffTime().subscribe({
       next: (res: any) => {
-        if (res && res.flag === '1') {
-          this.cutoffTime = res.cutoffTime || null;
+        if (res && res.success) {
+          this.cutoffTime = res.data?.cutoffTime || null;
         }
       },
       error: () => {}
@@ -232,14 +232,14 @@ export class TimeSheetComponent {
   isEditDeleteAllowed = (e: any): boolean => {
     const logData = JSON.parse(localStorage.getItem('logData') || '{}');
     const logUserRole = logData.UserRoleName || logData.userRoleName || '';
-    if (logUserRole === 'Administrator' || logData.isAdmin === true || logData.isAdmin === 1) {
+    if (logUserRole === 'Administrator' || logData.isAdministrator === true || logData.isAdmin === true || logData.isAdmin === 1) {
       return true;
     }
 
     const rowData = e.row.data;
-    if (!rowData || !rowData.TimesheetDate) return false;
+    if (!rowData || !rowData.date) return false;
     
-    const timesheetDateStr = this.formatDate(rowData.TimesheetDate);
+    const timesheetDateStr = this.formatDate(rowData.date);
     if (this.isCutoffTimePassed(timesheetDateStr)) {
       return false;
     }
@@ -257,7 +257,7 @@ export class TimeSheetComponent {
     }
 
     const rowData = event.data;
-    const timesheetDateStr = this.formatDate(rowData?.TimesheetDate);
+    const timesheetDateStr = this.formatDate(rowData?.date);
 
     if (this.isCutoffTimePassed(timesheetDateStr)) {
       notify({ message: "Today's Time is Over and you cannot update or add at that day.", position: { at: 'top right', my: 'top right' }, displayTime: 3000 }, 'error');
@@ -280,10 +280,10 @@ export class TimeSheetComponent {
     
     this.service.get_TimesheetEntry_By_TimesheetId(headerData.id).subscribe({
       next: (res: any) => {
-        if (res && res.flag === '1' && res.data) {
+        if (res && res.success && res.data) {
           this.selectedRowData = {
-            EmployeeId: headerData.employeeID || headerData.EmployeeID,
-            TimeSheetDate: headerData.timesheetDate || headerData.TimesheetDate,
+            EmployeeId: headerData.employeeId,
+            TimeSheetDate: headerData.date,
             TimesheetId: headerData.id || headerData.ID,
             EmployeeName: headerData.employeeName || headerData.EmployeeName,
             Project_Id: res.data.ProjectID,
@@ -293,8 +293,8 @@ export class TimeSheetComponent {
           };
         } else {
           this.selectedRowData = {
-            EmployeeId: headerData.employeeID,
-            TimeSheetDate: headerData.timesheetDate,
+            EmployeeId: headerData.employeeId,
+            TimeSheetDate: headerData.date,
             TimesheetId: headerData.id,
             EmployeeName: headerData.employeeName || headerData.EmployeeName
           };
@@ -305,8 +305,8 @@ export class TimeSheetComponent {
       },
       error: () => {
         this.selectedRowData = {
-            EmployeeId: headerData.employeeID,
-            TimeSheetDate: headerData.timesheetDate,
+            EmployeeId: headerData.employeeId,
+            TimeSheetDate: headerData.date,
             TimesheetId: headerData.id
         };
         this.isViewMode = true;
@@ -340,7 +340,7 @@ export class TimeSheetComponent {
         : (this.dataGrid && this.dataGrid.instance ? this.dataGrid.instance.getDataSource().items() : []);
       const selDateStr = this.formatDate(this.selectedDate);
       const hasExisting = listToCheck.some((x: any) => {
-        const tsDate = x.timesheetDate || x.TimesheetDate;
+        const tsDate = x.date;
         const empId = x.employeeID || x.EmployeeID || x.employeeId || x.EmployeeId;
         if (!tsDate) return false;
         const rowDateStr = this.formatDate(tsDate);
@@ -389,9 +389,6 @@ export class TimeSheetComponent {
        totalMinutesCount += (h * 60) + m;
     });
 
-    const finalHours = Math.floor(totalMinutesCount / 60);
-    const finalMins = totalMinutesCount % 60;
-    const totalHoursFormatted = parseFloat(`${finalHours}.${finalMins < 10 ? '0' + finalMins : finalMins}`);
 
     const targetDate = data.TimeSheetDate || this.selectedDate;
     const selDateStr = this.formatDate(targetDate);
@@ -407,7 +404,7 @@ export class TimeSheetComponent {
       : (this.dataGrid && this.dataGrid.instance ? this.dataGrid.instance.getDataSource().items() : []);
 
     const hasExisting = listToCheck.some((x: any) => {
-      const tsDate = x.timesheetDate || x.TimesheetDate;
+      const tsDate = x.date;
       const empId = x.employeeID || x.EmployeeID || x.employeeId || x.EmployeeId;
       if (!tsDate || !empId) return false;
       const rowDateStr = this.formatDate(tsDate);
@@ -422,14 +419,14 @@ export class TimeSheetComponent {
     const adjustedTsDate = selDateStr;
 
     const headerPayload = {
-      EmployeeId: finalEmployeeId || 0,
+      EmployeeID: finalEmployeeId || 0,
       TimesheetDate: adjustedTsDate,
-      Hours: totalHoursFormatted
+      hours: totalMinutesCount / 60
     };
 
     this.service.insert_Timesheet_Data(headerPayload).subscribe({
       next: (res: any) => {
-        if (res && res.flag === '1' && res.id) {
+        if (res && res.success && res.data?.id) {
           
           let savedCount = 0;
           let hasError = false;
@@ -438,18 +435,18 @@ export class TimeSheetComponent {
              const totalEntryMinutes = (entry.Hour ? parseFloat(entry.Hour) * 60 : 0) + (entry.Minutes ? parseFloat(entry.Minutes) : 0);
 
              const entryPayload = {
-               TimesheetId: res.id,
-               ProjectId: entry.ProjectID || 0,
-               ActivityId: entry.ActivityID || 0,
-               Remarks: entry.Remarks,
-               Minutes: totalEntryMinutes,
-               Module: entry.Module
+               TimesheetID: res.data.id,
+               ProjectID: entry.ProjectID || 0,
+               ActivityID: entry.ActivityID || 0,
+               remarks: entry.Remarks,
+               minutes: totalEntryMinutes,
+               module: entry.Module
              };
 
              this.service.insert_TimesheetEntry_Data(entryPayload).subscribe({
                next: (entryRes: any) => {
                  savedCount++;
-                 if (entryRes && entryRes.flag !== '1') {
+                 if (entryRes && !entryRes.success) {
                    hasError = true;
                    notify({ message: 'Failed to save row ' + (index + 1) + ': ' + entryRes.message, position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error');
                  }
@@ -470,7 +467,7 @@ export class TimeSheetComponent {
                error: (err: any) => {
                  savedCount++;
                  hasError = true;
-                 notify({ message: 'Error saving row ' + (index + 1) + ': ' + err.message, position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error');
+                 notify({ message: 'Error saving row ' + (index + 1) + ': ' + (err?.error?.detail || err?.error?.title || err.message), position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error');
                  if (savedCount === data.entries.length && this.newFormComponent) {
                    this.newFormComponent.isSaving = false;
                  }
@@ -485,7 +482,7 @@ export class TimeSheetComponent {
       },
       error: (err: any) => {
         if (this.newFormComponent) this.newFormComponent.isSaving = false;
-        notify({ message: 'Error saving header: ' + err.message, position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error');
+        notify({ message: 'Error saving header: ' + (err?.error?.detail || err?.error?.title || err.message), position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error');
       }
     });
   }
@@ -509,7 +506,7 @@ export class TimeSheetComponent {
     try {
       this.service.delete_Timesheet_Data(selectedRowId).subscribe({
         next: (res: any) => {
-          if (res && res.flag === '1') {
+          if (res && res.success) {
             notify({ message: 'Delete operation successful', position: { at: 'top right', my: 'top right' }, displayTime: 500 }, 'success');
             this.dataGrid.instance.refresh();
           } else {
@@ -518,7 +515,7 @@ export class TimeSheetComponent {
           }
         },
         error: (err: any) => {
-          notify({ message: 'Server error on delete', position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error');
+          notify({ message: err?.error?.detail || err?.error?.title || 'Server error on delete', position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error');
           this.dataGrid.instance.refresh();
         }
       });

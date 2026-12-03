@@ -43,7 +43,7 @@ export class EmployeeMasterComponent {
     load: () =>
       new Promise((resolve, reject) => {
         this.service.get_Employee_List().subscribe({
-          next: (res: any) => resolve(res.data || res),
+          next: (res: any) => resolve(res.data || []),
           error: (err: any) => reject(err),
         });
       }),
@@ -85,7 +85,7 @@ export class EmployeeMasterComponent {
   };
 
   getEmployeeRowId(rowData: any) {
-    return rowData?.EmployeeID ?? rowData?.ID ?? rowData?.UserID;
+    return rowData?.id;
   }
 
   onEditingRow(event: any): void {
@@ -111,11 +111,11 @@ export class EmployeeMasterComponent {
     }
 
     const data = this.newEmployeeForm.getNewEmployeeData();
-    console.log(data, 'PAYLOAD IN SAVE');
+
     
     this.service.insert_Employee_Data(data).subscribe({
       next: (res: any) => {
-        if(res.flag == "1") {
+        if(res.success) {
           notify(
             { message: 'data saved successfully', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
             'success'
@@ -131,7 +131,7 @@ export class EmployeeMasterComponent {
       },
       error: (err: any) => {
         notify(
-          { message: 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
+          { message: err.error?.detail || err.error?.title || 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
           'error'
         );
       }
@@ -149,7 +149,7 @@ export class EmployeeMasterComponent {
     
     this.service.Remove_Employee_Row_Data(Id).subscribe({
       next: (res: any) => {
-        if(res.flag == "1") {
+        if(res.success) {
           notify(
             { message: 'Delete operation successful', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
             'success'
@@ -164,7 +164,7 @@ export class EmployeeMasterComponent {
       },
       error: (err: any) => {
         notify(
-          { message: 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
+          { message: err.error?.detail || err.error?.title || 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
           'error'
         );
       }
@@ -185,12 +185,12 @@ export class EmployeeMasterComponent {
 
   reset2FAClick = (e: any) => {
     const rowData = e.row.data;
-    let result = confirm(`Are you sure you want to reset 2FA for ${rowData.EmployeeName}?`, "Confirm Reset");
+    let result = confirm(`Are you sure you want to reset 2FA for ${rowData.name}?`, "Confirm Reset");
     result.then((dialogResult) => {
       if (dialogResult) {
-        this.service.reset2FA(rowData.ID).subscribe({
+        this.service.reset2FA(rowData.id).subscribe({
           next: (res: any) => {
-            if (res.flag == "1") {
+            if (res.success) {
               notify(
                 { message: '2FA reset successfully', position: { at: 'top right', my: 'top right' }, displayTime: 2000 },
                 'success'

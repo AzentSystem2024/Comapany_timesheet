@@ -63,10 +63,7 @@ export class MasterReportService {
   }
   get_Activity_List() {
     const Url = `${this.BASE_URL}Activity/list`;
-    const reqBody = {
-      list: [],
-    };
-    return this.http.post(Url, reqBody);
+    return this.http.post(Url, null);
   }
 
   //=============insert user level data=========
@@ -888,7 +885,7 @@ export class MasterReportService {
   }
 
   getUserSecurityPolicityData() {
-    return this.http.post(`${this.BASE_URL}securitysettings/list`, {});
+    return this.http.post(`${this.BASE_URL}securitysettings/list`, null);
   }
   getCountryList() {
     return this.http.post(
@@ -1485,8 +1482,8 @@ export class MasterReportService {
   }
 
   reset2FA(userId: number) {
-    const Url = `${this.BASE_URL}Employee/reset-2fa/${userId}`;
-    return this.http.post<any>(Url, {});
+    const Url = `${this.BASE_URL}Employee/reset2fa`;
+    return this.http.post<any>(Url, { employeeId: userId });
   }
 
   insert_Employee_Data(employeeData: any) {

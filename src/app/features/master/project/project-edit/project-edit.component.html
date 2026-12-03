@@ -12,13 +12,13 @@
           </dx-validator>
         </dx-text-box>
 
-        <dx-text-box [(value)]="newProjectData.ProjectName" label="Project Name" hint="Project Name">
+        <dx-text-box [(value)]="newProjectData.name" label="Project Name" hint="Project Name">
           <dx-validator>
             <dxi-validation-rule type="required" message="Project Name is required"></dxi-validation-rule>
           </dx-validator>
         </dx-text-box>
 
-        <dx-select-box [(value)]="newProjectData.IsInactive" label="Status" [items]="statusList" valueExpr="id" displayExpr="text" labelMode="floating">
+        <dx-select-box [(value)]="newProjectData.isInactive" label="Status" [items]="statusList" valueExpr="id" displayExpr="text" labelMode="floating">
           <dx-validator>
             <dxi-validation-rule type="required" message="Status is required"></dxi-validation-rule>
           </dx-validator>

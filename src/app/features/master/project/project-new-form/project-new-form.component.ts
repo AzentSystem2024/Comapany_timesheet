@@ -31,19 +31,19 @@ export class ProjectNewFormComponent {
     }
   }
   private defaultProjectData = {
-    ProjectCode: '',
-    ProjectName: '',
-    IsInactive: 0,
-    EmployeeId: null,
+    code: '',
+    name: '',
+    isInactive: 0,
+    employeeId: null,
   };
 
   newProjectData: any = { ...this.defaultProjectData };
 
   getNewProjectData = () => {
     const data = { ...this.newProjectData };
-    data.IsInactive = data.IsInactive ? 1 : 0;
+    data.isInactive = data.isInactive ? 1 : 0;
     if (!this.isAdmin && this.currentUserId) {
-      data.EmployeeId = this.currentUserId;
+      data.employeeId = this.currentUserId;
     }
     return data;
   };

@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../core/auth/auth.service';
 import { custom } from 'devextreme/ui/dialog';
 import { SystemServicesService } from './system-services.service';
+import { securityPolicyData } from '../core/http/api-response';
 
 @Injectable({
   providedIn: 'root',
@@ -40,9 +41,9 @@ export class InactivityService {
       .get_securityPolicy_List(userid)
       .subscribe({
         next: (response: any) => {
-          if (response && response.data && response.data.length > 0) {
-            const presentSecurityData = response.data[0];
-            this.inactivityTimeout = presentSecurityData.SessionTimeoutMinutes * 60000;
+          const presentSecurityData: any = securityPolicyData(response?.data);
+          if (response?.success && presentSecurityData?.sessionTimeoutMinutes > 0) {
+            this.inactivityTimeout = presentSecurityData.sessionTimeoutMinutes * 60000;
           } else {
             this.inactivityTimeout = 60 * 60000; // default 60 minutes
           }

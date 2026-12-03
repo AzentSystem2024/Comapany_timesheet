@@ -27,9 +27,9 @@ export class DesignationEditComponent implements OnChanges {
     const validationResult = this.validationGroup.instance.validate();
     if (!validationResult.isValid) return;
 
-    this.service.update_Designation_Data(this.newDesignationData).subscribe({
+    this.service.update_Designation_Data({ id: this.newDesignationData.id, name: this.newDesignationData.name }).subscribe({
       next: (res: any) => {
-        if(res.flag == "1") {
+        if(res.success) {
           notify(
             { message: 'data updated successfully', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
             'success'
@@ -44,7 +44,7 @@ export class DesignationEditComponent implements OnChanges {
       },
       error: (err: any) => {
         notify(
-          { message: 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
+          { message: err.error?.detail || err.error?.title || 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
           'error'
         );
       }

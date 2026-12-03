@@ -81,15 +81,15 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
     if (changes.formdata && changes.formdata.currentValue) {
       this.newUserData = {
         TimesheetId: this.formdata.TimesheetId || this.formdata.ID || this.formdata.id,
-        EmployeeId: this.formdata.EmployeeId || this.formdata.EmployeeID || this.formdata.employeeID,
-        TimeSheetDate: this.formdata.TimeSheetDate || this.formdata.TimesheetDate || this.formdata.timesheetDate
+        EmployeeId: this.formdata.EmployeeId || this.formdata.EmployeeID || this.formdata.employeeId,
+        TimeSheetDate: this.formdata.TimeSheetDate || this.formdata.TimesheetDate || this.formdata.date
       };
       
       this.loggedUserName = this.formdata.EmployeeName || this.formdata.employeeName || this.formdata.EmployeeNo || this.formdata.employeeNo;
 
       if (!this.loggedUserName) {
          const logData = JSON.parse(localStorage.getItem('logData') || '{}');
-         this.loggedUserName = logData.EmployeeName || logData.UserName || 'Current User';
+         this.loggedUserName = logData.name || logData.EmployeeName || logData.UserName || 'Current User';
       }
 
       this.fetchEntries(this.newUserData.TimesheetId);
@@ -104,7 +104,7 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
       this.service.getDeviceLogs(employeeId, logDate).subscribe({
         next: (res: any) => {
           if (res && res.success && res.data) {
-            this.dummyLoginTimes = res.data.map((timeStr: string) => ({ loginTime: timeStr }));
+            this.dummyLoginTimes = res.data.map((log: any) => ({ loginTime: log.time }));
             this.cdr.detectChanges();
           }
         },
@@ -119,14 +119,14 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
     this.service.get_Project_List().subscribe({
       next: (res: any) => {
         if (res) {
-          this.projectList = res.data || res;
+          this.projectList = res.data || [];
         }
       }
     });
     this.service.get_Activity_List().subscribe({
       next: (res: any) => {
         if (res) {
-          this.activityList = res.data || res;
+          this.activityList = res.data || [];
         }
       }
     });
@@ -140,18 +140,18 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
     if (!timesheetId) return;
     this.service.get_TimesheetEntry_By_TimesheetId(timesheetId).subscribe({
       next: (res: any) => {
-        if (res && res.flag === '1' && res.data) {
+        if (res && res.success && res.data) {
           const entries = Array.isArray(res.data) ? res.data : [res.data];
           this.timesheetEntries = entries.map((entry: any) => {
-            const totalMinutes = entry.Minutes || 0;
+            const totalMinutes = entry.minutes || 0;
             const hour = Math.floor(totalMinutes / 60);
             const minutes = totalMinutes % 60;
             return {
-              ID: entry.ID,
-              ProjectID: entry.ProjectID,
-              ActivityID: entry.ActivityID,
-              Module: entry.Module,
-              Remarks: entry.Remarks,
+              ID: entry.id,
+              ProjectID: entry.projectId,
+              ActivityID: entry.activityId,
+              Module: entry.module,
+              Remarks: entry.remarks,
               Hour: hour,
               Minutes: minutes
             };
@@ -214,7 +214,7 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
     const { istDateStr, istHour } = this.getISTNow();
 
     const logData = JSON.parse(localStorage.getItem('logData') || '{}');
-    const isAdmin = logData.isAdmin === true || logData.isAdmin === 1 || logData.UserRoleName === 'Administrator' || logData.UserRoleName === 'Admin';
+    const isAdmin = logData.isAdministrator === true || logData.isAdmin === true || logData.isAdmin === 1 || logData.UserRoleName === 'Administrator' || logData.UserRoleName === 'Admin';
 
     if (!isAdmin && targetDateStr === istDateStr && istHour >= 23) {
       notify({ message: "Today's Time is Over and you cannot update or add at that day.", position: { at: 'top right', my: 'top right' }, displayTime: 3000 }, 'error');
@@ -258,9 +258,6 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
       return;
     }
 
-    const finalHours = Math.floor(totalMinutesCount / 60);
-    const finalMins = totalMinutesCount % 60;
-    const totalHoursFormatted = parseFloat(`${finalHours}.${finalMins < 10 ? '0' + finalMins : finalMins}`);
 
     const timesheetId = this.newUserData.TimesheetId;
 
@@ -273,17 +270,22 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
 
     const headerPayload = {
       ID: timesheetId,
-      EmployeeId: this.newUserData.EmployeeId,
+      EmployeeID: this.newUserData.EmployeeId,
       TimesheetDate: adjustedTsDate,
-      Hours: totalHoursFormatted
+      hours: totalMinutesCount / 60
     };
 
     this.service.update_Timesheet_Data(headerPayload).subscribe({
       next: (headerRes: any) => {
-        if (headerRes && headerRes.flag === '1') {
+        if (headerRes && headerRes.success) {
           // 2. Delete old entries
           this.service.delete_TimesheetEntry_By_TimesheetId(timesheetId).subscribe({
             next: (delRes: any) => {
+              if (!delRes?.success) {
+                this.isSaving = false;
+                notify(delRes?.message || 'Error deleting old entries.', 'error', 3000);
+                return;
+              }
               // 3. Insert new entries
               let savedCount = 0;
               let hasError = false;
@@ -297,18 +299,18 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
               currentEntries.forEach((entry: any, index: number) => {
                 const totalEntryMinutes = (entry.Hour ? parseFloat(entry.Hour) * 60 : 0) + (entry.Minutes ? parseFloat(entry.Minutes) : 0);
                 const entryPayload = {
-                  TimesheetId: timesheetId,
-                  ProjectId: entry.ProjectID || 0,
-                  ActivityId: entry.ActivityID || 0,
-                  Remarks: entry.Remarks,
-                  Minutes: totalEntryMinutes,
-                  Module: entry.Module
+                  TimesheetID: timesheetId,
+                  ProjectID: entry.ProjectID || 0,
+                  ActivityID: entry.ActivityID || 0,
+                  remarks: entry.Remarks,
+                  minutes: totalEntryMinutes,
+                  module: entry.Module
                 };
 
                 this.service.insert_TimesheetEntry_Data(entryPayload).subscribe({
                   next: (entryRes: any) => {
                     savedCount++;
-                    if (entryRes && entryRes.flag !== '1') {
+                    if (entryRes && !entryRes.success) {
                       hasError = true;
                       notify({ message: 'Failed to save row ' + (index + 1), position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error');
                     }
@@ -342,9 +344,9 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
           notify({ message: headerRes.message || 'Update failed', position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error');
         }
       },
-      error: () => {
+      error: (err) => {
         this.isSaving = false;
-        notify({ message: 'Server error on update', position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error')
+        notify({ message: err?.error?.detail || err?.error?.title || 'Server error on update', position: { at: 'top right', my: 'top right' }, displayTime: 1500 }, 'error')
       }
     });
   }

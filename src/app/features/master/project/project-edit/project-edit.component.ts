@@ -33,7 +33,7 @@ export class ProjectEditComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     if (changes['formdata'] && changes['formdata'].currentValue) {
       this.newProjectData = { ...this.formdata };
-      this.newProjectData.IsInactive = (this.formdata.IsInactive === 1 || this.formdata.IsInactive === true) ? 1 : 0;
+      this.newProjectData.isInactive = (this.formdata.isInactive === true) ? 1 : 0;
     }
   }
 
@@ -41,12 +41,13 @@ export class ProjectEditComponent implements OnChanges {
     const validationResult = this.validationGroup.instance.validate();
     if (!validationResult.isValid) return;
 
-    const dataToSave = { ...this.newProjectData };
-    dataToSave.IsInactive = dataToSave.IsInactive ? 1 : 0;
+    const { id, code, name, employeeId, isInactive } = this.newProjectData;
+    const dataToSave = { id, code, name, employeeId, isInactive };
+    dataToSave.isInactive = dataToSave.isInactive ? 1 : 0;
 
     this.service.update_Project_data(dataToSave).subscribe({
       next: (res: any) => {
-        if (res.flag == "1") {
+        if (res.success) {
           notify(
             { message: 'data updated successfully', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
             'success'
@@ -61,7 +62,7 @@ export class ProjectEditComponent implements OnChanges {
       },
       error: (err: any) => {
         notify(
-          { message: 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
+          { message: err.error?.detail || err.error?.title || 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
           'error'
         );
       }

@@ -68,11 +68,11 @@
     </div>
 
     <!-- Table Columns: Employee Name, Total Working Days, Days Worked, Leave, Half Day -->
-    <dxi-column dataField="EmployeeName" caption="Employee Name" sortOrder="asc" [minWidth]="220"></dxi-column>
-    <dxi-column dataField="ExpectedWorkingDaysToDate" caption="Total Working Days" dataType="number" alignment="center" [width]="190"></dxi-column>
-    <dxi-column dataField="DaysWorkedOnWorkingDays" caption="Days Worked" dataType="number" alignment="center" [width]="170"></dxi-column>
-    <dxi-column dataField="TotalLeaves" caption="Leave" alignment="center" [width]="150" cellTemplate="leaveTemplate"></dxi-column>
-    <dxi-column dataField="HalfDays" caption="Half Day" dataType="number" alignment="center" [width]="150" cellTemplate="halfDayTemplate"></dxi-column>
+    <dxi-column dataField="employeeName" caption="Employee Name" sortOrder="asc" [minWidth]="220"></dxi-column>
+    <dxi-column dataField="expectedWorkingDaysToDate" caption="Total Working Days" dataType="number" alignment="center" [width]="190"></dxi-column>
+    <dxi-column dataField="daysWorkedOnWorkingDays" caption="Days Worked" dataType="number" alignment="center" [width]="170"></dxi-column>
+    <dxi-column dataField="totalLeaves" caption="Leave" alignment="center" [width]="150" cellTemplate="leaveTemplate"></dxi-column>
+    <dxi-column dataField="halfDays" caption="Half Day" dataType="number" alignment="center" [width]="150" cellTemplate="halfDayTemplate"></dxi-column>
 
     <div *dxTemplate="let cell of 'leaveTemplate'" style="text-align: center;">
       <span class="leave-badge" [class.has-leave]="cell.value > 0" [class.no-leave]="cell.value === 0">

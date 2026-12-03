@@ -43,11 +43,11 @@ export class UserLogComponent implements OnInit {
 
   ngOnInit(): void {
     const logData = JSON.parse(localStorage.getItem('logData') || '{}');
-    this.isAdmin = logData.isAdmin === true || logData.isAdmin === 1 || logData.UserRoleName === 'Administrator';
+    this.isAdmin = logData.isAdministrator === true || logData.isAdmin === true || logData.isAdmin === 1 || logData.UserRoleName === 'Administrator';
     this.logUserId = logData.UserID || logData.userId || logData.id || logData.ID || logData.EmployeeID;
 
-    if (logData.DateOfJoin && !this.isAdmin) {
-      this.minDate = new Date(logData.DateOfJoin);
+    if (logData.dateOfJoin && !this.isAdmin) {
+      this.minDate = new Date(logData.dateOfJoin);
       this.minDate.setHours(0, 0, 0, 0);
     }
 
@@ -55,7 +55,7 @@ export class UserLogComponent implements OnInit {
   }
 
   fetchUserLogs() {
-    const dateStr = this.selectedDate.toISOString().split('T')[0];
+    const dateStr = `${this.selectedDate.getFullYear()}-${String(this.selectedDate.getMonth() + 1).padStart(2, '0')}-${String(this.selectedDate.getDate()).padStart(2, '0')}`;
     let url = `${this.configService.apiBaseUrl}Employee/GetUserLogsByDate?logDate=${dateStr}`;
     
     const logData = JSON.parse(localStorage.getItem('logData') || '{}');
@@ -69,7 +69,7 @@ export class UserLogComponent implements OnInit {
     this.http.get<any>(url).subscribe({
       next: (res) => {
         if (res && res.success) {
-          let data = res.data;
+          let data = this.responseList(res);
           if (!this.isAdmin && myId && myId !== 'undefined' && myId !== 'null') {
             data = data.filter((x: any) => String(x.EmployeeId) === String(myId) || String(x.employeeId) === String(myId) || String(x.EmployeeID) === String(myId));
           }
@@ -133,15 +133,15 @@ export class UserLogComponent implements OnInit {
 
   viewDetailedLog = (e: any) => {
     const data = e.row.data;
-    this.selectedEmployeeName = data.EmployeeName;
-    const dateStr = this.selectedDate.toISOString().split('T')[0];
+    this.selectedEmployeeName = data.employeeName;
+    const dateStr = `${this.selectedDate.getFullYear()}-${String(this.selectedDate.getMonth() + 1).padStart(2, '0')}-${String(this.selectedDate.getDate()).padStart(2, '0')}`;
     this.selectedDateString = this.selectedDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
-    const url = `${this.configService.apiBaseUrl}Employee/GetDeviceLogs?employeeId=${data.EmployeeId}&logDate=${dateStr}`;
+    const url = `${this.configService.apiBaseUrl}Employee/GetDeviceLogs?employeeId=${data.employeeId}&logDate=${dateStr}`;
     
     this.http.get<any>(url).subscribe({
       next: (res) => {
         if (res && res.success) {
-          this.selectedEmployeeLogs = res.data.map((timeStr: string) => ({ loginTime: timeStr }));
+          this.selectedEmployeeLogs = this.responseList(res).map((log: any) => ({ loginTime: log.time }));
           this.isPopupVisible = true;
         }
       },
@@ -149,5 +149,12 @@ export class UserLogComponent implements OnInit {
         console.error('Error fetching detailed logs', err);
       }
     });
+  }
+
+  private responseList(response: any): any[] {
+    if (!response?.success) return [];
+    if (Array.isArray(response.data)) return response.data;
+    const nested = response.data;
+    return nested?.success === true && Array.isArray(nested.data) ? nested.data : [];
   }
 }

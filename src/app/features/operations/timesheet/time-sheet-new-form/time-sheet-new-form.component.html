@@ -23,11 +23,11 @@
 
         <dxi-column dataField="ProjectID" caption="Project">
           <dxi-validation-rule type="required" message="Required"></dxi-validation-rule>
-          <dxo-lookup [dataSource]="projectList" displayExpr="ProjectName" valueExpr="Id"></dxo-lookup>
+          <dxo-lookup [dataSource]="projectList" displayExpr="name" valueExpr="id"></dxo-lookup>
         </dxi-column>
         <dxi-column dataField="ActivityID" caption="Activity">
           <dxi-validation-rule type="required" message="Required"></dxi-validation-rule>
-          <dxo-lookup [dataSource]="activityList" displayExpr="ActivityName" valueExpr="ID"></dxo-lookup>
+          <dxo-lookup [dataSource]="activityList" displayExpr="name" valueExpr="id"></dxo-lookup>
         </dxi-column>
         <dxi-column dataField="Module">
           <dxi-validation-rule type="required" message="Required"></dxi-validation-rule>
@@ -74,8 +74,8 @@
                 *ngIf="isAdmin"
                 [(value)]="newUserData.EmployeeId"
                 [items]="userList"
-                valueExpr="ID"
-                displayExpr="EmployeeName"
+                valueExpr="id"
+                displayExpr="name"
                 label="Employee Name"
                 labelMode="floating"
                 placeholder="Select Employee"

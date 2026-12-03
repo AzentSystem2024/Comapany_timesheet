@@ -108,46 +108,28 @@ export class TimesheetSummaryComponent implements OnInit {
 
     this.reportService.fetch_Timesheet_Summary_Data(startStr, endStr).subscribe({
       next: (res: any) => {
-        if (res && res.data) {
-          this.timesheetData = res.data;
-        } else {
-          this.timesheetData = [];
-        }
+        this.timesheetData = this.reportRows(res) ?? [];
       },
       error: (err) => {
         console.error('Error fetching summary:', err);
-        notify('Failed to load report data', 'error', 3000);
+        notify(err?.error?.detail || err?.error?.title || 'Failed to load report data', 'error', 3000);
       }
     });
   }
 
   calculateCustomSummary(options: any) {
     if (options.name === 'totalHoursSummary') {
-      if (options.summaryProcess === 'start') {
-        options.totalValue = 0;
-      }
-      if (options.summaryProcess === 'calculate') {
-        const val = options.value ? parseFloat(options.value) : 0;
-        if (val) {
-          const hours = Math.floor(val);
-          const minutes = Math.round((val - hours) * 100);
-          options.totalValue += (hours * 60) + minutes;
-        }
-      }
-      if (options.summaryProcess === 'finalize') {
-        const totalMinutes = options.totalValue;
-        const h = Math.floor(totalMinutes / 60);
-        const m = totalMinutes % 60;
-        options.totalValue = parseFloat(`${h}.${m < 10 ? '0' + m : m}`).toFixed(2);
-      }
+      if (options.summaryProcess === 'start') options.totalValue = 0;
+      if (options.summaryProcess === 'calculate') options.totalValue += Number(options.value) || 0;
+      if (options.summaryProcess === 'finalize') options.totalValue = options.totalValue.toFixed(2);
     }
   }
 
   showDetailsPopup(e: any) {
     const rowData = e.row.data;
-    const projectName = rowData.ProjectName || rowData.project || rowData.Project;
-    const employeeName = rowData.EmployeeName || rowData.employee || rowData.Employee;
-    const activityName = rowData.ActivityName || rowData.activity || rowData.Activity;
+    const projectName = rowData.projectName;
+    const employeeName = rowData.employeeName;
+    const activityName = rowData.activityName;
     
     const startStr = this.startDate ? this.reportService.formatDate(this.startDate) : '';
     const endStr = this.endDate ? this.reportService.formatDate(this.endDate) : '';
@@ -164,8 +146,9 @@ export class TimesheetSummaryComponent implements OnInit {
 
     this.reportService.fetch_Timesheet_Summary_Details_Data(projectName, employeeName, activityName, startStr, endStr).subscribe({
       next: (res: any) => {
-        if (res && res.data) {
-          this.timesheetDetailsData = res.data;
+        const rows = this.reportRows(res);
+        if (rows) {
+          this.timesheetDetailsData = rows;
           this.isDetailsPopupVisible = true;
         } else {
           this.timesheetDetailsData = [];
@@ -173,8 +156,16 @@ export class TimesheetSummaryComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error fetching details:', err);
-        notify('Failed to load report details', 'error', 3000);
+        notify(err?.error?.detail || err?.error?.title || 'Failed to load report details', 'error', 3000);
       }
     });
+  }
+
+  private reportRows(response: any): any[] | null {
+    if (response?.success !== true) return null;
+    if (Array.isArray(response.data)) return response.data;
+    const nested = response.data;
+    return nested && nested.success !== false && Array.isArray(nested.data)
+      ? nested.data : null;
   }
 }

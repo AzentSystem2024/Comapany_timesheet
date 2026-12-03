@@ -1,4 +1,6 @@
+import { employeeFormToRequest } from '../employee-dto';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { passwordPolicyView } from 'src/app/core/http/api-response';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
 import {
   DxValidationGroupComponent
@@ -104,11 +106,11 @@ export class NewEmployeemasterComponent implements OnInit {
 
   ngOnInit(): void {
     this.systemServicesService.getCountryWithFlags().subscribe((res: any) => {
-      this.countryCodes = res;
+      this.countryCodes = res.data || [];
     });
     this.masterReportService.get_Designation_List().subscribe({
       next: (res: any) => {
-        if (res.flag === "1" && res.data) {
+        if (res.success && res.data) {
           this.designationOptions = res.data;
         }
       },
@@ -118,8 +120,8 @@ export class NewEmployeemasterComponent implements OnInit {
     const userId = sessionStorage.getItem('UserID') || '0';
     this.systemServicesService.get_securityPolicy_List(userId).subscribe({
       next: (res: any) => {
-        if (res && res.data && res.data.length > 0) {
-          this.securityPolicy = res.data[0];
+        if (res?.success && res.data) {
+          this.securityPolicy = passwordPolicyView(res.data);
         }
       },
       error: (err: any) => console.error("Failed to load security policy", err)
@@ -187,7 +189,7 @@ export class NewEmployeemasterComponent implements OnInit {
     if (data.WhatsappNo) {
       data.WhatsappNo = data.WhatsappCountryCode + '-' + data.WhatsappNo;
     }
-    return data;
+    return employeeFormToRequest(data, false);
   };
 
   clearData() {
@@ -222,7 +224,7 @@ export class NewEmployeemasterComponent implements OnInit {
       }
       this.masterReportService.checkEmailExists(email, 0).subscribe({
         next: (res: any) => {
-          resolve(!res.exists);
+          resolve(!res.data?.exists);
         },
         error: () => resolve(true) // on error, let it pass or handle differently
       });

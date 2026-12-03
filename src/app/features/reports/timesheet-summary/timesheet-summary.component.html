@@ -90,9 +90,9 @@
       emptyPanelText="Drag a column header here to group by that column"></dxo-group-panel>
     <dxo-grouping [contextMenuEnabled]="true" [autoExpandAll]="true"></dxo-grouping>
 
-    <dxi-column dataField="ProjectName" caption="Project" sortOrder="asc"></dxi-column>
-    <dxi-column dataField="EmployeeName" caption="Employee"></dxi-column>
-    <dxi-column dataField="TotalHours" caption="Total Hours" dataType="number" format="#,##0.00"></dxi-column>
+    <dxi-column dataField="projectName" caption="Project" sortOrder="asc"></dxi-column>
+    <dxi-column dataField="employeeName" caption="Employee"></dxi-column>
+    <dxi-column dataField="totalHours" caption="Total Hours" dataType="number" format="#,##0.00"></dxi-column>
 
     <dxi-column caption="Action" [width]="80" [fixed]="true" fixedPosition="right" cellTemplate="actionTemplate" alignment="center"></dxi-column>
 
@@ -101,7 +101,7 @@
     </div>
 
     <dxo-summary [calculateCustomSummary]="calculateCustomSummary">
-      <dxi-group-item name="totalHoursSummary" column="TotalHours" summaryType="custom" [alignByColumn]="true"
+      <dxi-group-item name="totalHoursSummary" column="totalHours" summaryType="custom" [alignByColumn]="true"
         displayFormat="{0}">
       </dxi-group-item>
     </dxo-summary>
@@ -133,10 +133,10 @@
       <dxo-header-filter [visible]="true"></dxo-header-filter>
       <dxo-filter-row [visible]="true" [showOperationChooser]="false"></dxo-filter-row>
 
-      <dxi-column dataField="Date" caption="Date" dataType="date" format="dd/MM/yyyy" [width]="100" sortOrder="desc"></dxi-column>
-      <dxi-column dataField="Activity" caption="Activity" [width]="150"></dxi-column>
-      <dxi-column dataField="Description" caption="Description" cellTemplate="descriptionTemplate"></dxi-column>
-      <dxi-column dataField="TotalHours" caption="Total Hours" dataType="number" format="#,##0.00" [width]="130"></dxi-column>
+      <dxi-column dataField="date" caption="Date" dataType="date" format="dd/MM/yyyy" [width]="100" sortOrder="desc"></dxi-column>
+      <dxi-column dataField="activity" caption="Activity" [width]="150"></dxi-column>
+      <dxi-column dataField="description" caption="Description" cellTemplate="descriptionTemplate"></dxi-column>
+      <dxi-column dataField="totalHours" caption="Total Hours" dataType="number" format="#,##0.00" [width]="130"></dxi-column>
       
       <div *dxTemplate="let cell of 'descriptionTemplate'">
         <div style="white-space: normal; word-wrap: break-word; overflow-wrap: break-word; max-width: 100%;">
@@ -145,7 +145,7 @@
       </div>
       
       <dxo-summary>
-        <dxi-total-item column="TotalHours" summaryType="sum" displayFormat="{0}" valueFormat="#,##0.00"></dxi-total-item>
+        <dxi-total-item column="totalHours" summaryType="sum" displayFormat="{0}" valueFormat="#,##0.00"></dxi-total-item>
       </dxo-summary>
 
     </dx-data-grid>

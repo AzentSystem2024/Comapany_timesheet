@@ -43,13 +43,13 @@
 
     <dxi-column caption="S.No" cellTemplate="rowIndexTemplate" [width]="70" [allowFiltering]="false"
       [allowSorting]="false"></dxi-column>
-    <dxi-column dataField="EmployeeNo" caption="Employee No" alignment="left"></dxi-column>
-    <dxi-column dataField="EnrollmentNo" caption="Enrollment Number" alignment="left" sortOrder="asc"></dxi-column>
-    <dxi-column dataField="EmployeeName" caption="Name"></dxi-column>
-    <dxi-column dataField="DesignationName" caption="Designation"></dxi-column>
-    <dxi-column dataField="MobileNo" caption="Mobile No."></dxi-column>
-    <dxi-column dataField="EmailID" caption="Email"></dxi-column>
-    <dxi-column dataField="IsWorking" caption="Status" cellTemplate="statusTemplate"></dxi-column>
+    <dxi-column dataField="employeeNumber" caption="Employee No" alignment="left"></dxi-column>
+    <dxi-column dataField="enrollmentNumber" caption="Enrollment Number" alignment="left" sortOrder="asc"></dxi-column>
+    <dxi-column dataField="name" caption="Name"></dxi-column>
+    <dxi-column dataField="designationName" caption="Designation"></dxi-column>
+    <dxi-column dataField="mobileNumber" caption="Mobile No."></dxi-column>
+    <dxi-column dataField="email" caption="Email"></dxi-column>
+    <dxi-column dataField="isWorking" caption="Status" cellTemplate="statusTemplate"></dxi-column>
     <dxi-column type="buttons" width="120">
       <dxi-button name="edit" [visible]="true"></dxi-button>
       <dxi-button name="delete" [visible]="canShowDelete"></dxi-button>

@@ -14,6 +14,7 @@ import {
 } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
+import { passwordPolicyView, securityPolicyData } from 'src/app/core/http/api-response';
 
 const notificationText =
   "We've sent a link to reset your password. Check your inbox.";
@@ -369,9 +370,11 @@ export class ResetPasswordFormComponent implements OnInit, OnDestroy {
 
   getSecurityPolicyData() {
     this.userservice.getUserSecurityPolicityData().subscribe((res: any) => {
-      this.securityPolicyData = res.data[0];
-      this.EmailEnabled = res.EmailEnabled;
-      this.SmsEnabled = res.SmsEnabled
+      const policy: any = securityPolicyData(res?.data);
+      if (!res?.success || !policy) return;
+      this.securityPolicyData = passwordPolicyView(policy);
+      this.EmailEnabled = policy.emailEnabled;
+      this.SmsEnabled = policy.smsEnabled;
       // console.log('user security policy data', this.securityPolicyData);
     });
   }

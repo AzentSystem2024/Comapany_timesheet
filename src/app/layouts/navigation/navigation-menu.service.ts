@@ -26,6 +26,9 @@ export class NavigationMenuService {
     const menu = this.parseMenu(storedMenu).map((item) => ({ ...item }));
 
     menu.forEach((item) => {
+      if (item.text.trim().toLowerCase() === 'master' && !item.icon) {
+        item.icon = 'folder';
+      }
       if (item.path === 'speciality') {
         item.path = 'projects';
         item.text = 'Projects';
@@ -123,7 +126,6 @@ export class NavigationMenuService {
         id: 'timesheet-menu',
         text: 'Timesheet',
         path: 'timesheet',
-        icon: 'clock',
       }, operationsMenu.id),
       this.ensureChild(menu, ['user-log'], ['USER LOG'], {
         id: 'user-log-menu',
@@ -138,6 +140,7 @@ export class NavigationMenuService {
     ];
 
     operationalItems[0].text = 'Timesheet';
+    delete operationalItems[0].icon;
     operationalItems[1].GroupID = operationsMenu.id;
     operationalItems[2].text = 'Calendar';
     operationalItems.forEach((item) => {

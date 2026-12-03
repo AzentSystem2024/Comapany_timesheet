@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
 })
 export class DesignationNewFormComponent {
   private defaultDesignationData = {
-    Designation: '',
+    name: '',
   };
 
   newDesignationData: any = { ...this.defaultDesignationData };

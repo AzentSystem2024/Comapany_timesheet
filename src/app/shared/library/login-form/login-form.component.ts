@@ -13,6 +13,7 @@ import { confirm } from 'devextreme/ui/dialog';
 import { InactivityService } from 'src/app/services/inactivity.service';
 import { firstValueFrom } from 'rxjs';
 import { MasterReportService } from 'src/app/features/master/master-report.service';
+import { problemMessage, securityPolicyData } from 'src/app/core/http/api-response';
 
 @Component({
   selector: 'app-login-form',
@@ -118,15 +119,15 @@ export class LoginFormComponent implements OnInit {
 
     this.sharedService.triggerLoadComponent(true);
     const req = {
-      UserID: this.loginResponse.data.ID || this.loginResponse.data.UserID,
+      userID: this.loginResponse.data?.user?.id,
       OldPassword: this.forcePasswordData.oldPassword,
-      NewPassword: this.forcePasswordData.newPassword,
-      IsTwoFactorEnabled: false
+      newPassword: this.forcePasswordData.newPassword,
+      isTwoFactorEnabled: false
     };
 
     this.authService.changePasswordTemp(this.tempToken, req).subscribe({
       next: async (res: any) => {
-        if (res.flag == "1") {
+        if (res.success) {
           this.showNotify("Password changed successfully", "success");
           this.isForcePasswordChangePopupVisible = false;
           await this.attemptLogin(this.formData.username, this.forcePasswordData.newPassword, false);
@@ -136,7 +137,7 @@ export class LoginFormComponent implements OnInit {
         }
       },
       error: (err: any) => {
-        this.showNotify("Failed to change password", "error");
+        this.showNotify(problemMessage(err, 'Failed to change password'), 'error');
         this.sharedService.triggerLoadComponent(false);
       }
     });
@@ -202,7 +203,7 @@ export class LoginFormComponent implements OnInit {
         this.authService.testConnection(),
       );
 
-      if (testRes.status !== 200 && testRes.body?.flag !== 1) {
+      if (testRes.status !== 200 || testRes.body?.success !== true) {
         this.showNotify('Server Error. Please try again later.', 'error');
         this.sharedService.triggerLoadComponent(false);
         return;
@@ -212,7 +213,12 @@ export class LoginFormComponent implements OnInit {
       const initResponse: any = await firstValueFrom(
         this.authService.initializeProject(version),
       );
-      if (!initResponse) {
+      // Older deployments return { flag: 1 } for this endpoint, while newer
+      // deployments use the standard { success: true } envelope.
+      const initialized = initResponse?.success === true ||
+        (initResponse?.success == null && (initResponse?.flag === 1 || initResponse?.flag === '1'));
+      if (!initialized) {
+        this.showNotify(initResponse?.message || 'Unable to initialize application.', 'error');
         this.sharedService.triggerLoadComponent(false);
         return;
       }
@@ -239,52 +245,40 @@ export class LoginFormComponent implements OnInit {
       );
       this.loginResponse = response;
 
-      if (response.flag == 1) {
-        this.storeSession(response);
-        await this.verify_PostOfficeCredencial_Data();
-      } else if (response.flag == 10) {
-        this.is2FAState = true;
-        this.isSetup2FA = true;
-        this.showOTPInputForSetup = false;
-        this.tempToken = response.tempToken;
-        this.mfaProvider = response.mfaProvider || 'Google';
+      const auth = response.data;
+      if (!response.success || !auth) {
+        this.showNotify(response.message || 'Unable to sign in.', 'error');
         this.sharedService.triggerLoadComponent(false);
-        this.fetch2FASetupInfo();
-      } else if (response.flag == 11) {
-        this.is2FAState = true;
-        this.isSetup2FA = false;
-        this.showOTPInputForSetup = false;
-        this.tempToken = response.tempToken;
-        this.mfaProvider = response.mfaProvider || 'Google';
-        this.sharedService.triggerLoadComponent(false);
-      } else if (response.flag == 12) {
-        this.tempToken = response.tempToken;
+      } else if (auth.requiresPasswordChange) {
+        this.tempToken = auth.challengeToken || '';
         this.isForcePasswordChangePopupVisible = true;
         this.forcePasswordData.oldPassword = password;
         this.forcePasswordData.newPassword = '';
         this.forcePasswordData.confirmPassword = '';
         this.sharedService.triggerLoadComponent(false);
-      } else if (response.flag == 2 && !forcelogin) {
+      } else if (auth.isMfaSetupRequired) {
+        this.is2FAState = true;
+        this.isSetup2FA = true;
+        this.showOTPInputForSetup = false;
+        this.tempToken = auth.challengeToken || '';
+        this.secretKey = '';
         this.sharedService.triggerLoadComponent(false);
-        const result = confirm(
-          'You are already logged in on another device. Do you want to force the login process?',
-          'Force Login',
-        );
-
-        result.then(async (dialogResult: boolean) => {
-          if (dialogResult) {
-            await this.attemptLogin(username, password, true);
-          } else {
-            this.showNotify(response.message, 'error');
-            this.sharedService.triggerLoadComponent(false);
-          }
-        });
+        this.fetch2FASetupInfo();
+      } else if (auth.requiresMfa) {
+        this.is2FAState = true;
+        this.isSetup2FA = false;
+        this.showOTPInputForSetup = false;
+        this.tempToken = auth.challengeToken || '';
+        this.sharedService.triggerLoadComponent(false);
+      } else if (auth.accessToken && auth.user) {
+        this.storeSession(response);
+        await this.verify_PostOfficeCredencial_Data();
       } else {
-        this.showNotify(response.message, 'error');
+        this.showNotify(response.message || 'The server did not return a valid login session.', 'error');
         this.sharedService.triggerLoadComponent(false);
       }
     } catch (err: any) {
-      this.showNotify(`Error: ${err.message}`, 'error');
+      this.showNotify(problemMessage(err, 'Unable to sign in. Please try again.'), 'error');
       this.sharedService.triggerLoadComponent(false);
     }
   }
@@ -293,9 +287,8 @@ export class LoginFormComponent implements OnInit {
     this.sharedService.triggerLoadComponent(true);
     this.authService.get2FASetupInfo(this.tempToken).subscribe({
       next: (res: any) => {
-        this.qrCodeUrl = res.qrCodeSetupImageUrl || res.QrCodeSetupImageUrl;
-        this.manualEntryKey = res.manualEntryKey || res.ManualEntryKey;
-        this.secretKey = res.secretKey || res.SecretKey;
+        this.secretKey = res.data?.secret || this.secretKey;
+        this.manualEntryKey = this.secretKey;
         this.sharedService.triggerLoadComponent(false);
       },
       error: (err: any) => {
@@ -367,7 +360,7 @@ export class LoginFormComponent implements OnInit {
     this.sharedService.triggerLoadComponent(true);
     this.authService.verify2FA(this.tempToken, this.otpCode, this.secretKey).subscribe({
       next: async (res: any) => {
-        if (res.flag == 1) {
+        if (res.success && res.data?.accessToken && res.data.user) {
           this.storeSession(res);
           this.verify_PostOfficeCredencial_Data();
         } else {
@@ -376,7 +369,7 @@ export class LoginFormComponent implements OnInit {
         }
       },
       error: (err: any) => {
-        this.showNotify('Verification failed', 'error');
+        this.showNotify(problemMessage(err, 'Verification failed'), 'error');
         this.sharedService.triggerLoadComponent(false);
       }
     });
@@ -425,10 +418,9 @@ export class LoginFormComponent implements OnInit {
   getSecurityPolicyData() {
     this.userservice.getUserSecurityPolicityData().subscribe({
       next: (res: any) => {
-        if (res && res.data && res.data.length > 0) {
-          this.securityPolicyData = res.data[0];
-        } else {
-          this.securityPolicyData = res;
+        const policy: any = securityPolicyData(res?.data);
+        if (res?.success && policy) {
+          this.securityPolicyData = { ...policy, Numbers: policy.numbers, UppercaseCharacters: policy.uppercaseCharacters, LowercaseCharacters: policy.lowercaseCharacters, SpecialCharacters: policy.specialCharacters, MinimumLength: policy.minimumLength, PasswordValidationRequired: policy.passwordValidationRequired };
         }
       },
       error: (err) => console.error('Failed to load security policy', err)

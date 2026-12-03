@@ -46,8 +46,8 @@ export class CreateAccountFormComponent implements OnInit {
     this.defaultAuthData = await this.authService.getUser();
     this.masterReportService.get_Designation_List().subscribe({
       next: (res: any) => {
-        if (res.flag === "1" && res.data) {
-          this.designationOptions = res.data;
+        if (res.success && res.data) {
+          this.designationOptions = res.data.map((item: any) => ({ ID: item.id, Designation: item.name }));
         }
       },
       error: (err: any) => console.error("Failed to load designations", err)

@@ -116,7 +116,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
       const logData = JSON.parse(logDataStr);
       const logUserRole = String(logData.UserRoleName || logData.userRoleName || '').trim();
       this.isAdmin = (
-        logData.isAdmin === true ||
+        logData.isAdministrator === true || logData.isAdmin === true ||
         logData.isAdmin === 1 ||
         logData.isAdmin === 'true' ||
         logData.isAdmin === '1' ||
@@ -136,25 +136,25 @@ export class CalendarComponent implements OnInit, OnDestroy {
     this.loadedYear = year;
     this.holidayService.getHolidays(year).subscribe({
       next: (res) => {
-        if (res && res.flag === '1' && Array.isArray(res.data)) {
+        if (res && res.success && Array.isArray(res.data)) {
           this.allEvents = res.data.map((h: any) => {
-            const hDate = new Date(h.HolidayDate ?? h.holidayDate);
+            const hDate = new Date(h.date);
             let dateStr = this.formatDateStr(hDate);
-            const repeatAnnually = h.RepeatAnnually ?? h.repeatAnnually;
+            const repeatAnnually = h.repeatAnnually;
             if (repeatAnnually && hDate.getFullYear() !== year) {
               const projected = new Date(year, hDate.getMonth(), hDate.getDate());
               dateStr = this.formatDateStr(projected);
             }
 
-            const hType = String(h.HolidayType ?? h.holidayType ?? '');
-            const hId = h.ID ?? h.id ?? '';
+            const hType = String(h.type ?? '');
+            const hId = h.id ?? '';
 
             return {
               id: String(hId),
-              title: h.HolidayName ?? h.holidayName ?? '',
+              title: h.name ?? '',
               dateStr: dateStr,
               type: hType.toLowerCase().includes('public') ? 'public' : 'company',
-              description: h.Description ?? h.description ?? '',
+              description: h.description ?? '',
               repeatAnnually: !!repeatAnnually
             };
           });
@@ -174,13 +174,13 @@ export class CalendarComponent implements OnInit, OnDestroy {
     this.holidayService.getSaturdayConfigs(year).subscribe({
       next: (res) => {
         this.saturdayConfigs.clear();
-        if (res && res.flag === '1' && Array.isArray(res.data)) {
+        if (res && res.success && Array.isArray(res.data)) {
           res.data.forEach((item: any) => {
-            const rawDate = item.SaturdayDate ?? item.saturdayDate;
+            const rawDate = item.date;
             if (rawDate) {
               const d = new Date(rawDate);
               const dateStr = this.formatDateStr(d);
-              const isOff = item.IsOff ?? item.isOff;
+              const isOff = item.isOff;
               this.saturdayConfigs.set(dateStr, !!isOff);
             }
           });
@@ -430,7 +430,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
       const titles = day.events
         .map(e => `${e.title} (${this.getEventTypeName(e.type)})`)
         .join(', ');
-      this.selectedDateInfo = `${dateFormatted}: ${titles}${day.leaveLabel ? ' • ' + day.leaveLabel : ''}`;
+      this.selectedDateInfo = `${dateFormatted}: ${titles}${day.leaveLabel ? ' â€¢ ' + day.leaveLabel : ''}`;
     } else if (day.isPermanentLeave) {
       this.selectedDateInfo = `${dateFormatted}: ${day.leaveLabel}`;
     } else if (isSaturday) {
@@ -473,7 +473,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
     this.holidayService.toggleSaturdayStatus(targetDay.dateStr, targetIsOff).subscribe({
       next: (res) => {
         this.isUpdatingSaturday = false;
-        if (res && res.flag === '1') {
+        if (res && res.success) {
           this.saturdayConfigs.set(targetDay.dateStr, targetIsOff);
           const statusText = targetIsOff ? 'Weekly Off (Leave)' : 'Working Day';
           notify({
@@ -490,7 +490,6 @@ export class CalendarComponent implements OnInit, OnDestroy {
       error: (err) => {
         this.isUpdatingSaturday = false;
         console.warn('Backend update failed, applying Saturday shift locally:', err);
-        // Fallback for offline or local dev
         this.saturdayConfigs.set(targetDay.dateStr, targetIsOff);
         const statusText = targetIsOff ? 'Weekly Off (Leave)' : 'Working Day';
         notify({
@@ -585,7 +584,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
 
       this.holidayService.deleteHoliday(holidayId).subscribe({
         next: (res) => {
-          if (res && res.flag === '1') {
+          if (res && res.success) {
             notify({
               message: 'Holiday deleted successfully',
               position: { at: 'top right', my: 'top right' },
@@ -599,7 +598,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           console.error('Delete error:', err);
-          notify('Server error deleting holiday. Please ensure the backend is running.', 'error', 3500);
+          notify(err?.error?.detail || err?.error?.title || 'Server error deleting holiday', 'error', 3500);
         }
       });
     });
@@ -668,18 +667,18 @@ export class CalendarComponent implements OnInit, OnDestroy {
     }
 
     const payload: HolidayDto = {
-      HolidayName: this.newHoliday.name.trim(),
-      HolidayDate: this.newHoliday.date,
-      HolidayType: this.newHoliday.type,
-      Description: this.newHoliday.description ? this.newHoliday.description.trim() : '',
-      RepeatAnnually: !!this.newHoliday.repeatAnnually
+      name: this.newHoliday.name.trim(),
+      date: this.newHoliday.date,
+      type: this.newHoliday.type,
+      description: this.newHoliday.description ? this.newHoliday.description.trim() : '',
+      repeatAnnually: !!this.newHoliday.repeatAnnually
     };
 
     if (this.isEditMode && this.editingHolidayId) {
-      payload.ID = this.editingHolidayId;
+      payload.id = this.editingHolidayId;
       this.holidayService.updateHoliday(payload).subscribe({
         next: (res) => {
-          if (res && res.flag === '1') {
+          if (res && res.success) {
             notify({
               message: 'Holiday updated successfully',
               position: { at: 'top right', my: 'top right' },
@@ -693,13 +692,13 @@ export class CalendarComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           console.error(err);
-          notify('Server error updating holiday', 'error', 3000);
+          notify(err?.error?.detail || err?.error?.title || 'Server error updating holiday', 'error', 3000);
         }
       });
     } else {
       this.holidayService.insertHoliday(payload).subscribe({
         next: (res) => {
-          if (res && res.flag === '1') {
+          if (res && res.success) {
             notify({
               message: 'Holiday added successfully',
               position: { at: 'top right', my: 'top right' },
@@ -713,7 +712,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           console.error(err);
-          notify('Server error adding holiday', 'error', 3000);
+          notify(err?.error?.detail || err?.error?.title || 'Server error adding holiday', 'error', 3000);
         }
       });
     }
@@ -727,7 +726,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
 
       this.holidayService.deleteHoliday(this.editingHolidayId!).subscribe({
         next: (res) => {
-          if (res && res.flag === '1') {
+          if (res && res.success) {
             notify({
               message: 'Holiday deleted successfully',
               position: { at: 'top right', my: 'top right' },
@@ -741,7 +740,7 @@ export class CalendarComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           console.error('Delete error:', err);
-          notify('Server error deleting holiday. Please ensure the backend is running.', 'error', 3500);
+          notify(err?.error?.detail || err?.error?.title || 'Server error deleting holiday', 'error', 3500);
         }
       });
     });

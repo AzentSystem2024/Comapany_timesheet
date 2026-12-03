@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ConfigService } from '../core/config/config.service';
+import { ApiResponse } from '../core/http/api-response';
 
 const Token = JSON.parse(localStorage.getItem('Token') || '{}');
 @Injectable({
@@ -13,7 +14,7 @@ export class SystemServicesService {
   ) {}
 
   getCountryWithFlags() {
-    return this.http.post<any[]>(`${this.BASE_URL}country/list`, {});
+    return this.http.post<ApiResponse<any[]>>(`${this.BASE_URL}country/list`, null);
   }
 
   private get BASE_URL(): string {
@@ -28,7 +29,7 @@ export class SystemServicesService {
   //===================================Security Policy===================================
   get_securityPolicy_List(userid: any) {
     const Url = `${this.BASE_URL}securitysettings/list`;
-    return this.http.post(Url, { UserID: userid });
+    return this.http.post(Url, null);
   }
   //========================Insert OR Update security policy list==========================
   save_security_Policy_Data(data: any) {

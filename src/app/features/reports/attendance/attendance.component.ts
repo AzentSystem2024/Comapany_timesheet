@@ -77,17 +77,14 @@ export class AttendanceComponent implements OnInit {
 
     this.reportService.fetch_Monthly_Attendance_Data(year, month).subscribe({
       next: (res: any) => {
-        if (res && res.data) {
-          this.attendanceData = (res.data as any[]).filter(
-            (item: any) => item.isAdmin !== true && item.IsAdmin !== true
-          );
-        } else {
-          this.attendanceData = [];
-        }
+        const data = res?.success === true ? res.data : null;
+        this.attendanceData = Array.isArray(data)
+          ? data
+          : data?.success !== false && Array.isArray(data?.data) ? data.data : [];
       },
       error: (err) => {
         console.error('Error fetching attendance data:', err);
-        notify('Failed to load attendance data', 'error', 3000);
+        notify(err?.error?.detail || err?.error?.title || 'Failed to load attendance data', 'error', 3000);
       }
     });
   }

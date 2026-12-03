@@ -1,4 +1,6 @@
+import { employeeFormToRequest, employeeResponseToForm } from '../employee-dto';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { passwordPolicyView } from 'src/app/core/http/api-response';
 import { DxValidationGroupComponent } from 'devextreme-angular';
 import notify from 'devextreme/ui/notify';
 import { custom } from 'devextreme/ui/dialog';
@@ -101,11 +103,11 @@ export class EmployeemasterEditComponent implements OnChanges, OnInit {
 
   ngOnInit(): void {
     this.systemServicesService.getCountryWithFlags().subscribe((res: any) => {
-      this.countryCodes = res;
+      this.countryCodes = res.data || [];
     });
     this.service.get_Designation_List().subscribe({
       next: (res: any) => {
-        if (res.flag === "1" && res.data) {
+        if (res.success && res.data) {
           this.designationOptions = res.data;
         }
       },
@@ -115,8 +117,8 @@ export class EmployeemasterEditComponent implements OnChanges, OnInit {
     const userId = sessionStorage.getItem('UserID') || '0';
     this.systemServicesService.get_securityPolicy_List(userId).subscribe({
       next: (res: any) => {
-        if (res && res.data && res.data.length > 0) {
-          this.securityPolicy = res.data[0];
+        if (res?.success && res.data) {
+          this.securityPolicy = passwordPolicyView(res.data);
         }
       },
       error: (err: any) => console.error("Failed to load security policy", err)
@@ -154,7 +156,7 @@ export class EmployeemasterEditComponent implements OnChanges, OnInit {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['formdata'] && changes['formdata'].currentValue) {
-      this.newEmployeeData = { ...this.formdata };
+      this.newEmployeeData = employeeResponseToForm(this.formdata);
 
 
       if (this.newEmployeeData.DateOfJoin) {
@@ -229,9 +231,9 @@ export class EmployeemasterEditComponent implements OnChanges, OnInit {
       dataToSave.WhatsappNo = dataToSave.WhatsappCountryCode + '-' + dataToSave.WhatsappNo;
     }
 
-    this.service.update_Employee_Data(dataToSave).subscribe({
+    this.service.update_Employee_Data(employeeFormToRequest(dataToSave, true)).subscribe({
       next: (res: any) => {
-        if (res.flag == "1") {
+        if (res.success) {
           notify(
             { message: 'data updated successfully', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
             'success'
@@ -282,7 +284,7 @@ export class EmployeemasterEditComponent implements OnChanges, OnInit {
       },
       error: (err: any) => {
         notify(
-          { message: 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
+          { message: err.error?.detail || err.error?.title || 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
           'error'
         );
       }
@@ -303,7 +305,7 @@ export class EmployeemasterEditComponent implements OnChanges, OnInit {
       const excludeId = this.newEmployeeData.ID || 0;
       this.service.checkEmailExists(email, excludeId).subscribe({
         next: (res: any) => {
-          resolve(!res.exists);
+          resolve(!res.data?.exists);
         },
         error: () => resolve(true)
       });

@@ -4,23 +4,23 @@ import { Observable } from 'rxjs';
 import { ConfigService } from 'src/app/core/config/config.service';
 
 export interface HolidayDto {
-  ID?: number;
-  HolidayName: string;
-  HolidayDate: string; // YYYY-MM-DD
-  HolidayType: string; // 'Company Holiday' | 'Public Holiday'
-  Description?: string;
-  RepeatAnnually: boolean;
+  id?: number;
+  name: string;
+  date: string; // YYYY-MM-DD
+  type: string; // 'Company Holiday' | 'Public Holiday'
+  description?: string;
+  repeatAnnually: boolean;
 }
 
 export interface SaturdayConfigDto {
-  ID?: number;
-  SaturdayDate: string;
-  IsOff: boolean;
-  UpdatedDate?: string;
+  id?: number;
+  date: string;
+  isOff: boolean;
+  updatedDate?: string;
 }
 
 export interface ApiResponse<T> {
-  flag: string; // '1' | '0'
+  success: boolean;
   message: string;
   data: T;
 }
@@ -45,9 +45,9 @@ export class HolidayService {
     return this.http.get<ApiResponse<HolidayDto[]>>(url);
   }
 
-  getHolidayById(id: number): Observable<ApiResponse<HolidayDto[]>> {
+  getHolidayById(id: number): Observable<ApiResponse<HolidayDto>> {
     const url = `${this.baseUrl}Holiday/select/${id}`;
-    return this.http.get<ApiResponse<HolidayDto[]>>(url);
+    return this.http.get<ApiResponse<HolidayDto>>(url);
   }
 
   insertHoliday(holiday: HolidayDto): Observable<ApiResponse<HolidayDto>> {
@@ -75,8 +75,8 @@ export class HolidayService {
   toggleSaturdayStatus(saturdayDate: string, isOff: boolean): Observable<ApiResponse<SaturdayConfigDto>> {
     const url = `${this.baseUrl}Holiday/saturday-toggle`;
     return this.http.post<ApiResponse<SaturdayConfigDto>>(url, {
-      SaturdayDate: saturdayDate,
-      IsOff: isOff
+      date: saturdayDate,
+      isOff: isOff
     });
   }
 }

@@ -87,15 +87,14 @@ describe('AuthService session lifecycle', () => {
 
   it('stores and clears the established session keys without clearing other data', () => {
     localStorage.setItem('userPreference', 'compact');
-    const data = { LoginName: 'jdoe', UserID: 42, PhotoFile: 'avatar.png', Token: 'opaque-token' };
-    const menus = [{ Name: 'Timesheet' }];
+    const employee = { id: 42, loginName: 'jdoe', name: 'Jane', email: 'jdoe@example.test', isAdministrator: true };
 
-    service.storeSession({ data, menus });
+    service.storeSession({ success: true, data: { user: employee, accessToken: 'opaque-token' } });
 
     expect(sessionStorage.getItem('AuthToken')).toBe('opaque-token');
-    expect(localStorage.getItem('logData')).toBe(JSON.stringify(data));
+    expect(JSON.parse(localStorage.getItem('logData')!).isAdmin).toBeTrue();
     expect(localStorage.getItem('Token')).toBe(JSON.stringify('opaque-token'));
-    expect(localStorage.getItem('sidemenuItems')).toBe(JSON.stringify(menus));
+    expect(JSON.parse(localStorage.getItem('sidemenuItems')!).some((item: any) => item.path === 'employee-master')).toBeTrue();
     expect(service.isAuthenticated).toBeTrue();
 
     service.clearSession();
@@ -111,8 +110,8 @@ describe('AuthService session lifecycle', () => {
 
     const request = httpTestingController.expectOne('https://api.example.test/api/Employee/login');
     expect(request.request.method).toBe('POST');
-    expect(request.request.body).toEqual({ LoginName: 'jdoe', Password: 'secret' });
-    request.flush({ flag: 11, tempToken: 'temporary-token' });
+    expect(request.request.body).toEqual({ loginName: 'jdoe', password: 'secret' });
+    request.flush({ success: true, data: { requiresMfa: true, challengeToken: 'temporary-token' } });
   });
 
   it('keeps the existing server-side MFA setup and verification contracts', () => {
@@ -120,7 +119,7 @@ describe('AuthService session lifecycle', () => {
     const setupRequest = httpTestingController.expectOne('https://api.example.test/api/Employee/setup-2fa');
     expect(setupRequest.request.method).toBe('GET');
     expect(setupRequest.request.headers.get('Authorization')).toBe('Bearer temporary-token');
-    setupRequest.flush({ secretKey: 'setup-secret' });
+    setupRequest.flush({ success: true, data: { secret: 'setup-secret' } });
 
     service.verify2FA('temporary-token', '123456', 'setup-secret').subscribe();
     const verifyRequest = httpTestingController.expectOne('https://api.example.test/api/Employee/verify-login-2fa');
@@ -128,26 +127,26 @@ describe('AuthService session lifecycle', () => {
     expect(verifyRequest.request.headers.get('Authorization')).toBe('Bearer temporary-token');
     expect(verifyRequest.request.body).toEqual({
       TempToken: 'temporary-token',
-      Code: '123456',
+      code: '123456',
       SecretKey: 'setup-secret',
     });
-    verifyRequest.flush({ flag: 1, data: { Token: 'session-token' }, menus: [] });
+    verifyRequest.flush({ success: true, data: { accessToken: 'session-token' } });
   });
 
   it('sends the established logout payload and clears auth state on completion', () => {
-    service.storeSession({ data: { LoginName: 'jdoe', UserID: 42, Token: 'session-token' }, menus: [] });
+    service.storeSession({ data: { user: { id: 42, loginName: 'jdoe', isAdministrator: false }, accessToken: 'session-token' } });
 
     service.logOut().subscribe();
 
     const request = httpTestingController.expectOne('https://api.example.test/api/Employee/logout');
-    expect(request.request.body).toEqual({ Token: 'session-token' });
-    request.flush({ flag: 1 });
+    expect(request.request.body).toBeNull();
+    request.flush({ success: true });
     expect(sessionStorage.getItem('AuthToken')).toBeNull();
     expect(localStorage.getItem('logData')).toBeNull();
   });
 
   it('clears local auth state even when the logout API fails', () => {
-    service.storeSession({ data: { LoginName: 'jdoe', UserID: 42, Token: 'session-token' }, menus: [] });
+    service.storeSession({ data: { user: { id: 42, loginName: 'jdoe', isAdministrator: false }, accessToken: 'session-token' } });
 
     service.logOut().subscribe({ error: () => undefined });
 

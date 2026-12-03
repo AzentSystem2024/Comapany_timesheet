@@ -44,7 +44,7 @@ export class DesignationComponent {
       new Promise((resolve, reject) => {
         const logData = JSON.parse(localStorage.getItem('logData') || '{}');
         this.service.get_Designation_List().subscribe({
-          next: (res: any) => resolve(res.data || res),
+          next: (res: any) => resolve(res.data || []),
           error: (err: any) => reject(err),
         });
       }),
@@ -83,7 +83,7 @@ export class DesignationComponent {
   };
 
   getDesignationRowId(rowData: any) {
-    return rowData?.DesignationID ?? rowData?.ID ?? rowData?.UserID ?? rowData?.Id ?? rowData?.id;
+    return rowData?.id;
   }
 
   onEditingRow(event: any): void {
@@ -108,7 +108,7 @@ export class DesignationComponent {
     
     this.service.insert_Designation_Data(data).subscribe({
       next: (res: any) => {
-        if(res.flag == "1") {
+        if(res.success) {
           notify(
             { message: 'data saved successfully', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
             'success'
@@ -124,7 +124,7 @@ export class DesignationComponent {
       },
       error: (err: any) => {
         notify(
-          { message: 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
+          { message: err.error?.detail || err.error?.title || 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
           'error'
         );
       }
@@ -142,7 +142,7 @@ export class DesignationComponent {
     
     this.service.Remove_Designation_Row_Data(Id).subscribe({
       next: (res: any) => {
-        if(res.flag == "1") {
+        if(res.success) {
           notify(
             { message: 'Delete operation successful', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
             'success'
@@ -157,7 +157,7 @@ export class DesignationComponent {
       },
       error: (err: any) => {
         notify(
-          { message: 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
+          { message: err.error?.detail || err.error?.title || 'Server error', position: { at: 'top right', my: 'top right' }, displayTime: 500 },
           'error'
         );
       }
