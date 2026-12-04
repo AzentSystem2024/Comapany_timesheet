@@ -269,9 +269,9 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
     }
 
     const headerPayload = {
-      ID: timesheetId,
-      EmployeeID: this.newUserData.EmployeeId,
-      TimesheetDate: adjustedTsDate,
+      id: timesheetId,
+      employeeId: this.newUserData.EmployeeId,
+      date: adjustedTsDate,
       hours: totalMinutesCount / 60
     };
 
@@ -299,9 +299,9 @@ export class TimeSheetEditFormComponent implements OnChanges, OnInit, AfterViewC
               currentEntries.forEach((entry: any, index: number) => {
                 const totalEntryMinutes = (entry.Hour ? parseFloat(entry.Hour) * 60 : 0) + (entry.Minutes ? parseFloat(entry.Minutes) : 0);
                 const entryPayload = {
-                  TimesheetID: timesheetId,
-                  ProjectID: entry.ProjectID || 0,
-                  ActivityID: entry.ActivityID || 0,
+                  timesheetId: timesheetId,
+                  projectId: entry.ProjectID || 0,
+                  activityId: entry.ActivityID || 0,
                   remarks: entry.Remarks,
                   minutes: totalEntryMinutes,
                   module: entry.Module

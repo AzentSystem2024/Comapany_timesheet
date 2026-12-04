@@ -164,8 +164,6 @@ export class TimesheetSummaryComponent implements OnInit {
   private reportRows(response: any): any[] | null {
     if (response?.success !== true) return null;
     if (Array.isArray(response.data)) return response.data;
-    const nested = response.data;
-    return nested && nested.success !== false && Array.isArray(nested.data)
-      ? nested.data : null;
+    return null;
   }
 }

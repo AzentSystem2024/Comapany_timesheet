@@ -78,9 +78,9 @@ export class AttendanceComponent implements OnInit {
     this.reportService.fetch_Monthly_Attendance_Data(year, month).subscribe({
       next: (res: any) => {
         const data = res?.success === true ? res.data : null;
-        this.attendanceData = Array.isArray(data)
-          ? data
-          : data?.success !== false && Array.isArray(data?.data) ? data.data : [];
+        // Monthly attendance intentionally wraps the rows in a report payload.
+        this.attendanceData = data?.success !== false && Array.isArray(data?.data)
+          ? data.data : [];
       },
       error: (err) => {
         console.error('Error fetching attendance data:', err);

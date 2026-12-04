@@ -20,10 +20,10 @@ describe('AttendanceComponent response handling', () => {
     expect(component.attendanceData).toEqual(records);
   });
 
-  it('accepts the standard response and rejects a nested failure', () => {
+  it('rejects a direct list and an explicitly failed report payload', () => {
     service.fetch_Monthly_Attendance_Data.and.returnValue(of({ success: true, data: records }));
     component.fetchData();
-    expect(component.attendanceData).toEqual(records);
+    expect(component.attendanceData).toEqual([]);
     service.fetch_Monthly_Attendance_Data.and.returnValue(of({ success: true, data: { success: false, data: records } }));
     component.fetchData();
     expect(component.attendanceData).toEqual([]);

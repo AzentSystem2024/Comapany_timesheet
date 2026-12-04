@@ -280,16 +280,17 @@ export class TimeSheetComponent {
     
     this.service.get_TimesheetEntry_By_TimesheetId(headerData.id).subscribe({
       next: (res: any) => {
-        if (res && res.success && res.data) {
+        if (res?.success && Array.isArray(res.data)) {
+          const entry = res.data[0];
           this.selectedRowData = {
             EmployeeId: headerData.employeeId,
             TimeSheetDate: headerData.date,
             TimesheetId: headerData.id || headerData.ID,
             EmployeeName: headerData.employeeName || headerData.EmployeeName,
-            Project_Id: res.data.ProjectID,
-            Activity_Id: res.data.ActivityID,
-            Remarks: res.data.Remarks,
-            Mintes: res.data.Minutes
+            Project_Id: entry?.projectId,
+            Activity_Id: entry?.activityId,
+            Remarks: entry?.remarks,
+            Mintes: entry?.minutes
           };
         } else {
           this.selectedRowData = {
@@ -419,8 +420,8 @@ export class TimeSheetComponent {
     const adjustedTsDate = selDateStr;
 
     const headerPayload = {
-      EmployeeID: finalEmployeeId || 0,
-      TimesheetDate: adjustedTsDate,
+      employeeId: finalEmployeeId || 0,
+      date: adjustedTsDate,
       hours: totalMinutesCount / 60
     };
 
@@ -435,9 +436,9 @@ export class TimeSheetComponent {
              const totalEntryMinutes = (entry.Hour ? parseFloat(entry.Hour) * 60 : 0) + (entry.Minutes ? parseFloat(entry.Minutes) : 0);
 
              const entryPayload = {
-               TimesheetID: res.data.id,
-               ProjectID: entry.ProjectID || 0,
-               ActivityID: entry.ActivityID || 0,
+               timesheetId: res.data.id,
+               projectId: entry.ProjectID || 0,
+               activityId: entry.ActivityID || 0,
                remarks: entry.Remarks,
                minutes: totalEntryMinutes,
                module: entry.Module

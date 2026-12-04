@@ -19,14 +19,14 @@ describe('LoginFormComponent initialization', () => {
     attemptLogin = spyOn<any>(component, 'attemptLogin').and.resolveTo();
   });
 
-  it('continues to login for the deployed legacy customer-info success response', async () => {
-    auth.initializeProject.and.returnValue(of({ flag: 1, message: 'Success' }));
+  it('continues to login for the customer-info operation response', async () => {
+    auth.initializeProject.and.returnValue(of({ success: true, message: 'Success' }));
     await component.onSubmit({ preventDefault: () => undefined } as Event);
     expect(attemptLogin).toHaveBeenCalledWith('jane', 'secret', false);
   });
 
   it('continues to login for the standard customer-info success envelope', async () => {
-    auth.initializeProject.and.returnValue(of({ success: true, data: { status: 'Success' } }));
+    auth.initializeProject.and.returnValue(of({ success: true }));
     await component.onSubmit({ preventDefault: () => undefined } as Event);
     expect(attemptLogin).toHaveBeenCalled();
   });

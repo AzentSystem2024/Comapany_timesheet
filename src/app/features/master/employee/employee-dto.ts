@@ -13,20 +13,20 @@ export function employeeResponseToForm(e: any): any {
 
 export function employeeFormToRequest(e: any, update: boolean): any {
   const request: any = {
-    EmployeeNo: e.EmployeeNo || '', EnrollmentNo: e.EnrollmentNo ?? null,
-    EmployeeName: e.EmployeeName || '', address1: e.Address1 || '', address2: e.Address2 || '',
-    address3: e.Address3 || '', MobileNo: e.MobileNo || '', WhatsappNo: e.WhatsappNo || '',
-    EmailID: e.EmailID || '', AlternateContactNo: e.AlternateContactNo || '',
-    DesignationID: e.DesignationID ?? null, sex: e.Sex ?? null, dateOfJoin: e.DateOfJoin ?? null,
-    isWorking: !!e.IsWorking, DateofRelieving: e.DateofRelieving ?? null,
-    remarks: e.Remarks || '', loginName: e.LoginName || '', isAdmin: !!e.isAdmin
+    employeeNumber: e.EmployeeNo || '', enrollmentNumber: e.EnrollmentNo ?? null,
+    name: e.EmployeeName || '', address1: e.Address1 || '', address2: e.Address2 || '',
+    address3: e.Address3 || '', mobileNumber: e.MobileNo || '', whatsappNumber: e.WhatsappNo || '',
+    email: e.EmailID || '', alternateContactNumber: e.AlternateContactNo || '',
+    designationId: e.DesignationID ?? null, sex: e.Sex ?? null, dateOfJoin: e.DateOfJoin ?? null,
+    isWorking: !!e.IsWorking, dateOfRelieving: e.DateofRelieving ?? null,
+    remarks: e.Remarks || '', loginName: e.LoginName || '', isAdministrator: !!e.isAdmin
   };
   if (update) {
-    request.ID = e.ID;
+    request.id = e.ID;
     if (e.LoginPassword) request.loginPassword = e.LoginPassword;
     request.isTwoFactorEnabled = !!e.IsTwoFactorEnabled;
   } else if (e.LoginPassword) {
-    request.LoginPassword = e.LoginPassword;
+    request.password = e.LoginPassword;
   }
   return request;
 }

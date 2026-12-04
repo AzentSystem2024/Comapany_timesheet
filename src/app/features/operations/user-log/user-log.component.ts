@@ -154,7 +154,6 @@ export class UserLogComponent implements OnInit {
   private responseList(response: any): any[] {
     if (!response?.success) return [];
     if (Array.isArray(response.data)) return response.data;
-    const nested = response.data;
-    return nested?.success === true && Array.isArray(nested.data) ? nested.data : [];
+    return [];
   }
 }

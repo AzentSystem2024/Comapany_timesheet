@@ -16,9 +16,9 @@ describe('UserLogComponent response handling', () => {
     component.selectedDate = new Date(2026, 0, 1);
   });
 
-  it('displays a nested response for administrators', () => {
+  it('displays the standard response for administrators', () => {
     component.isAdmin = true;
-    http.get.and.returnValue(of({ success: true, data: { success: true, data: records } }));
+    http.get.and.returnValue(of({ success: true, data: records, metadata: { count: 2 } }));
     component.fetchUserLogs();
     expect(component.userLogData).toEqual(records);
   });
@@ -37,8 +37,8 @@ describe('UserLogComponent response handling', () => {
     expect(component.userLogData).toEqual([]);
   });
 
-  it('handles nested device logs in the details popup', () => {
-    http.get.and.returnValue(of({ success: true, data: { success: true, data: [{ time: '09:00' }] } }));
+  it('handles standard device logs in the details popup', () => {
+    http.get.and.returnValue(of({ success: true, data: [{ time: '09:00' }] }));
     component.viewDetailedLog({ row: { data: records[0] } });
     expect(component.selectedEmployeeLogs).toEqual([{ loginTime: '09:00' }]);
     expect(component.isPopupVisible).toBeTrue();

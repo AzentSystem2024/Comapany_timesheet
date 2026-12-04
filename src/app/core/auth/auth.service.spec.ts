@@ -126,11 +126,23 @@ describe('AuthService session lifecycle', () => {
     expect(verifyRequest.request.method).toBe('POST');
     expect(verifyRequest.request.headers.get('Authorization')).toBe('Bearer temporary-token');
     expect(verifyRequest.request.body).toEqual({
-      TempToken: 'temporary-token',
+      challengeToken: 'temporary-token',
       code: '123456',
-      SecretKey: 'setup-secret',
+      setupSecret: 'setup-secret',
     });
     verifyRequest.flush({ success: true, data: { accessToken: 'session-token' } });
+  });
+
+  it('sends a camel-case required-password-change request', () => {
+    service.changePasswordTemp('challenge', {
+      userId: 22, currentPassword: 'old', newPassword: 'new', isTwoFactorEnabled: false,
+    }).subscribe();
+    const request = httpTestingController.expectOne('https://api.example.test/api/Employee/change-required-password');
+    expect(request.request.body).toEqual({
+      userId: 22, currentPassword: 'old', newPassword: 'new',
+      isTwoFactorEnabled: false, challengeToken: 'challenge',
+    });
+    request.flush({ success: true });
   });
 
   it('sends the established logout payload and clears auth state on completion', () => {

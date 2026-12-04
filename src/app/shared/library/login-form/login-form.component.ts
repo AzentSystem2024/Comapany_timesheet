@@ -119,8 +119,8 @@ export class LoginFormComponent implements OnInit {
 
     this.sharedService.triggerLoadComponent(true);
     const req = {
-      userID: this.loginResponse.data?.user?.id,
-      OldPassword: this.forcePasswordData.oldPassword,
+      userId: this.loginResponse.data?.user?.id,
+      currentPassword: this.forcePasswordData.oldPassword,
       newPassword: this.forcePasswordData.newPassword,
       isTwoFactorEnabled: false
     };
@@ -213,11 +213,7 @@ export class LoginFormComponent implements OnInit {
       const initResponse: any = await firstValueFrom(
         this.authService.initializeProject(version),
       );
-      // Older deployments return { flag: 1 } for this endpoint, while newer
-      // deployments use the standard { success: true } envelope.
-      const initialized = initResponse?.success === true ||
-        (initResponse?.success == null && (initResponse?.flag === 1 || initResponse?.flag === '1'));
-      if (!initialized) {
+      if (initResponse?.success !== true) {
         this.showNotify(initResponse?.message || 'Unable to initialize application.', 'error');
         this.sharedService.triggerLoadComponent(false);
         return;

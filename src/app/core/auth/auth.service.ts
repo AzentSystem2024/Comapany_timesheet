@@ -148,11 +148,11 @@ export class AuthService {
   }
 
   testConnection() {
-    return this.http.get<any>(`${this.BaseURL}test`, { observe: 'response' });
+    return this.http.get<OperationResponse>(`${this.BaseURL}test`, { observe: 'response' });
   }
 
   initializeProject(_version: any) {
-    return this.http.post<ApiResponse<unknown>>(`${this.BaseURL}CustomerInfo/getinfo`, null);
+    return this.http.post<OperationResponse>(`${this.BaseURL}CustomerInfo/getinfo`, null);
   }
 
   logIn(username: any, password: any, forcelogin: any) {
@@ -173,7 +173,7 @@ export class AuthService {
 
   verify2FA(tempToken: string, code: string, secretKey: string = '') {
     const API_URL = `${this.BaseURL}Employee/verify-login-2fa`;
-    const ReqBody = { TempToken: tempToken, code, SecretKey: secretKey };
+    const ReqBody = { challengeToken: tempToken, code, setupSecret: secretKey };
     return this.http.post<ApiResponse<AuthenticationResponse>>(API_URL, ReqBody, {
       headers: { Authorization: `Bearer ${tempToken}` }
     });
@@ -207,20 +207,20 @@ export class AuthService {
     try {
       const API_URL = `${this.BaseURL}Employee/insert`;
       const request = {
-        EmployeeName: formData.EmployeeName,
-        EmailID: formData.email,
-        MobileNo: formData.MobileNo,
-        WhatsappNo: formData.WhatsappNo,
-        AlternateContactNo: formData.AlternateContactNo,
+        name: formData.EmployeeName,
+        email: formData.email,
+        mobileNumber: formData.MobileNo,
+        whatsappNumber: formData.WhatsappNo,
+        alternateContactNumber: formData.AlternateContactNo,
         address1: formData.Address1,
         address2: formData.Address2,
         address3: formData.Address3,
-        DesignationID: formData.DesignationID,
+        designationId: formData.DesignationID,
         sex: formData.Sex,
         dateOfJoin: formData.DateOfJoin,
         isWorking: formData.IsWorking,
         remarks: formData.Remarks,
-        LoginPassword: formData.password,
+        password: formData.password,
       };
       const response = await this.http.post<ApiResponse<unknown>>(API_URL, request).toPromise();
       if (response && response.success) {
